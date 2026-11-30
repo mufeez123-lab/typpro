@@ -66,7 +66,7 @@ export default function BusinessSetup() {
               </span>
             </div>
 
-            <h2 className="mt-3 text-[34px] font-medium leading-[1.15] tracking-[-0.025em] text-[#1a1112] sm:text-[42px] lg:text-[48px]">
+            <h2 className="mt-3 text-[34px] font-semibold leading-[1.15] tracking-[-0.025em] text-[#1a1112] sm:text-[42px] lg:text-[48px]">
               Tailored Solutions for Your <br/> Business
             </h2>
           </div>

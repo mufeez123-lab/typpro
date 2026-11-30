@@ -75,7 +75,7 @@ export default function BlogNews() {
               </div>
 
               {/* Main Heading */}
-              <h2 className="mt-4 text-[30px] font-semibold leading-[1.14] tracking-[-0.025em] text-[#141724] sm:text-[38px] ">
+              <h2 className="mt-4 text-[30px] font-semibold leading-[1.14] tracking-[-0.025em] text-[#141724] sm:text-[48px] ">
                 Insights &amp; Setup Guides
               </h2>
 

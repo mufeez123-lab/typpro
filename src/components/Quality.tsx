@@ -68,7 +68,7 @@ const PILLARS: PillarItem[] = [
     number: "03",
     title: "Our Core Values",
     description:
-      "Built on uncompromising integrity, client-first dedication, operational excellence, and absolute transparency—fostering enduring partnerships that drive sustainable business growth.",
+      "Built on uncompromising integrity, client-first dedication, operational excellence, and absolute transparency—fostering enduring partnerships that drive sustainable business growth and long-term success across the UAE.",
     icon: (
       <svg
         className="h-16 w-16 text-[#d8232a] transition-transform duration-300 group-hover:scale-105"
@@ -126,11 +126,11 @@ export default function Quality() {
       <div className="relative z-10 mx-auto w-full max-w-[1240px] px-6 sm:px-10 lg:px-12">
         {/* Top Centered Header */}
         <div className="mx-auto max-w-[780px] text-center">
-          <h2 className="text-[34px] font-medium leading-[1.18] tracking-[-0.02em] text-white sm:text-[42px] md:text-[48px] lg:text-[50px]">
+          <h2 className="text-[34px] font-medium leading-[1.18] tracking-[-0.02em] text-white sm:text-[48px] ">
             Our Vision, Mission &amp; Values
           </h2>
 
-          <p className="mx-auto mt-4 max-w-[640px] text-[13.5px] font-normal leading-[1.65] text-white/90">
+          <p className="mx-auto mt-4 max-w-[640px] text-[14px] font-normal leading-[1.65] text-white/90">
             Guided by strong principles and a forward-looking vision, we empower entrepreneurs and global enterprises to build enduring, high-impact businesses across Dubai and the UAE.
           </p>
         </div>
@@ -156,7 +156,7 @@ export default function Quality() {
               </div>
 
               {/* Bottom Content: Title & Description */}
-              <div className="mt-auto pt-6">
+              <div className="">
                 {/* Card Title */}
                 <h3 className="text-[17px] font-semibold leading-snug tracking-[-0.015em] text-[#161a28]">
                   {item.title}

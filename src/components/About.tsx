@@ -142,7 +142,7 @@ export default function About() {
       className="relative overflow-hidden bg-[#d70000] py-18 text-white "
     >
       <div className="mx-auto max-w-[1320px] px-6 sm:px-10 lg:px-14">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Left Column: Mission Copy, CTAs & Pillars */}
           <div className="lg:col-span-6">
             <div className="mb-4 inline-flex items-center gap-2">
@@ -155,7 +155,7 @@ export default function About() {
               </span>
             </div>
 
-            <h2 className="text-[36px] font-semibold leading-[1.12] tracking-[-0.025em] text-white sm:text-[44px] lg:text-[50px]">
+            <h2 className="text-[36px] font-semibold leading-[1.12] tracking-[-0.025em] text-white sm:text-[48px] ">
               Empowering Global
               <br />
               Entrepreneurs &amp;
@@ -163,7 +163,7 @@ export default function About() {
               Enterprises in UAE
             </h2>
 
-            <p className="mt-6 max-w-[520px] text-[14.5px] font-normal leading-[1.72] text-white sm:text-[15px]">
+            <p className="mt-6 max-w-[520px] text-[14px] font-normal leading-[1.72] text-white ">
               Experience seamless company formation and total regulatory confidence with TYPPRO.
               Based in Bur Dubai, we specialize in mainland company registration, Free Zone licensing,
               offshore structuring, Golden Visas, and government document clearance. Our seasoned
@@ -231,7 +231,7 @@ export default function About() {
           </div>
 
           {/* Right Column: Portrait Image + Floating Glass Stat Card */}
-          <div className="lg:col-span-6 lg:flex lg:justify-end">
+          <div className="lg:col-span-5 lg:flex lg:justify-end">
             <div className="relative aspect-[4/4.5] w-full max-w-[500px] overflow-hidden rounded-[14px] bg-[#161616]">
               <Image
                 src="/images/about-portrait.jpg"

@@ -215,11 +215,11 @@ export default function WhyChooseUs() {
 
           {/* Right Heading & Copy */}
           <div className="lg:col-span-6">
-            <h2 className="text-[30px] font-medium leading-[1.18] tracking-[-0.02em] text-[#d70000] sm:text-[34px] lg:text-[36px]">
+            <h2 className="text-[30px] font-semibold leading-[1.18] tracking-[-0.02em] text-[#d70000] sm:text-[48px] ">
               Empowering Your Business Vision in the UAE.
             </h2>
 
-            <p className="mt-5 max-w-[675px] text-[14px] font-normal leading-[1.68] text-[#222222] sm:text-[14.5px]">
+            <p className="mt-5 max-w-[675px] text-[14px] font-normal leading-[1.68] text-[#222222] ">
               At TYPPRO, we streamline your company formation journey from initial activity selection to full trade licensing, residency visa issuance, and corporate banking support. With comprehensive expertise across Dubai Mainland, Abu Dhabi, Sharjah, Ajman, and premier UAE Free Zones, we provide transparent guidance and complete peace of mind.
             </p>
           </div>

@@ -77,7 +77,7 @@ export default function Contact({ extraClassName = "" }: ContactProps) {
           href="#form"
           className="inline-flex items-center mt-[-24px] group absolute gap-1.5 text-[12px] font-bold tracking-wider text-white uppercase hover:opacity-80 transition-opacity"
         >
-          <span>ABOUT US</span>
+          <span>CONTACT US</span>
           <svg
             className="h-3.5 w-3.5 group-hover:rotate-45 transition-transform duration-300"
             viewBox="0 0 24 24"
@@ -89,15 +89,13 @@ export default function Contact({ extraClassName = "" }: ContactProps) {
           </svg>
         </Link>
             <h1 className="text-[32px] font-bold leading-[1.18] tracking-[-0.03em] text-white sm:text-[38px] ">
-              We are a creative digital agency shaping meaningful experiences
-            </h1>
+Let’s simplify your UAE business journey. Contact us today!            </h1>
           </div>
 
           {/* Right Explanatory Paragraph */}
           <div className="lg:col-span-5 lg:pt-2 items-center">
             <p className="text-[13.5px] font-normal leading-[1.7] text-white sm:text-[14.5px] mt-5">
-              We blend strategy, creativity, and technology to help brands grow, connect, and
-              stand out in an ever-evolving digital world.
+          Let’s make your UAE business journey simple. Get in touch with our expert team today and move forward confidently.
             </p>
           </div>
         </div>

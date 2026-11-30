@@ -38,9 +38,9 @@ const FOOTER_COLUMNS = [
 ];
 
 const BOTTOM_LINKS = [
-  { label: "Contact Us", href: "#contact" },
-  { label: "About Us", href: "#about" },
-  { label: "Sitemap", href: "#home" },
+  { label: "Contact Us", href: "/contact" },
+  { label: "About Us", href: "/about" },
+  // { label: "Sitemap", href: "#home" },
   { label: "Privacy Policy", href: "#home" },
 ];
 

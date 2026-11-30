@@ -312,7 +312,7 @@ export default function ChartersBenefits() {
     >
       <div className="mx-auto max-w-[1200px] px-6 text-center sm:px-10">
         {/* Main Section Heading */}
-        <h2 className="text-[30px] font-semibold tracking-[-0.045em] text-[#141724] sm:text-[38px] lg:text-[44px]">
+        <h2 className="text-[30px] font-semibold tracking-[-0.045em] text-[#141724] sm:text-[48px] ">
           Countries We Help
         </h2>
      

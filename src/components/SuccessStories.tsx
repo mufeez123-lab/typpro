@@ -125,7 +125,7 @@ export default function SuccessStories() {
               7000 + Success Stories
             </div>
 
-            <h2 className="mt-3.5 text-[30px] font-bold tracking-tight text-[#111827] sm:text-[36px] lg:text-[40px] leading-[1.18]">
+            <h2 className="mt-3.5 text-[30px] font-semibold tracking-tight text-[#111827] sm:text-[48px]  leading-[1.18]">
               Happy Clients Make Us the
               <br />
               Happiest!

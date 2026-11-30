@@ -96,15 +96,13 @@ export default function About({ extraClassName = "" }: AboutProps) {
           </svg>
         </Link>
             <h1 className="text-[32px] font-bold leading-[1.18] tracking-[-0.03em] text-white sm:text-[38px] ">
-              We are a creative digital agency shaping meaningful experiences
-            </h1>
+Your trusted partner for business success in the UAE.            </h1>
           </div>
 
           {/* Right Explanatory Paragraph */}
           <div className="lg:col-span-5 lg:pt-2 items-center">
             <p className="text-[13.5px] font-normal leading-[1.7] text-white sm:text-[14.5px] mt-5">
-              We blend strategy, creativity, and technology to help brands grow, connect, and
-              stand out in an ever-evolving digital world.
+           We simplify business setup with expert guidance and trusted UAE solutions, making your business journey seamless and successful.
             </p>
           </div>
         </div>
@@ -117,7 +115,7 @@ export default function About({ extraClassName = "" }: AboutProps) {
         aria-label="Our team and creative process"
         className="w-full overflow-hidden  py-0"
       >
-        <div className="flex  w-full items-center overflow-hidden sm:h-[82vh]">
+        <div className="flex  w-full items-center overflow-hidden sm:h-[78vh]">
           <div className="gallery-auto-track flex w-max">
             {[0, 1].map((copy) => (
               <div
@@ -434,7 +432,7 @@ function OurProjects() {
   const [activeProject, setActiveProject] = useState(0);
 
   return (
-    <section className="our-projects-section w-full overflow-hidden bg-[#d70000] px-5 py-16 sm:px-10 lg:px-12 lg:py-24">
+    <section className="our-projects-section w-full overflow-hidden bg-[#181818] px-5 py-16 sm:px-10 lg:px-12 lg:py-24">
       <div className="mx-auto grid max-w-[990px] grid-cols-1 gap-12 lg:grid-cols-[0.95fr_1.35fr] lg:items-stretch lg:gap-10">
 
         {/* Left: section introduction */}
@@ -445,7 +443,7 @@ function OurProjects() {
               Our Project
             </p>
 
-            <h2 className="mt-5 text-[38px] font-semibold  leading-[1.08] tracking-[-1.8px] text-white  ">
+            <h2 className="mt-2 text-[38px] font-semibold uppercase leading-[1.05] tracking-[-1.7px] text-white  ">
               Comprehensive
               <br />
               Industry Solution
@@ -453,7 +451,7 @@ function OurProjects() {
           </div>
 
           <div className="mt-10 lg:mt-24">
-            <p className="max-w-[510px] text-[14px] leading-[1.9] text-white sm:text-[15px]">
+            <p className="max-w-[510px] text-[12px] leading-[1.9] text-white ">
               We don&apos;t just deliver services — we deliver confidence. With
               decades of hands-on experience and a commitment to quality, we
               empower industries with reliable, efficient solutions.
@@ -562,7 +560,7 @@ function OurProjects() {
 
         .project-panel-dark {
           color: #fff;
-          background: #242424;
+          background: #d70000;
         }
 
         .project-panel-tab {

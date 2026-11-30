@@ -113,7 +113,7 @@ export default function EmptyLegs() {
           {/* Left Column: Heading, Copy & Dotted World Map with Glowing Pins */}
           <div className="flex flex-col justify-between lg:col-span-6">
             <div>
-              <h2 className="text-[34px] font-semibold leading-[1.14] tracking-[-0.025em] text-[#141724] sm:text-[42px] ">
+              <h2 className="text-[34px] font-semibold leading-[1.14] tracking-[-0.025em] text-[#141724] sm:text-[48px] ">
                 Popular Business
                 <br />
                 Setup Packages &amp;

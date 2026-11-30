@@ -147,10 +147,9 @@ export default function Services() {
         <div className="flex flex-col mx-auto max-w-[1100px] gap-6 md:flex-row md:items-start md:justify-between lg:gap-12">
           {/* Left Heading */}
           <div className="">
-            <h2 className="text-[28px] font-semibold leading-[1.22] tracking-[-0.025em] text-[#191c28] sm:text-[34px] md:text-[38px] lg:text-[32px]">
-              Why Choose TYPPRO
-              <br />
-              for Business Setup in the UAE?
+            <h2 className="text-[28px] font-semibold leading-[1.02] tracking-[-0.025em] text-[#191c28] sm:text-[48px] ">
+          Our Services <br/>
+Business Made Simple.
             </h2>
           </div>
 
@@ -167,7 +166,7 @@ export default function Services() {
 
         {/* Carousel / Auto-slider Row */}
         <div
-          className="relative mt-12 sm:mt-14"
+          className="relative mt-8"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
           onTouchStart={() => setIsPaused(true)}

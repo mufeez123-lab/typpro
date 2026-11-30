@@ -121,7 +121,7 @@ export default function CompanySetupProcess() {
               </button>
 
               {/* Banner Heading */}
-              <h3 className="max-w-[460px] text-[32px] font-semibold leading-[1.15] tracking-[-0.02em] text-white sm:text-[40px] lg:text-[44px]">
+              <h3 className="max-w-[460px] text-[32px] font-semibold leading-[1.05] tracking-[-0.02em] text-white sm:text-[48px] ">
                 Business Setup
                 <br />
                 in UAE – Calculate
