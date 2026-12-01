@@ -29,7 +29,7 @@ const NAV_ITEMS: NavLinkItem[] = [
   },
   {
     label: "Services",
-    href: "/#services",
+    href: "/services",
     type: "mega",
     columns: SERVICES_MENU,
   },
@@ -64,6 +64,7 @@ export default function Navbar() {
   const pathname = usePathname();
   const [isSticky, setIsSticky] = useState(false);
   const [activeLink, setActiveLink] = useState(() => {
+    if (pathname.startsWith("/services")) return "Services";
     const matched = NAV_ITEMS.find((item) => item.href === pathname);
     return matched ? matched.label : "Home";
   });
@@ -264,7 +265,7 @@ export default function Navbar() {
         {/* Right: Golden Visa & Phone CTAs */}
         <div className="hidden items-center gap-3 md:flex">
           <Link
-            href="#golden-visa"
+            href="/services/golden-visa"
             className="inline-flex h-[38px] items-center gap-2 rounded-full bg-white px-5 text-[12.5px] font-semibold tracking-[0.005em] text-[#1c1c1c] shadow-sm transition-all duration-200 hover:bg-white/90 hover:shadow-md"
           >
             {/* Minimal visa/ID card icon */}

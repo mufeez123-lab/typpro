@@ -1,5 +1,7 @@
+import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
-import Services from "@/components/Services";
+import ServiceDetails from "@/components/Services/ServiceDetails";
+import { SERVICES_DATA } from "@/data/servicesData";
 
 export const metadata = {
   title: "Business Setup & Corporate Services | TYPPRO",
@@ -9,9 +11,12 @@ export const metadata = {
 
 export default function ServicesPage() {
   return (
-    <main className="relative min-h-screen w-full bg-[#f3f4f8] pt-20">
+    <main className="relative min-h-screen w-full bg-white">
       <Navbar />
-      <Services />
+      <div className="pt-[86px]">
+        <ServiceDetails service={SERVICES_DATA[0]} />
+      </div>
+      <Footer />
     </main>
   );
 }

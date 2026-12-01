@@ -20,7 +20,7 @@ const SERVICES: ServiceCard[] = [
       "End-to-end visa and immigration clearance, Emirates ID processing, and MOHRE labour approvals for investors, employees, and families.",
     image:
       "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=900&q=80",
-    href: "#contact",
+    href: "/services/pro-visa-services",
   },
   {
     id: "business-licensing",
@@ -29,7 +29,7 @@ const SERVICES: ServiceCard[] = [
       "Commercial, industrial, and professional trade license applications, renewals, activity additions, and statutory amendments.",
     image:
       "https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&w=900&q=80",
-    href: "#contact",
+    href: "/services/business-licensing",
   },
   {
     id: "tax-accounting",
@@ -38,7 +38,7 @@ const SERVICES: ServiceCard[] = [
       "Expert corporate tax filing, VAT registration, bookkeeping, and advisory ensuring full compliance with UAE FTA regulations.",
     image:
       "https://images.unsplash.com/photo-1554224154-26032ffc0d07?auto=format&fit=crop&w=900&q=80",
-    href: "#contact",
+    href: "/services/tax-accounting",
   },
   {
     id: "corporate-services",
@@ -47,7 +47,7 @@ const SERVICES: ServiceCard[] = [
       "Swift government document clearing, corporate legal documentation, ministry transaction approvals, and business center support.",
     image:
       "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80",
-    href: "#contact",
+    href: "/services/corporate-services",
   },
   {
     id: "free-zone-setup",
@@ -56,7 +56,7 @@ const SERVICES: ServiceCard[] = [
       "Tax-efficient incorporation in top UAE Free Zones with 100% foreign ownership, flexible desk options, and zero currency restrictions.",
     image:
       "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=80",
-    href: "#contact",
+    href: "/services/free-zone-setup",
   },
   {
     id: "golden-visa",
@@ -65,7 +65,7 @@ const SERVICES: ServiceCard[] = [
       "10-year self-sponsored residency for real estate investors, business owners, professionals, and their family members.",
     image:
       "https://images.unsplash.com/photo-1580674684081-7617fbf3d745?auto=format&fit=crop&w=900&q=80",
-    href: "#contact",
+    href: "/services/golden-visa",
   },
 ];
 

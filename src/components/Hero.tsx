@@ -26,7 +26,7 @@ export default function Hero() {
       </div>
 
       {/* Main Hero Content */}
-      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-6 pb-16 pt-28 sm:px-10 md:pb-20 md:pt-0 lg:px-14">
+      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-6 pb-16 pt-28 sm:px-10 md:pb-20 md:pt-15 lg:px-14">
         <div className="max-w-[820px]">
           <h1 className="text-[40px] font-semibold leading-[1.08] tracking-[-0.028em] text-white sm:text-[54px] md:text-[62px] lg:text-[72px] ">
             Fast &amp; Reliable

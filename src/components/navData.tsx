@@ -504,22 +504,22 @@ export const BUSINESS_SETUP_MENU: MenuColumn[] = [
     items: [
       {
         title: "Dubai Mainland",
-        href: "#business-setup",
+        href: "/services/dubai-mainland",
         icon: <BuildingIcon />,
       },
       {
         title: "Sharjah Mainland",
-        href: "#business-setup",
+        href: "/services/sharjah-mainland",
         icon: <LandmarkIcon />,
       },
       {
         title: "Ajman Mainland",
-        href: "#business-setup",
+        href: "/services/ajman-mainland",
         icon: <MapPinIcon />,
       },
       {
         title: "Abu Dhabi Mainland",
-        href: "#business-setup",
+        href: "/services/abu-dhabi-mainland",
         icon: <BuildingIcon />,
       },
     ],
@@ -529,22 +529,22 @@ export const BUSINESS_SETUP_MENU: MenuColumn[] = [
     items: [
       {
         title: "UAE Free Zone Setup",
-        href: "#business-setup",
+        href: "/services/uae-free-zone-setup",
         icon: <GlobeIcon />,
       },
       {
         title: "Free Zone Licence",
-        href: "#business-setup",
+        href: "/services/free-zone-licence",
         icon: <BadgeCheckIcon />,
       },
       {
         title: "Free Zone Company Registration",
-        href: "#business-setup",
+        href: "/services/free-zone-company-registration",
         icon: <FileTextIcon />,
       },
       {
         title: "Free Zone Business Setup",
-        href: "#business-setup",
+        href: "/services/free-zone-business-setup",
         icon: <BriefcaseIcon />,
       },
     ],
@@ -554,12 +554,12 @@ export const BUSINESS_SETUP_MENU: MenuColumn[] = [
     items: [
       {
         title: "Offshore Company Setup",
-        href: "#business-setup",
+        href: "/services/offshore-company-setup",
         icon: <AnchorIcon />,
       },
       {
         title: "Offshore Company Registration",
-        href: "#business-setup",
+        href: "/services/offshore-company-registration",
         icon: <ShieldCheckIcon />,
       },
     ],
@@ -569,18 +569,18 @@ export const BUSINESS_SETUP_MENU: MenuColumn[] = [
     items: [
       {
         title: "Business Setup Packages",
-        href: "#business-setup",
+        href: "/services/business-setup-packages",
         icon: <PackageIcon />,
       },
       {
         title: "Special Offers",
-        href: "#contact",
+        href: "/services/special-offers",
         badge: "Special",
         icon: <SparklesIcon />,
       },
       {
         title: "Launchpad Packages",
-        href: "#contact",
+        href: "/services/launchpad-packages",
         icon: <RocketIcon />,
       },
     ],
@@ -596,22 +596,22 @@ export const SERVICES_MENU: MenuColumn[] = [
     items: [
       {
         title: "Visa & Immigration Services",
-        href: "#services",
+        href: "/services/visa-immigration-services",
         icon: <PassportIcon />,
       },
       {
         title: "Emirates ID Services",
-        href: "#services",
+        href: "/services/emirates-id-services",
         icon: <IdCardIcon />,
       },
       {
         title: "MOHRE & Labour Services",
-        href: "#services",
+        href: "/services/mohre-labour-services",
         icon: <UsersIcon />,
       },
       {
         title: "Online PRO Services",
-        href: "#services",
+        href: "/services/online-pro-services",
         icon: <LaptopIcon />,
       },
     ],
@@ -621,12 +621,12 @@ export const SERVICES_MENU: MenuColumn[] = [
     items: [
       {
         title: "Corporate Tax Filing",
-        href: "#services",
+        href: "/services/corporate-tax-filing",
         icon: <CalculatorIcon />,
       },
       {
         title: "VAT Filing",
-        href: "#services",
+        href: "/services/vat-filing",
         icon: <ReceiptIcon />,
       },
     ],
@@ -636,17 +636,17 @@ export const SERVICES_MENU: MenuColumn[] = [
     items: [
       {
         title: "Trade Licence Application",
-        href: "#services",
+        href: "/services/trade-licence-application",
         icon: <BadgeCheckIcon />,
       },
       {
         title: "Trade Licence Renewal",
-        href: "#services",
+        href: "/services/trade-licence-renewal",
         icon: <RefreshCwIcon />,
       },
       {
         title: "Licence Amendments",
-        href: "#services",
+        href: "/services/licence-amendments",
         icon: <EditIcon />,
       },
     ],
@@ -656,22 +656,22 @@ export const SERVICES_MENU: MenuColumn[] = [
     items: [
       {
         title: "Document Clearing",
-        href: "#services",
+        href: "/services/document-clearing",
         icon: <StampIcon />,
       },
       {
         title: "Corporate Documentation",
-        href: "#services",
+        href: "/services/corporate-documentation",
         icon: <FolderIcon />,
       },
       {
         title: "Government Transaction Support",
-        href: "#services",
+        href: "/services/government-transaction-support",
         icon: <LandmarkIcon />,
       },
       {
         title: "Business Support Services",
-        href: "#services",
+        href: "/services/business-support-services",
         icon: <HeadphonesIcon />,
       },
     ],
