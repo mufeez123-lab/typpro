@@ -52,7 +52,7 @@ const PROCESS_STEPS = [
 
 export default function ProcessStack() {
   return (
-    <section className="w-full bg-[#f5f5f5] pr-4  sm:pr-8 lg:pr-12 ">
+    <section className="w-full bg-[#f5f5f5] px-0 sm:pr-8 lg:pr-12">
       <div className="mx-auto max-w-[1500px]">
 
       
@@ -61,7 +61,7 @@ export default function ProcessStack() {
         <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-2 lg:gap-12">
 
           {/* Left Sticky Image */}
-          <div className="sticky top-20 z-0 h-[42vh] overflow-hidden  sm:h-[55vh] lg:top-24 lg:h-[calc(100vh-120px)]">
+          <div className="relative z-0 h-[34vh] overflow-hidden sm:h-[55vh] lg:sticky lg:top-24 lg:h-[calc(100vh-120px)]">
             <img
               src="/images/image-process.webp"
               alt="Professional working on a project"
@@ -75,21 +75,21 @@ export default function ProcessStack() {
               <span className="text-[11px] font-semibold uppercase tracking-[3px]">
                 Our Expertise
               </span>
-              <h3 className="mt-3 max-w-[400px] text-[26px] font-bold leading-tight sm:text-[36px]">
+              <h3 className="mt-3 max-w-[400px] text-[24px] font-bold leading-tight sm:text-[36px]">
                 Excellence At Every Step
               </h3>
             </div>
           </div>
 
           {/* Right Scroll Stack Cards */}
-          <div className="relative mt-10 mx-[60px] max-w-[490px] pb-16 lg:pb-24 ">
+          <div className="relative mx-4 mt-4 max-w-[490px] pb-12 sm:mx-auto sm:mt-10 sm:pb-16 lg:mx-[60px] lg:pb-24">
   {/* Section Heading */}
-        <div className="mb-12 lg:mb-16">
+        <div className="mb-8 sm:mb-12 lg:mb-16">
           <span className="text-[12px] font-bold uppercase  text-[#d70000]">
             HOW WE WORK
           </span>
 
-          <h2 className="mt-4 max-w-[650px] text-[34px] font-semibold leading-[1.1] tracking-tight text-[#111111] sm:text-[45px] ">
+          <h2 className="mt-4 max-w-[650px] text-[28px] font-semibold leading-[1.1] tracking-tight text-[#111111] sm:text-[45px] ">
             Process of
 Company Setup in
 UAE
@@ -99,7 +99,7 @@ UAE
                 
               <article
                 key={step.number}
-                className={`sticky top-20 flex min-h-[440px] flex-col justify-between overflow-hidden px-6 py-7 transition-colors duration-500 sm:min-h-[500px] sm:px-8 sm:py-9 lg:top-24 lg:min-h-[calc(45vh-140px)] lg:px-7 lg:py-6 ${
+                className={`relative mb-4 flex min-h-[220px] flex-col justify-between overflow-hidden rounded-[6px] px-5 py-6 transition-colors duration-500 sm:sticky sm:top-20 sm:mb-0 sm:min-h-[500px] sm:rounded-none sm:px-8 sm:py-9 lg:top-24 lg:min-h-[calc(45vh-140px)] lg:px-7 lg:py-6 ${
                   index % 2 === 0
                     ? "bg-white text-[#111111]"
                     : "bg-[#d70000] text-white"

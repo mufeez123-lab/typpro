@@ -106,14 +106,14 @@ export default function EmptyLegs() {
   return (
     <section
       id="empty-legs"
-      className="relative overflow-hidden bg-white py-20 "
+      className="relative overflow-hidden bg-white py-12 sm:py-20 "
     >
-      <div className="relative z-10 mx-auto max-w-[1090px] px-6 sm:px-10 lg:px-14">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
+      <div className="relative z-10 mx-auto max-w-[1090px] px-5 sm:px-10 lg:px-14">
+        <div className="grid grid-cols-1 items-center gap-8 sm:gap-12 lg:grid-cols-12 lg:gap-14">
           {/* Left Column: Heading, Copy & Dotted World Map with Glowing Pins */}
           <div className="flex flex-col justify-between lg:col-span-6">
             <div>
-              <h2 className="text-[34px] font-semibold leading-[1.14] tracking-[-0.025em] text-[#141724] sm:text-[48px] ">
+              <h2 className="text-[28px] font-semibold leading-[1.14] tracking-[-0.025em] text-[#141724] sm:text-[48px] ">
                 Popular Business
                 <br />
                 Setup Packages &amp;
@@ -121,13 +121,13 @@ export default function EmptyLegs() {
                 Special Offers
               </h2>
 
-              <p className="mt-5 max-w-[480px] text-[13px] font-normal leading-[1.72] text-[#555a6d] sm:text-[14px]">
+              <p className="mt-4 sm:mt-5 max-w-[480px] text-[13px] font-normal leading-[1.72] text-[#555a6d] sm:text-[14px]">
                 Take advantage of our transparent, all-inclusive company formation and licensing packages tailored to your commercial goals in Dubai and across the UAE.
               </p>
             </div>
 
             {/* Dotted World Map Illustration with Pins */}
-            <div className="relative mt-10 h-[240px] w-full max-w-[620px] select-none sm:h-[280px]">
+            <div className="relative mt-7 h-[190px] w-full max-w-[620px] select-none sm:mt-10 sm:h-[280px]">
               {/* Semi-transparent Dotted Map Vector */}
               <div className="absolute inset-0 flex items-center justify-center opacity-85">
                 <Image
@@ -277,20 +277,20 @@ export default function EmptyLegs() {
               </div>
 
               {/* Card Body */}
-              <div className="p-6 sm:p-8">
+              <div className="p-4 sm:p-8">
                 {/* Route Row: London ----------- [Globe+Plane] ----------- Sydney */}
-                <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center justify-between gap-2 sm:gap-3">
                   {/* Origin City */}
-                  <span className="text-[16px] font-bold tracking-tight text-[#141724] sm:text-[17px]">
+                  <span className="text-[13.5px] font-bold tracking-tight text-[#141724] sm:text-[17px]">
                     {currentDeal.from}
                   </span>
 
                   {/* Connecting Line with Globe & Plane Icon */}
-                  <div className="relative flex flex-1 items-center justify-center">
+                  <div className="relative flex flex-1 items-center justify-center min-w-[44px]">
                     <div className="h-[1px] w-full bg-[#e3e7f0]" />
-                    <div className="absolute flex h-10 w-10 items-center justify-center rounded-full bg-white px-1 text-[#e03a3e]">
+                    <div className="absolute flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-full bg-white px-1 text-[#e03a3e]">
                       <svg
-                        className="h-8 w-8"
+                        className="h-6 w-6 sm:h-8 sm:w-8"
                         viewBox="0 0 24 24"
                         fill="none"
                         stroke="currentColor"
@@ -312,7 +312,7 @@ export default function EmptyLegs() {
                   </div>
 
                   {/* Destination City */}
-                  <span className="text-[16px] font-bold tracking-tight text-[#141724] sm:text-[17px]">
+                  <span className="text-right text-[13.5px] font-bold tracking-tight text-[#141724] sm:text-[17px]">
                     {currentDeal.to}
                   </span>
                 </div>
@@ -376,16 +376,16 @@ export default function EmptyLegs() {
                 </div>
 
                 {/* Bottom Row: Price + Book Now Button */}
-                <div className="mt-7 flex items-center justify-between border-t border-[#f0f3f8] pt-6">
+                <div className="mt-6 sm:mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-[#f0f3f8] pt-5 sm:pt-6">
                   {/* Price */}
-                  <span className="text-[20px] font-bold tracking-tight text-[#141724] sm:text-[22px]">
+                  <span className="text-[17px] font-bold tracking-tight text-[#141724] sm:text-[22px]">
                     {currentDeal.price}
                   </span>
 
                   {/* Book Now Button */}
                   <Link
                     href="#contact"
-                    className="inline-flex items-center justify-center gap-1.5 rounded-[6px] bg-[#d70000] px-6 py-2.5 text-[12.5px] font-bold uppercase tracking-wider text-white shadow-[0_4px_14px_rgba(224,58,62,0.35)] transition-all duration-200 hover:bg-[#c62828] hover:shadow-[0_6px_18px_rgba(224,58,62,0.45)]"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-[6px] bg-[#d70000] px-4 py-2 sm:px-6 sm:py-2.5 text-[12px] sm:text-[12.5px] font-bold uppercase tracking-wider text-white shadow-[0_4px_14px_rgba(224,58,62,0.35)] transition-all duration-200 hover:bg-[#c62828] hover:shadow-[0_6px_18px_rgba(224,58,62,0.45)]"
                   >
                     <span>ENQUIRE NOW</span>
                     <span aria-hidden="true">&gt;</span>

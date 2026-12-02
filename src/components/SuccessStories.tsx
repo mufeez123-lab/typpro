@@ -242,7 +242,7 @@ export default function SuccessStories() {
                 {REVIEWS.map((rev) => (
                   <div
                     key={`orig-${rev.id}`}
-                    className="flex w-[295px] sm:w-[320px] shrink-0 flex-col justify-between rounded-[22px] border border-[#edf1f7] bg-white p-6 shadow-[0_6px_25px_rgba(0,0,0,0.03)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_30px_rgba(0,0,0,0.06)] cursor-pointer"
+                    className="flex w-[268px] sm:w-[320px] shrink-0 flex-col justify-between rounded-[22px] border border-[#edf1f7] bg-white p-5 sm:p-6 shadow-[0_6px_25px_rgba(0,0,0,0.03)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_30px_rgba(0,0,0,0.06)] cursor-pointer"
                   >
                     <div>
                       {/* Card Top: Quotation Mark Icon + 5 Stars */}
@@ -294,7 +294,7 @@ export default function SuccessStories() {
                 {REVIEWS.map((rev) => (
                   <div
                     key={`dup-${rev.id}`}
-                    className="flex w-[295px] sm:w-[320px] shrink-0 flex-col justify-between rounded-[22px] border border-[#edf1f7] bg-white p-6 shadow-[0_6px_25px_rgba(0,0,0,0.03)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_30px_rgba(0,0,0,0.06)] cursor-pointer"
+                    className="flex w-[268px] sm:w-[320px] shrink-0 flex-col justify-between rounded-[22px] border border-[#edf1f7] bg-white p-5 sm:p-6 shadow-[0_6px_25px_rgba(0,0,0,0.03)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_30px_rgba(0,0,0,0.06)] cursor-pointer"
                   >
                     <div>
                       {/* Card Top: Quotation Mark Icon + 5 Stars */}

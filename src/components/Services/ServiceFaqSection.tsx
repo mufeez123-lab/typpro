@@ -38,14 +38,14 @@ export default function ServiceFaqSection() {
   };
 
   return (
-    <section className="mx-auto max-w-[800px] px-6 py-6">
+    <section className="mx-auto max-w-[800px] px-0 py-4 sm:px-6 sm:py-6">
       {/* Small label */}
       <span className="block text-center text-[12px] font-bold tracking-widest text-[#6b7280] uppercase">
         FAQ&apos;S
       </span>
 
       {/* Big Headline */}
-      <h2 className="mt-2 text-center text-[28px] font-bold tracking-tight text-[#0f0c3d] sm:text-[32px] ">
+      <h2 className="mt-2 text-center text-[24px] font-bold tracking-tight text-[#0f0c3d] sm:text-[32px] ">
         Everything You Need to Know
       </h2>
 

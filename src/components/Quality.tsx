@@ -96,15 +96,14 @@ export default function Quality() {
   return (
     <section
       id="quality"
-      className="relative flex w-full items-center justify-center overflow-hidden py-20"
+      className="relative flex w-full items-center justify-center overflow-hidden py-14 sm:py-20"
     >
-      {/* Sticky Parallax Background */}
+      {/* Sticky Parallax Background (bg-scroll on mobile avoids iOS Safari bg-fixed zoom bug) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 select-none bg-cover bg-center bg-no-repeat bg-fixed"
+        className="pointer-events-none absolute inset-0 z-0 select-none bg-cover bg-center bg-no-repeat bg-scroll lg:bg-fixed"
         style={{
           backgroundImage: `url('https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=2200&q=85')`,
-          backgroundAttachment: "fixed",
         }}
       >
         <Image
@@ -126,21 +125,21 @@ export default function Quality() {
       <div className="relative z-10 mx-auto w-full max-w-[1240px] px-6 sm:px-10 lg:px-12">
         {/* Top Centered Header */}
         <div className="mx-auto max-w-[780px] text-center">
-          <h2 className="text-[34px] font-medium leading-[1.18] tracking-[-0.02em] text-white sm:text-[48px] ">
+          <h2 className="text-[26px] font-medium leading-[1.18] tracking-[-0.02em] text-white sm:text-[48px] ">
             Our Vision, Mission &amp; Values
           </h2>
 
-          <p className="mx-auto mt-4 max-w-[640px] text-[14px] font-normal leading-[1.65] text-white/90">
+          <p className="mx-auto mt-4 max-w-[640px] text-[13.5px] font-normal leading-[1.65] text-white/90 sm:text-[14px]">
             Guided by strong principles and a forward-looking vision, we empower entrepreneurs and global enterprises to build enduring, high-impact businesses across Dubai and the UAE.
           </p>
         </div>
 
         {/* 3 Pillar Cards Grid */}
-        <div className="mt-14 grid grid-cols-1 gap-6 sm:mt-16 md:grid-cols-3 mx-auto max-w-[1000px]">
+        <div className="mt-10 grid grid-cols-1 gap-5 sm:mt-16 sm:gap-6 md:grid-cols-3 mx-auto max-w-[1000px]">
           {PILLARS.map((item) => (
             <div
               key={item.number}
-              className="group relative flex min-h-[360px] flex-col justify-between overflow-hidden rounded-[6px] bg-white p-7 shadow-[0_16px_45px_rgba(0,0,0,0.22)] transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_24px_55px_rgba(0,0,0,0.32)] sm:min-h-[380px] sm:p-8 lg:min-h-[310px]"
+              className="group relative flex min-h-[265px] flex-col justify-between overflow-hidden rounded-[6px] bg-white p-6 shadow-[0_16px_45px_rgba(0,0,0,0.22)] transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_24px_55px_rgba(0,0,0,0.32)] sm:min-h-[380px] sm:p-8 lg:min-h-[310px]"
             >
               {/* Top-Right Red Curved Corner Badge */}
               <div

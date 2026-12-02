@@ -139,10 +139,10 @@ export default function About() {
   return (
     <section
       id="about"
-      className="relative overflow-hidden bg-[#d70000] py-18 text-white "
+      className="relative overflow-hidden bg-[#d70000] py-12 text-white sm:py-18"
     >
       <div className="mx-auto max-w-[1320px] px-6 sm:px-10 lg:px-14">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
+        <div className="grid grid-cols-1 items-center gap-10 sm:gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Left Column: Mission Copy, CTAs & Pillars */}
           <div className="lg:col-span-6">
             <div className="mb-4 inline-flex items-center gap-2">
@@ -155,7 +155,7 @@ export default function About() {
               </span>
             </div>
 
-            <h2 className="text-[36px] font-semibold leading-[1.12] tracking-[-0.025em] text-white sm:text-[48px] ">
+            <h2 className="text-[28px] font-semibold leading-[1.12] tracking-[-0.025em] text-white sm:text-[48px] ">
               Empowering Global
               <br />
               Entrepreneurs &amp;
@@ -216,11 +216,11 @@ export default function About() {
             </div>
 
             {/* Bottom 3 Feature Pillars */}
-            <div className="mt-14 grid max-w-[500px] grid-cols-3 gap-6 sm:gap-8">
+            <div className="mt-10 grid max-w-[500px] grid-cols-3 gap-3 sm:mt-14 sm:gap-8">
               {ABOUT_PILLARS.map((pillar) => (
                 <div key={pillar.line1} className="flex flex-col items-start">
-                  <div className="mb-4">{pillar.icon}</div>
-                  <p className="text-[14px] font-medium leading-[1.35] text-white sm:text-[15px]">
+                  <div className="mb-3 scale-90 origin-left sm:mb-4 sm:scale-100">{pillar.icon}</div>
+                  <p className="text-[12px] font-medium leading-[1.35] text-white sm:text-[15px]">
                     {pillar.line1}
                     <br />
                     {pillar.line2}

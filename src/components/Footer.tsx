@@ -79,14 +79,14 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative bg-[#d70000] px-4 pb-8 pt-16 sm:px-6 sm:pt-20 lg:px-8 lg:pt-24">
+    <footer className="relative bg-[#d70000] px-3 pb-6 pt-10 sm:px-6 sm:pb-8 sm:pt-20 lg:px-8 lg:pt-24">
       <div className="mx-auto max-w-[1340px]">
         {/* Rounded White Card Container */}
-        <div className="relative overflow-hidden rounded-[26px] bg-white px-7 py-12  sm:rounded-[32px] sm:px-11 sm:py-14 lg:px-14 lg:py-16">
+        <div className="relative overflow-hidden rounded-[20px] bg-white px-5 py-9 sm:rounded-[32px] sm:px-11 sm:py-14 lg:px-14 lg:py-16">
           {/* Giant Pale-Blush Background Watermark */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute left-[22%] top-4 z-0 select-none text-[96px] font-bold leading-none tracking-[-0.03em] text-[#fdf2f2] sm:text-[145px] lg:top-6 lg:text-[185px]"
+            className="pointer-events-none absolute left-4 top-4 z-0 select-none text-[68px] font-bold leading-none tracking-[-0.03em] text-[#fdf2f2] sm:left-[22%] sm:text-[145px] lg:top-6 lg:text-[185px]"
           >
             TYPPRO
           </div>
@@ -397,7 +397,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom Copyright & Utility Bar */}
-        <div className="mt-7 flex flex-col items-center justify-between gap-4 px-2 text-[12.5px] text-white sm:flex-row">
+        <div className="mt-7 flex flex-col items-center justify-between gap-4 px-2 text-center text-[12px] text-white sm:flex-row sm:text-left sm:text-[12.5px]">
           <p>
             © Copyright{" "}
             <span className="font-medium text-white">2026</span> by TYPPRO.

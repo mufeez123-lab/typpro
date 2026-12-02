@@ -93,14 +93,14 @@ export default function Contact({ extraClassName = "" }: ContactProps) {
       {/* =========================================================================
           SECTION 1: Top Hero Header
           ========================================================================= */}
-            <section className=" px-6 pt-10 pb-12 sm:px-22 sm:pt-14  h-[58vh]  bg-[#d70000] -mt-[120px]">
+      <section className="px-6 pt-10 pb-12 sm:px-22 sm:pt-14 h-auto min-h-[340px] sm:h-[58vh] bg-[#d70000] -mt-[120px]">
         {/* Small uppercase tag with diagonal arrow */}
       
 
         {/* 2-Column Header Grid */}
-        <div className="mt-38 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-12 lg:items-start">
+        <div className="mt-28 sm:mt-38 grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-12 lg:gap-12 lg:items-start">
           {/* Main Large Headline */}
-          <div className="lg:col-span-6">
+          <div className="relative lg:col-span-6">
                <Link
           href="#form"
           className="inline-flex items-center mt-[-24px] group absolute gap-1.5 text-[12px] font-bold tracking-wider text-white uppercase hover:opacity-80 transition-opacity"
@@ -116,13 +116,13 @@ export default function Contact({ extraClassName = "" }: ContactProps) {
             <path strokeLinecap="round" strokeLinejoin="round" d="M7 17L17 7M17 7H9M17 7V15" />
           </svg>
         </Link>
-            <h1 className="text-[32px] font-bold leading-[1.18] tracking-[-0.03em] text-white sm:text-[38px] ">
+            <h1 className="text-[26px] font-bold leading-[1.18] tracking-[-0.03em] text-white sm:text-[38px] ">
 Let’s simplify your UAE business journey. Contact us today!            </h1>
           </div>
 
           {/* Right Explanatory Paragraph */}
           <div className="lg:col-span-5 lg:pt-2 items-center">
-            <p className="text-[13.5px] font-normal leading-[1.7] text-white sm:text-[14.5px] mt-5">
+            <p className="text-[13.5px] font-normal leading-[1.7] text-white sm:text-[14.5px] mt-1 sm:mt-5">
           Let’s make your UAE business journey simple. Get in touch with our expert team today and move forward confidently.
             </p>
           </div>
@@ -233,15 +233,15 @@ Let’s simplify your UAE business journey. Contact us today!            </h1>
       {/* =========================================================================
           SECTION 3: Interactive Google Map + SEND A MESSAGE Form Box
           ========================================================================= */}       
-      <section id="form" className="mx-auto  px-6 py-14 sm:px-10  lg:px-6 ">
+      <section id="form" className="mx-auto px-4 py-10 sm:px-10 sm:py-14 lg:px-6">
         <div className="rounded-[10px] bg-[#f8fafc] border border-[#edf2f7] p-3 shadow-sm">
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-24 items-stretch">
+          <div className="grid grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-2 lg:gap-24 items-stretch">
             {/* Left Column: Interactive Map */}
-            <div className="relative min-h-[420px] w-full rounded-[10px] overflow-hidden border border-[#e2e8f0] shadow-sm">
+            <div className="relative min-h-[280px] sm:min-h-[420px] w-full rounded-[10px] overflow-hidden border border-[#e2e8f0] shadow-sm">
               <iframe
                 title="Office Location Map"
                 src="https://maps.google.com/maps?q=Al%20Souq%20Al%20Kabeer%2C%20Bur%20Dubai%2C%20Dubai&t=&z=14&ie=UTF8&iwloc=&output=embed"
-                className="h-full w-full min-h-[420px] border-0"
+                className="h-full w-full min-h-[280px] sm:min-h-[420px] border-0"
                 loading="lazy"
                 allowFullScreen
               />
@@ -251,7 +251,7 @@ Let’s simplify your UAE business journey. Contact us today!            </h1>
             </div>
 
             {/* Right Column: SEND A MESSAGE Form */}
-            <div className="flex flex-col justify-center py-18" >
+            <div className="flex flex-col justify-center px-2 py-6 sm:px-4 lg:px-0 lg:py-18" >
               <h3 className="text-[24px] font-bold  text-[#111827] uppercase">
                 SEND A MESSAGE
               </h3>

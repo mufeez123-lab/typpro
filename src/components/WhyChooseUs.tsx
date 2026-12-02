@@ -178,7 +178,7 @@ export default function WhyChooseUs() {
   return (
     <section
       id="why-choose-us"
-      className="relative overflow-hidden bg-white py-18"
+      className="relative overflow-hidden bg-white py-12 sm:py-18"
     >
       {/* Dotted World Map Background (map2.svg already carries built-in 0.08 opacity) */}
       <div
@@ -215,7 +215,7 @@ export default function WhyChooseUs() {
 
           {/* Right Heading & Copy */}
           <div className="lg:col-span-6">
-            <h2 className="text-[30px] font-semibold leading-[1.18] tracking-[-0.02em] text-[#d70000] sm:text-[48px] ">
+            <h2 className="text-[26px] font-semibold leading-[1.18] tracking-[-0.02em] text-[#d70000] sm:text-[48px] ">
               Empowering Your Business Vision in the UAE.
             </h2>
 
@@ -226,7 +226,7 @@ export default function WhyChooseUs() {
         </div>
 
         {/* Bottom 4-Column Metrics Row */}
-        <div className="mx-auto mt-20 grid max-w-[1240px] grid-cols-1 gap-10 text-center sm:mt-24 sm:grid-cols-2 lg:grid-cols-4 md:gap-8 lg:mt-28 lg:pb-8">
+        <div className="mx-auto mt-12 grid max-w-[1240px] grid-cols-2 gap-x-5 gap-y-8 text-center sm:mt-24 sm:grid-cols-2 sm:gap-10 lg:grid-cols-4 md:gap-8 lg:mt-28 lg:pb-8">
           {STATS.map((stat) => (
             <div
               key={stat.label}
@@ -238,7 +238,7 @@ export default function WhyChooseUs() {
               </div> */}
 
               {/* Large Crimson Stat Figure */}
-              <p className="mt-7 text-[44px] font-medium leading-none tracking-[-0.02em] text-[#d70000] sm:text-[48px] lg:text-[52px]">
+              <p className="mt-2 text-[34px] font-medium leading-none tracking-[-0.02em] text-[#d70000] sm:mt-7 sm:text-[48px] lg:text-[52px]">
                 <Counter value={stat.value} />
               </p>
 

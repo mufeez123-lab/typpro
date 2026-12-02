@@ -50,11 +50,11 @@ export default function BusinessSetup() {
   return (
     <section
       id="business-setup"
-      className="relative bg-[#faf6f6] py-18"
+      className="relative bg-[#faf6f6] py-12 sm:py-18"
     >
       <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
         {/* Top Header Row: Heading Left + CTA Right */}
-        <div className="mb-12 flex flex-col gap-6 md:mb-14 md:flex-row md:items-end md:justify-between">
+        <div className="mb-8 flex flex-col gap-5 sm:mb-12 md:mb-14 md:flex-row md:items-end md:justify-between">
           <div>
             <div className="inline-flex items-center gap-2">
               <span
@@ -66,7 +66,7 @@ export default function BusinessSetup() {
               </span>
             </div>
 
-            <h2 className="mt-3 text-[34px] font-semibold leading-[1.15] tracking-[-0.025em] text-[#1a1112] sm:text-[42px] lg:text-[48px]">
+            <h2 className="mt-3 text-[28px] font-semibold leading-[1.15] tracking-[-0.025em] text-[#1a1112] sm:text-[42px] lg:text-[48px]">
               Tailored Solutions for Your <br/> Business
             </h2>
           </div>
@@ -86,7 +86,7 @@ export default function BusinessSetup() {
           {BUSINESS_SETUP_CARDS.map((card) => (
             <article
               key={card.title}
-              className={`group relative flex min-h-[380px] flex-col justify-end overflow-hidden rounded-[15px] bg-[#1e0a0c] sm:min-h-[430px] lg:min-h-[390px] ${card.spanClass}`}
+              className={`group relative flex min-h-[300px] flex-col justify-end overflow-hidden rounded-[15px] bg-[#1e0a0c] sm:min-h-[430px] lg:min-h-[390px] ${card.spanClass}`}
             >
               {/* Full-bleed background photography */}
               <Image
@@ -110,21 +110,21 @@ export default function BusinessSetup() {
               />
 
               {/* Bottom-aligned card content with smooth upward lift on hover */}
-              <div className="relative z-10 p-7 transition-transform duration-500 ease-out group-hover:-translate-y-3 sm:px-9 lg:px-10">
-                <h3 className="text-[22px] font-medium leading-[1.25] tracking-[-0.015em] text-white sm:text-[26px]">
+              <div className="relative z-10 p-5 transition-transform duration-500 ease-out lg:group-hover:-translate-y-3 sm:p-7 sm:px-9 lg:px-10">
+                <h3 className="text-[20px] font-medium leading-[1.25] tracking-[-0.015em] text-white sm:text-[26px]">
                   {card.title}
                 </h3>
 
                 <p
                   title={card.description}
-                  className="mt-2.5 max-w-full truncate text-[14px] font-normal leading-[1.6] text-white/80 sm:text-[15px]"
+                  className="mt-2 max-w-full line-clamp-2 text-[13.5px] font-normal leading-[1.6] text-white/85 sm:mt-2.5 sm:line-clamp-none sm:truncate sm:text-[15px]"
                 >
                   {card.description}
                 </p>
 
-                <div className="grid grid-rows-[0fr] opacity-0 transition-all duration-500 ease-out group-hover:grid-rows-[1fr] group-hover:opacity-100">
+                <div className="grid grid-rows-[1fr] opacity-100 transition-all duration-500 ease-out lg:grid-rows-[0fr] lg:opacity-0 lg:group-hover:grid-rows-[1fr] lg:group-hover:opacity-100">
                   <div className="overflow-hidden">
-                    <div className="pt-5 translate-y-3 transition-transform duration-500 ease-out group-hover:translate-y-0">
+                    <div className="pt-3 translate-y-0 transition-transform duration-500 ease-out lg:pt-5 lg:translate-y-3 lg:group-hover:translate-y-0">
                       <Link
                         href={card.href}
                         className="inline-flex items-center gap-2 text-[14px] font-medium text-white transition-colors duration-200 hover:text-white/85"

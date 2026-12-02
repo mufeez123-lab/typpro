@@ -4,15 +4,10 @@ import {
   ServiceItem,
   getServiceBySlug,
   getServiceDetailContent,
-  getServiceExtendedSections,
   getSidebarServices,
 } from "@/data/servicesData";
-import ServiceBottomCtaSection from "./ServiceBottomCtaSection";
-import ServiceFaqSection from "./ServiceFaqSection";
-import ServiceFeaturesSection from "./ServiceFeaturesSection";
 import ServiceHighlightsSection from "./ServiceHighlightsSection";
 import ServiceOverviewSection from "./ServiceOverviewSection";
-import ServiceProgressSection from "./ServiceProgressSection";
 import ServiceShowcaseSection from "./ServiceShowcaseSection";
 import ServiceSidebar from "./ServiceSidebar";
 import ServiceSupportSection from "./ServiceSupportSection";
@@ -27,7 +22,6 @@ export default function ServiceDetails({ slug, service }: ServiceDetailsProps) {
     service ?? (slug ? getServiceBySlug(slug) : undefined) ?? SERVICES_DATA[0];
 
   const detailContent = getServiceDetailContent(activeService);
-  const extendedSections = getServiceExtendedSections(activeService);
   const relatedServices = getSidebarServices(activeService);
 
   return (
@@ -54,13 +48,13 @@ export default function ServiceDetails({ slug, service }: ServiceDetailsProps) {
           </svg>
 
           {/* Main 2-Column Content Container */}
-          <div className="relative z-10 mx-auto max-w-[1320px] px-6 pt-20 pb-16 sm:px-10 sm:pt-28 sm:pb-24 lg:px-16 lg:pt-32 lg:pb-28">
-            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-10">
+          <div className="relative z-10 mx-auto max-w-[1320px] px-5 pt-12 pb-10 sm:px-10 sm:pt-28 sm:pb-24 lg:px-16 lg:pt-32 lg:pb-28">
+            <div className="grid grid-cols-1 gap-5 sm:gap-8 lg:grid-cols-12 lg:items-start lg:gap-10">
               {/* Left Column: Infinite-Rotating Ring Image + Service Title */}
               <div className="relative lg:col-span-6">
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none select-none absolute -left-8 top-[22px] z-0 h-[120px] w-[120px] -translate-y-1/2 sm:-left-11 sm:top-[28px] sm:h-[150px] sm:w-[150px] lg:-left-14 lg:top-[32px] lg:h-[172px] lg:w-[172px]"
+                  className="pointer-events-none opacity-10 select-none absolute -left-4 top-[18px] z-0 h-[88px] w-[88px] -translate-y-1/2 sm:-left-11 sm:top-[28px] sm:h-[150px] sm:w-[150px] lg:-left-14 lg:top-[32px] lg:h-[172px] lg:w-[172px]"
                 >
                   <Image
                     src="/images/icon.png"
@@ -72,7 +66,7 @@ export default function ServiceDetails({ slug, service }: ServiceDetailsProps) {
                   />
                 </div>
 
-                <h1 className="relative z-10 text-[34px] font-bold leading-[1.12] tracking-[-0.025em] text-[#0a0a0a] sm:text-[46px] lg:text-[52px] xl:text-[56px]">
+                <h1 className="relative z-10 text-[28px] font-bold leading-[1.12] tracking-[-0.025em] text-[#0a0a0a] sm:text-[46px] lg:text-[52px] xl:text-[56px]">
                   {activeService.name}
                 </h1>
               </div>
@@ -128,19 +122,8 @@ export default function ServiceDetails({ slug, service }: ServiceDetailsProps) {
                 serviceName={activeService.name}
                 paragraphs={detailContent.supportParagraphs}
               />
-
-              {/* Sub-Section 2.5: Key Features and Benefits (2x2 Grid) */}
-              <ServiceFeaturesSection features={extendedSections.features} />
-
-              {/* Sub-Section 2.6: Working Progress (4-Step Cards) */}
-              <ServiceProgressSection steps={extendedSections.progressSteps} />
-
-              {/* Sub-Section 2.7: Bottom Red CTA Banner */}
-              <ServiceBottomCtaSection heading={extendedSections.ctaHeading} />
-
-              {/* Sub-Section 2.8: FAQ Accordion */}
-              <ServiceFaqSection />
             </div>
+          
 
             {/* Right Sidebar Column: Sticky & Non-Scrollable */}
             <ServiceSidebar

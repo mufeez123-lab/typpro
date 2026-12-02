@@ -72,14 +72,14 @@ export default function About({ extraClassName = "" }: AboutProps) {
       {/* =========================================================================
           SECTION 1: Top Hero Header
           ========================================================================= */}
-      <section className=" px-6 pt-10 pb-12 sm:px-22 sm:pt-14  h-[58vh]  bg-[#d70000] -mt-[120px]">
+      <section className="px-6 pt-10 pb-12 sm:px-22 sm:pt-14 h-auto min-h-[340px] sm:h-[58vh] bg-[#d70000] -mt-[120px]">
         {/* Small uppercase tag with diagonal arrow */}
       
 
         {/* 2-Column Header Grid */}
-        <div className="mt-38 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-12 lg:items-start">
+        <div className="mt-28 sm:mt-38 grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-12 lg:gap-12 lg:items-start">
           {/* Main Large Headline */}
-          <div className="lg:col-span-6 ">
+          <div className="relative lg:col-span-6">
               <Link
           href="#form"
           className="inline-flex items-center mt-[-24px] group absolute gap-1.5 text-[12px] font-bold tracking-wider text-white uppercase hover:opacity-80 transition-opacity"
@@ -95,13 +95,13 @@ export default function About({ extraClassName = "" }: AboutProps) {
             <path strokeLinecap="round" strokeLinejoin="round" d="M7 17L17 7M17 7H9M17 7V15" />
           </svg>
         </Link>
-            <h1 className="text-[32px] font-bold leading-[1.18] tracking-[-0.03em] text-white sm:text-[38px] ">
+            <h1 className="text-[26px] font-bold leading-[1.18] tracking-[-0.03em] text-white sm:text-[38px] ">
 Your trusted partner for business success in the UAE.            </h1>
           </div>
 
           {/* Right Explanatory Paragraph */}
           <div className="lg:col-span-5 lg:pt-2 items-center">
-            <p className="text-[13.5px] font-normal leading-[1.7] text-white sm:text-[14.5px] mt-5">
+            <p className="text-[13.5px] font-normal leading-[1.7] text-white sm:text-[14.5px] mt-1 sm:mt-5">
            We simplify business setup with expert guidance and trusted UAE solutions, making your business journey seamless and successful.
             </p>
           </div>
@@ -113,7 +113,7 @@ Your trusted partner for business success in the UAE.            </h1>
           ========================================================================= */}
       <section
         aria-label="Our team and creative process"
-        className="w-full overflow-hidden  py-0"
+        className="w-full overflow-hidden py-6 sm:py-0"
       >
         <div className="flex  w-full items-center overflow-hidden sm:h-[78vh]">
           <div className="gallery-auto-track flex w-max">
@@ -211,7 +211,7 @@ Your trusted partner for business success in the UAE.            </h1>
           <div className="text-center">
           
 
-            <h2 className="mx-auto mt-3 max-w-[1250px] text-[25px] font-semibold leading-tight tracking-[-0.02em] text-[#111111] sm">
+            <h2 className="mx-auto mt-3 max-w-[1250px] text-[20px] font-semibold leading-tight tracking-[-0.02em] text-[#111111] sm:text-[25px]">
               Trusted PRO Services Partner Across All Dubai &amp; UAE Government Departments
             </h2>
           </div>
@@ -443,7 +443,7 @@ function OurProjects() {
               Our Project
             </p>
 
-            <h2 className="mt-2 text-[38px] font-semibold uppercase leading-[1.05] tracking-[-1.7px] text-white  ">
+            <h2 className="mt-2 text-[28px] font-semibold uppercase leading-[1.05] tracking-[-1px] text-white sm:text-[38px] sm:tracking-[-1.7px]">
               Comprehensive
               <br />
               Industry Solution
@@ -714,7 +714,8 @@ function OurProjects() {
           }
 
           .project-panel.is-active {
-            height: 440px;
+            height: auto;
+            min-height: 430px;
           }
 
           .project-panel-tab {

@@ -308,7 +308,7 @@ export default function ChartersBenefits() {
   return (
     <section
       id="charters-benefits"
-      className="relative overflow-hidden bg-white py-20 "
+      className="relative overflow-hidden bg-white py-12 sm:py-20 "
     >
       <div className="mx-auto max-w-[1200px] px-6 text-center sm:px-10">
         {/* Main Section Heading */}

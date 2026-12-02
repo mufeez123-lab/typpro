@@ -140,7 +140,7 @@ export default function Services() {
   return (
     <section
       id="services"
-      className="relative overflow-hidden bg-[#f3f4f8] py-20 sm:py-20"
+      className="relative overflow-hidden bg-[#f3f4f8] py-12 sm:py-20"
     >
       <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
         {/* Top Header Row */}

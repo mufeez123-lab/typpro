@@ -42,7 +42,7 @@ export default async function ServiceSlugPage({
   }
 
   return (
-    <main className="relative min-h-screen w-full bg-white">
+    <main className="relative min-h-screen w-full overflow-x-clip bg-white">
       <Navbar />
       <div className="pt-[86px]">
         <ServiceDetails service={service} />

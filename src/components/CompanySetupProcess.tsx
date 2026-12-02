@@ -81,11 +81,11 @@ export default function CompanySetupProcess() {
         className="pointer-events-none absolute left-0 right-0 top-0 h-[240px] sm:h-[280px] lg:h-[300px] bg-white"
       />
 
-      <div className="relative z-10 mx-auto max-w-[1140px] px-6 pt-6 sm:px-10 sm:pt-10 lg:px-12 lg:pt-12 pb-24 sm:pb-32">
+      <div className="relative z-10 mx-auto max-w-[1140px] px-5 pt-6 sm:px-10 sm:pt-10 lg:px-12 lg:pt-12 pb-16 sm:pb-32">
         {/* PART 1: Top Hero / Flight Booking Banner with Overhanging Widget */}
         <div className="relative w-full">
           {/* Banner Main Container */}
-          <div className="relative min-h-[460px] sm:min-h-[480px] lg:min-h-[470px] w-full overflow-hidden rounded-[10px] ">
+          <div className="relative min-h-[360px] sm:min-h-[480px] lg:min-h-[470px] w-full overflow-hidden rounded-[10px] ">
             {/* Background Photography: Dubai Skyline / Business Center */}
             <div className="pointer-events-none absolute inset-0 z-0 select-none">
               <Image
@@ -105,12 +105,12 @@ export default function CompanySetupProcess() {
             </div>
 
             {/* Left Column Content: Play Button, Heading, CTA */}
-            <div className="relative z-10 flex min-h-[460px] sm:min-h-[480px] lg:min-h-[470px] flex-col justify-center p-8 sm:p-12 lg:w-[60%] lg:p-14">
+            <div className="relative z-10 flex min-h-[360px] sm:min-h-[480px] lg:min-h-[470px] flex-col justify-center p-6 sm:p-12 lg:w-[60%] lg:p-14">
               {/* Play Button */}
               <button
                 type="button"
                 aria-label="Watch video"
-                className="group/play mb-8 flex h-14 w-14 items-center justify-center rounded-full border border-white/30 bg-white/20 backdrop-blur-md shadow-lg transition-transform duration-300 hover:scale-110 hover:bg-white/30 focus:outline-none"
+                className="group/play mb-6 sm:mb-8 flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full border border-white/30 bg-white/20 backdrop-blur-md shadow-lg transition-transform duration-300 hover:scale-110 hover:bg-white/30 focus:outline-none"
               >
                 <svg
                   className="ml-0.5 h-5 w-5 fill-[#e03a3e] text-[#e03a3e] transition-transform duration-200 group-hover/play:scale-110"
@@ -121,7 +121,7 @@ export default function CompanySetupProcess() {
               </button>
 
               {/* Banner Heading */}
-              <h3 className="max-w-[460px] text-[32px] font-semibold leading-[1.05] tracking-[-0.02em] text-white sm:text-[48px] ">
+              <h3 className="max-w-[460px] text-[26px] font-semibold leading-[1.08] tracking-[-0.02em] text-white sm:text-[48px] sm:leading-[1.05]">
                 Business Setup
                 <br />
                 in UAE – Calculate
@@ -355,10 +355,10 @@ export default function CompanySetupProcess() {
         </div>
 
         {/* PART 2: Simplified Process of Company Setup in UAE (3x3 Grid) */}
-        <div className="mt-20 sm:mt-24 lg:mt-28">
-          <div className="grid grid-cols-1 gap-2 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-14 sm:mt-24 lg:mt-28">
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-2 lg:grid-cols-3">
             {/* Slot 1: Section Title Block */}
-            <div className="flex flex-col justify-center pr-4">
+            <div className="flex flex-col justify-center pb-2 pr-4 md:pb-0">
               <h2 className="text-[28px] font-semibold leading-[1.18] tracking-[-0.025em] text-white sm:text-[30px] ">
                 Simplified Process of
                 <br />
