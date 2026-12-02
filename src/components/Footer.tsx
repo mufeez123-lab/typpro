@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FormEvent, useState } from "react";
+import { sendFormEmail } from "@/lib/sendFormEmail";
 
 const FOOTER_COLUMNS = [
   {
@@ -46,13 +47,35 @@ const BOTTOM_LINKS = [
 
 export default function Footer() {
   const [email, setEmail] = useState("");
+  const [submitting, setSubmitting] = useState(false);
   const [subscribed, setSubscribed] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  const handleSubscribe = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubscribe = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!email.trim()) return;
-    setSubscribed(true);
-    setEmail("");
+    if (!email.trim() || submitting) return;
+
+    setSubmitting(true);
+    setError(null);
+    setSubscribed(false);
+
+    const result = await sendFormEmail({
+      subject: "[TYPPRO Newsletter] New Subscriber",
+      source: "Footer Newsletter Form",
+      replyTo: email.trim(),
+      fields: {
+        "Subscriber Email": email.trim(),
+      },
+    });
+
+    setSubmitting(false);
+
+    if (result.ok) {
+      setSubscribed(true);
+      setEmail("");
+    } else {
+      setError(result.error ?? "Unable to subscribe right now.");
+    }
   };
 
   return (
@@ -114,9 +137,16 @@ export default function Footer() {
                   />
                   <button
                     type="submit"
-                    className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 text-[11.5px] font-semibold uppercase tracking-[0.06em] text-[#c8102e] transition-colors hover:text-[#d70000]"
+                    disabled={submitting}
+                    className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 text-[11.5px] font-semibold uppercase tracking-[0.06em] text-[#c8102e] transition-colors hover:text-[#d70000] disabled:opacity-60"
                   >
-                    <span>{subscribed ? "SENT" : "SUBSCRIBE"}</span>
+                    <span>
+                      {submitting
+                        ? "SENDING..."
+                        : subscribed
+                        ? "SENT"
+                        : "SUBSCRIBE"}
+                    </span>
                     <svg
                       width="13"
                       height="13"
@@ -133,6 +163,12 @@ export default function Footer() {
                     </svg>
                   </button>
                 </form>
+
+                {error && (
+                  <p className="mt-2 text-[12px] font-medium text-[#b91c1c]">
+                    {error}
+                  </p>
+                )}
 
                 {subscribed && (
                   <p className="mt-2 text-[12px] font-medium text-[#d70000]">

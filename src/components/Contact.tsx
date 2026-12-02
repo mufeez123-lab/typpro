@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import React, { useState } from "react";
+import { RECIPIENT_EMAIL, sendFormEmail } from "@/lib/sendFormEmail";
 
 export interface ContactProps {
   extraClassName?: string;
@@ -46,14 +47,41 @@ export default function Contact({ extraClassName = "" }: ContactProps) {
   const [activeFaq, setActiveFaq] = useState<number | null>(0);
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
+    setError(null);
+    setSubmitted(false);
+
+    const result = await sendFormEmail({
+      subject: formData.subject
+        ? `[TYPPRO Contact] ${formData.subject}`
+        : `[TYPPRO Contact] New message from ${formData.fullName}`,
+      source: "Contact Page Form",
+      replyTo: formData.email,
+      fields: {
+        "Full Name": formData.fullName,
+        Email: formData.email,
+        Subject: formData.subject || "General Inquiry",
+        Message: formData.message,
+      },
+    });
+
+    setLoading(false);
+
+    if (result.ok) {
       setSubmitted(true);
-    }, 600);
+      setFormData({
+        fullName: "",
+        email: "",
+        subject: "",
+        message: "",
+      });
+    } else {
+      setError(result.error ?? "Failed to send message.");
+    }
   };
 
   const toggleFaq = (index: number) => {
@@ -305,6 +333,19 @@ Let’s simplify your UAE business journey. Contact us today!            </h1>
                 >
                   <span>{loading ? "SENDING..." : "→ SEND MESSAGE"}</span>
                 </button>
+
+                {/* Error Feedback */}
+                {error && (
+                  <div className="rounded-[8px] border border-[#fecaca] bg-[#fef2f2] p-3.5 text-center text-[12.5px] font-medium text-[#991b1b]">
+                    {error}{" "}
+                    <a
+                      href={`mailto:${RECIPIENT_EMAIL}`}
+                      className="underline font-semibold"
+                    >
+                      {RECIPIENT_EMAIL}
+                    </a>
+                  </div>
+                )}
 
                 {/* Success Feedback */}
                 {submitted && (

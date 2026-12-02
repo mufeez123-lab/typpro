@@ -462,3 +462,571 @@ export function getAllServiceSlugs(): string[] {
 export function getServicesByCategory(category: string): ServiceItem[] {
   return SERVICES_DATA.filter((service) => service.category === category);
 }
+
+export interface ServiceDetailContent {
+  overviewHeading: string;
+  overviewParagraphs: [string, string];
+  galleryImages: [
+    { src: string; alt: string },
+    { src: string; alt: string },
+  ];
+  highlightHeading: string;
+  highlightDescription: string;
+  showcaseImage: string;
+  showcaseTitle: string;
+  showcaseHighlights: string[];
+  supportImage: string;
+  supportParagraphs: [string, string];
+}
+
+const CATEGORY_CONTENT_MAP: Record<
+  string,
+  (service: ServiceItem) => ServiceDetailContent
+> = {
+  "PRO & Visa Services": (service) => ({
+    overviewHeading: `End-to-End ${service.name} for UAE Businesses & Residents`,
+    overviewParagraphs: [
+      `At the core of our ${service.name} is a commitment to removing every administrative bottleneck across Dubai and federal immigration channels. By combining authorized government portal access with dedicated PRO specialists, we manage entry permits, status changes, medical fitness bookings, and residency stamping with complete accuracy.`,
+      `Our structured processing workflow keeps investors, HR managers, and families informed at every milestone. Each filing is pre-audited against the latest ICP, GDRFA, and MOHRE guidelines so your approvals move through without costly rejections or unexpected delays.`,
+    ],
+    galleryImages: [
+      {
+        src: "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=85",
+        alt: `${service.name} consultation team`,
+      },
+      {
+        src: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=85",
+        alt: "UAE government clearance planning",
+      },
+    ],
+    highlightHeading:
+      "Regulatory accuracy is the foundation of smooth UAE immigration",
+    highlightDescription:
+      "Navigating UAE residency, Emirates ID biometrics, and labour quotas requires constant alignment with evolving federal regulations. Our specialists coordinate directly with Amer, Tasheel, and ICP centers to guarantee compliant documentation and predictable turnaround times.",
+    showcaseImage:
+      "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1600&q=85",
+    showcaseTitle: `How TYPPRO Delivers ${service.name}`,
+    showcaseHighlights: [
+      "Document pre-verification & Arabic typing compliant with UAE authorities",
+      "Fast-track scheduling for medical fitness & Emirates ID biometrics",
+      "Real-time application tracking with a dedicated corporate PRO advisor",
+    ],
+    supportImage:
+      "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=85",
+    supportParagraphs: [
+      `Proactive renewal tracking is a major operational advantage, protecting your organization from overstay fines and frozen establishment cards. Whether onboarding international executives or renewing family sponsorships, our real-time alerts keep you fully compliant.`,
+      `Moreover, partnering with TYPPRO for ${service.name} frees your internal HR team from queue management and portal troubleshooting—delivering measurable time savings and transparent government fee receipts on every transaction.`,
+    ],
+  }),
+
+  "Tax & Accounting": (service) => ({
+    overviewHeading: `Precision ${service.name} Built for UAE FTA Compliance`,
+    overviewParagraphs: [
+      `Navigating the UAE Federal Tax Authority landscape demands disciplined financial reporting and up-to-date statutory knowledge. Our ${service.name} combine certified tax advisory with structured bookkeeping so your Mainland or Free Zone entity remains audit-ready year-round.`,
+      `We review your chart of accounts, reconcile taxable supplies and deductible expenses, and prepare clear, verifiable tax filings ahead of every statutory deadline—protecting your business from late-filing penalties and compliance gaps.`,
+    ],
+    galleryImages: [
+      {
+        src: "https://images.unsplash.com/photo-1554224154-26032ffc0d07?auto=format&fit=crop&w=1200&q=85",
+        alt: "UAE financial auditing and tax analysis",
+      },
+      {
+        src: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=85",
+        alt: "Corporate tax and VAT preparation",
+      },
+    ],
+    highlightHeading:
+      "Structured financial governance safeguards your long-term growth",
+    highlightDescription:
+      "Clean accounting records do more than satisfy Federal Tax Authority mandates—they empower leadership with accurate cash-flow visibility, Qualifying Free Zone Person eligibility insights, and investor-ready financial statements.",
+    showcaseImage:
+      "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=85",
+    showcaseTitle: `Inside Our ${service.name} Framework`,
+    showcaseHighlights: [
+      "FTA portal registration, TRN issuance, and tax group structuring",
+      "Quarterly VAT reconciliation & annual Corporate Tax return filing",
+      "Audit-ready documentation aligned with IFRS and UAE tax decrees",
+    ],
+    supportImage:
+      "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=1000&q=85",
+    supportParagraphs: [
+      "Real-time financial reporting gives founders immediate clarity into margins, VAT liabilities, and corporate tax thresholds. Instead of scrambling at quarter-end, your leadership makes informed capital decisions with confidence.",
+      "Our advisors stay continuously aligned with Ministry of Finance decisions and FTA public clarifications, ensuring your tax strategy captures every lawful relief while maintaining 100% regulatory compliance.",
+    ],
+  }),
+
+  "Business Licensing": (service) => ({
+    overviewHeading: `Seamless ${service.name} Across Dubai DET & UAE Authorities`,
+    overviewParagraphs: [
+      `Your trade licence is the legal backbone of your UAE operations. Our ${service.name} ensure every business activity code, legal structure, and external ministry approval aligns precisely with your commercial roadmap.`,
+      `From initial trade name reservation and Memorandum of Association notarization to Ejari coordination and payment voucher issuance, TYPPRO executes every licensing step swiftly with transparent, itemized government receipts.`,
+    ],
+    galleryImages: [
+      {
+        src: "https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&w=1200&q=85",
+        alt: "Trade licence documentation review",
+      },
+      {
+        src: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=85",
+        alt: "Dubai business district corporate towers",
+      },
+    ],
+    highlightHeading:
+      "Choosing the right licensing structure accelerates market entry",
+    highlightDescription:
+      "Selecting accurate DET or Free Zone activity codes prevents banking delays and costly future amendments. Our licensing consultants map out all external approvals upfront so your company launches smoothly and scales without friction.",
+    showcaseImage:
+      "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1600&q=85",
+    showcaseTitle: `Streamlined ${service.name} Process`,
+    showcaseHighlights: [
+      "Activity selection & jurisdiction advisory for 100% foreign ownership",
+      "Trade name reservation, initial approval, and MOA attestation",
+      "Fast licence issuance, Ejari coordination, and establishment card setup",
+    ],
+    supportImage:
+      "https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1000&q=85",
+    supportParagraphs: [
+      "Dedicated lifecycle management means your trade licence never risks suspension or penalty. We monitor renewal windows, partner changes, and commercial activity expansions so your legal standing stays spotless.",
+      "Combined with our corporate banking introduction and PRO clearing support, TYPPRO delivers an end-to-end compliance foundation that helps your enterprise focus entirely on clients and revenue.",
+    ],
+  }),
+};
+
+export function getServiceDetailContent(
+  service: ServiceItem
+): ServiceDetailContent {
+  const categoryFactory = CATEGORY_CONTENT_MAP[service.category];
+  if (categoryFactory) {
+    return categoryFactory(service);
+  }
+
+  return {
+    overviewHeading: `Strategic ${service.name} Tailored for UAE Growth`,
+    overviewParagraphs: [
+      `At the heart of our ${service.name} is a proven methodology designed to make operating in Dubai and the wider UAE effortless. By pairing deep regulatory expertise with direct government authority coordination, we eliminate complex paperwork and deliver predictable timelines for founders and corporate teams.`,
+      `Every engagement is customized around your commercial objectives—covering jurisdiction advisory, statutory documentation, government clearances, and post-setup operational support under one transparent service agreement.`,
+    ],
+    galleryImages: [
+      {
+        src: "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=85",
+        alt: `${service.name} advisory specialists`,
+      },
+      {
+        src: "https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1200&q=85",
+        alt: "Modern Dubai executive workspace",
+      },
+    ],
+    highlightHeading:
+      "Smart corporate structuring is essential for sustainable expansion",
+    highlightDescription:
+      "Building the right foundation from day one optimizes licensing costs, simplifies corporate bank account approvals, and ensures seamless visa eligibility as your UAE team expands across regional and international markets.",
+    showcaseImage:
+      "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1600&q=85",
+    showcaseTitle: `Your Step-by-Step Guide to ${service.name}`,
+    showcaseHighlights: [
+      "Bespoke jurisdiction & activity blueprint with 100% ownership clarity",
+      "Complete government clearing, notary coordination, and compliance filing",
+      "Dedicated post-incorporation banking, visa, and tax advisory support",
+    ],
+    supportImage:
+      "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=85",
+    supportParagraphs: [
+      `Real-time milestone updates are built into every ${service.name} mandate, giving you full transparency from initial submission to final approval. Whether launching a new entity or restructuring an existing operation, you stay agile and in control.`,
+      `Moreover, working with TYPPRO gives your business a measurable competitive edge—combining fast UAE government execution, zero hidden fees, and ongoing corporate advisory tailored to your long-term vision.`,
+    ],
+  };
+}
+
+export function getSidebarServices(activeService: ServiceItem): ServiceItem[] {
+  const sameCategory = SERVICES_DATA.filter(
+    (s) => s.category === activeService.category
+  );
+
+  const selected: ServiceItem[] = [];
+  const seen = new Set<string>();
+
+  for (const item of sameCategory) {
+    if (!seen.has(item.slug) && selected.length < 5) {
+      selected.push(item);
+      seen.add(item.slug);
+    }
+  }
+
+  // Ensure activeService is always included
+  if (!seen.has(activeService.slug)) {
+    selected.unshift(activeService);
+    seen.add(activeService.slug);
+  }
+
+  // Top up to 5 items with core services if category has fewer than 5
+  const fallbackPool = SERVICES_DATA.filter(
+    (s) => s.category === "Core Services" || s.category === "PRO & Visa Services"
+  );
+  for (const item of fallbackPool) {
+    if (!seen.has(item.slug) && selected.length < 5) {
+      selected.push(item);
+      seen.add(item.slug);
+    }
+  }
+
+  return selected.slice(0, 5);
+}
+
+export interface ServiceFeatureItem {
+  number: string;
+  title: string;
+  description: string;
+  iconKey: "quality" | "experts" | "delivery" | "cost";
+}
+
+export interface ServiceProgressStep {
+  stepNumber: string;
+  title: string;
+  description: string;
+  bullets: [string, string, string, string];
+  accent: "dark" | "red";
+}
+
+export interface ServiceTestimonialItem {
+  name: string;
+  role: string;
+  quote: string;
+  rating: number;
+  ratingLabel: string;
+  avatar: string;
+}
+
+export interface ServiceExtendedSections {
+  features: [
+    ServiceFeatureItem,
+    ServiceFeatureItem,
+    ServiceFeatureItem,
+    ServiceFeatureItem,
+  ];
+  progressSteps: [
+    ServiceProgressStep,
+    ServiceProgressStep,
+    ServiceProgressStep,
+    ServiceProgressStep,
+  ];
+  testimonials: ServiceTestimonialItem[];
+  ctaHeading: string;
+}
+
+const DEFAULT_TESTIMONIALS: ServiceTestimonialItem[] = [
+  {
+    name: "Alexander Wright",
+    role: "Managing Director, Meridian Trading LLC",
+    quote:
+      "Working with TYPPRO was one of the best decisions we made during our Dubai expansion. From the very beginning, they took the time to understand our exact licensing, visa, and banking requirements—not just from a compliance standpoint, but also in terms of budget and timeline.",
+    rating: 5,
+    ratingLabel: "4.9/5.0",
+    avatar:
+      "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=200&q=80",
+  },
+  {
+    name: "Fatima Al-Rashid",
+    role: "Founder, Horizon Consultancy FZCO",
+    quote:
+      "Superb execution from initial consultation to final trade licence and residency issuance. Their team handled every DET, MOHRE, and ICP filing transparently with zero hidden charges and constant milestone updates.",
+    rating: 5,
+    ratingLabel: "5.0/5.0",
+    avatar:
+      "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80",
+  },
+  {
+    name: "Mohammed Ibrahim",
+    role: "Operations Head, Gulf Logistics Group",
+    quote:
+      "TYPPRO streamlined our entire workforce visa processing and corporate documentation. Their dedicated PRO account managers saved our HR team dozens of hours every month while keeping us 100% compliant.",
+    rating: 5,
+    ratingLabel: "4.9/5.0",
+    avatar:
+      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
+  },
+  {
+    name: "Sarah Jenkins",
+    role: "CEO, Lumina Digital Ventures",
+    quote:
+      "From selecting the ideal UAE Free Zone to corporate tax registration and bank account onboarding, TYPPRO delivered everything ahead of schedule with crystal-clear guidance at every step.",
+    rating: 5,
+    ratingLabel: "5.0/5.0",
+    avatar:
+      "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=200&q=80",
+  },
+];
+
+export function getServiceExtendedSections(
+  service: ServiceItem
+): ServiceExtendedSections {
+  if (service.category === "PRO & Visa Services") {
+    return {
+      features: [
+        {
+          number: "1",
+          title: "100% Authority Compliance",
+          description:
+            "Every visa, Emirates ID, and labour submission is pre-audited against the latest ICP, GDRFA, and MOHRE rules to prevent rejections.",
+          iconKey: "quality",
+        },
+        {
+          number: "2",
+          title: "Experienced PRO Specialists",
+          description:
+            "Our seasoned UAE PRO advisors and Arabic typists bring years of hands-on portal expertise to deliver smooth approvals start to finish.",
+          iconKey: "experts",
+        },
+        {
+          number: "3",
+          title: "On-Time Processing",
+          description:
+            "We value your schedule. Every application is tracked with strict turnaround timelines and proactive appointment booking for medicals and biometrics.",
+          iconKey: "delivery",
+        },
+        {
+          number: "4",
+          title: "Cost-Effective Solutions",
+          description:
+            "Transparent corporate packages and official government fee receipts ensure maximum value with zero hidden charges or surprise fines.",
+          iconKey: "cost",
+        },
+      ],
+      progressSteps: [
+        {
+          stepNumber: "Step 01",
+          title: "Eligibility & Consultation",
+          description:
+            "Assessing visa category, quota status, and required documentation for a frictionless filing.",
+          bullets: [
+            "Review applicant & sponsor eligibility",
+            "Verify MOHRE / establishment card status",
+            "Prepare itemized fee & timeline roadmap",
+            "Audit passport & attestation requirements",
+          ],
+          accent: "dark",
+        },
+        {
+          stepNumber: "Step 02",
+          title: "Typing & Portal Filing",
+          description:
+            "Accurate bilingual typing and direct digital submission across UAE government portals.",
+          bullets: [
+            "Official Arabic & English application typing",
+            "Entry permit & work permit submission",
+            "Status change & immigration clearance",
+            "Real-time tracking of authority approvals",
+          ],
+          accent: "red",
+        },
+        {
+          stepNumber: "Step 03",
+          title: "Medical & Biometrics",
+          description:
+            "Coordinating fast-track health screening and ICP biometric appointments smoothly.",
+          bullets: [
+            "VIP / standard medical fitness booking",
+            "Emirates ID biometric scheduling",
+            "Mandatory health insurance coordination",
+            "Continuous milestone status updates",
+          ],
+          accent: "red",
+        },
+        {
+          stepNumber: "Step 04",
+          title: "Residency Issuance & Handover",
+          description:
+            "Final digital residency stamping, Emirates ID delivery, and ongoing renewal reminders.",
+          bullets: [
+            "Digital e-Visa & residency verification",
+            "Physical Emirates ID courier tracking",
+            "Automated expiry & renewal alerts",
+            "Dedicated ongoing PRO support desk",
+          ],
+          accent: "dark",
+        },
+      ],
+      testimonials: DEFAULT_TESTIMONIALS,
+      ctaHeading: `Ready to Start Your ${service.name}?`,
+    };
+  }
+
+  if (service.category === "Tax & Accounting") {
+    return {
+      features: [
+        {
+          number: "1",
+          title: "FTA & IFRS Accuracy",
+          description:
+            "We apply strict IFRS accounting standards and UAE Federal Tax Authority compliance checks across every ledger and tax return.",
+          iconKey: "quality",
+        },
+        {
+          number: "2",
+          title: "Certified Tax Professionals",
+          description:
+            "Our experienced tax consultants and chartered accountants deliver clear, audit-ready financial oversight tailored to UAE decrees.",
+          iconKey: "experts",
+        },
+        {
+          number: "3",
+          title: "On-Time Return Filing",
+          description:
+            "Never miss a VAT or Corporate Tax deadline. Proactive quarterly reviews and early filing protect your company from administrative penalties.",
+          iconKey: "delivery",
+        },
+        {
+          number: "4",
+          title: "Cost-Effective Advisory",
+          description:
+            "Structured monthly and annual retainers give you enterprise-grade accounting at a fraction of in-house department overhead.",
+          iconKey: "cost",
+        },
+      ],
+      progressSteps: [
+        {
+          stepNumber: "Step 01",
+          title: "Financial Assessment",
+          description:
+            "Reviewing your entity structure, revenue thresholds, and existing bookkeeping records.",
+          bullets: [
+            "Analyze Mainland / Free Zone tax status",
+            "Evaluate Qualifying Free Zone reliefs",
+            "Audit chart of accounts & invoices",
+            "Build annual FTA compliance calendar",
+          ],
+          accent: "dark",
+        },
+        {
+          stepNumber: "Step 02",
+          title: "FTA Registration & Setup",
+          description:
+            "Handling EmaraTax registration, TRN issuance, and compliant invoicing configurations.",
+          bullets: [
+            "Corporate Tax & VAT portal registration",
+            "Tax Registration Number (TRN) approval",
+            "Accounting software & ledger alignment",
+            "Document retention policy implementation",
+          ],
+          accent: "red",
+        },
+        {
+          stepNumber: "Step 03",
+          title: "Reconciliation & Review",
+          description:
+            "Monthly bookkeeping, input-output VAT matching, and financial statement compilation.",
+          bullets: [
+            "Bank & invoice reconciliation checks",
+            "Deductible expense & relief validation",
+            "Draft tax computation review with management",
+            "Internal audit-readiness verification",
+          ],
+          accent: "red",
+        },
+        {
+          stepNumber: "Step 04",
+          title: "Filing & Ongoing Support",
+          description:
+            "Timely EmaraTax return submission paired with year-round advisory and audit support.",
+          bullets: [
+            "Official FTA return submission & receipt",
+            "Tax payment confirmation & archiving",
+            "FTA clarification & audit representation",
+            "Quarterly financial health insights",
+          ],
+          accent: "dark",
+        },
+      ],
+      testimonials: DEFAULT_TESTIMONIALS,
+      ctaHeading: `Ready to Streamline Your ${service.name}?`,
+    };
+  }
+
+  return {
+    features: [
+      {
+        number: "1",
+        title: "Full Legal Compliance",
+        description:
+          "We ensure 100% adherence to Dubai DET, Free Zone, and UAE federal authority regulations for a rock-solid corporate foundation.",
+        iconKey: "quality",
+      },
+      {
+        number: "2",
+        title: "Experienced Professionals",
+        description:
+          "Our team of senior UAE corporate advisors, licensing specialists, and PRO officers brings years of hands-on expertise from start to finish.",
+        iconKey: "experts",
+      },
+      {
+        number: "3",
+        title: "On-Time Delivery",
+        description:
+          "We value your time. Every setup and filing is managed with strict timelines and proactive coordination to deliver approvals on schedule.",
+        iconKey: "delivery",
+      },
+      {
+        number: "4",
+        title: "Cost-Effective Solutions",
+        description:
+          "We provide transparent, competitive packages without compromising quality—offering maximum value through smart jurisdiction planning.",
+        iconKey: "cost",
+      },
+    ],
+    progressSteps: [
+      {
+        stepNumber: "Step 01",
+        title: "Consultation & Planning",
+        description:
+          "Understanding your business activities, budget, and expansion goals to craft a tailored UAE roadmap.",
+        bullets: [
+          "Client goals, activity & ownership review",
+          "Compare Mainland, Free Zone & Offshore",
+          "Transparent itemized cost & timeline plan",
+          "Identify external authority approvals early",
+        ],
+        accent: "dark",
+      },
+      {
+        stepNumber: "Step 02",
+        title: "Approvals & Documentation",
+        description:
+          "Reserving your trade name, preparing statutory agreements, and securing initial clearances.",
+        bullets: [
+          "Trade name reservation & KYC clearance",
+          "Initial approval from DET / Free Zone",
+          "MOA / LSA legal drafting & notarization",
+          "Office lease / Ejari & desk coordination",
+        ],
+        accent: "red",
+      },
+      {
+        stepNumber: "Step 03",
+        title: "Licensing & Clearance",
+        description:
+          "Executing final government filings to bring your UAE company officially into operation.",
+        bullets: [
+          "Official government voucher processing",
+          "Trade licence & certificate issuance",
+          "Establishment card & MOHRE registration",
+          "Real-time milestone progress updates",
+        ],
+        accent: "red",
+      },
+      {
+        stepNumber: "Step 04",
+        title: "Visas & Corporate Handover",
+        description:
+          "Completing investor residency, banking introductions, and full corporate kit handover.",
+        bullets: [
+          "Investor & employee residency visa setup",
+          "Corporate bank account advisory support",
+          "Complete digital & physical corporate kit",
+          "Post-setup tax, renewal & PRO guidance",
+        ],
+        accent: "dark",
+      },
+    ],
+    testimonials: DEFAULT_TESTIMONIALS,
+    ctaHeading: `Ready to Start Your ${service.name}?`,
+  };
+}

@@ -1,10 +1,21 @@
 import Image from "next/image";
-import Link from "next/link";
 import {
   SERVICES_DATA,
   ServiceItem,
   getServiceBySlug,
+  getServiceDetailContent,
+  getServiceExtendedSections,
+  getSidebarServices,
 } from "@/data/servicesData";
+import ServiceBottomCtaSection from "./ServiceBottomCtaSection";
+import ServiceFaqSection from "./ServiceFaqSection";
+import ServiceFeaturesSection from "./ServiceFeaturesSection";
+import ServiceHighlightsSection from "./ServiceHighlightsSection";
+import ServiceOverviewSection from "./ServiceOverviewSection";
+import ServiceProgressSection from "./ServiceProgressSection";
+import ServiceShowcaseSection from "./ServiceShowcaseSection";
+import ServiceSidebar from "./ServiceSidebar";
+import ServiceSupportSection from "./ServiceSupportSection";
 
 export interface ServiceDetailsProps {
   slug?: string;
@@ -15,10 +26,14 @@ export default function ServiceDetails({ slug, service }: ServiceDetailsProps) {
   const activeService =
     service ?? (slug ? getServiceBySlug(slug) : undefined) ?? SERVICES_DATA[0];
 
+  const detailContent = getServiceDetailContent(activeService);
+  const extendedSections = getServiceExtendedSections(activeService);
+  const relatedServices = getSidebarServices(activeService);
+
   return (
     <div className="w-full bg-white text-[#111111]">
       {/* =====================================================================
-          SECTION 1: Service Hero Header + Breadcrumb Strip
+          SECTION 1: Service Hero Header
           ===================================================================== */}
       <section aria-label={activeService.name} className="w-full bg-white">
         {/* Upper Hero Area */}
@@ -71,8 +86,70 @@ export default function ServiceDetails({ slug, service }: ServiceDetailsProps) {
             </div>
           </div>
         </div>
+      </section>
 
-     
+      {/* =====================================================================
+          SECTION 2: Service Details Body (Left Scrollable Sections + Right Sticky Grid)
+          ===================================================================== */}
+      <section
+        aria-label={`${activeService.name} Details`}
+        className="w-full bg-white pb-20 sm:pb-24 lg:pb-28"
+      >
+        <div className="mx-auto max-w-[1320px] px-6 sm:px-10 lg:px-16">
+          <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-10">
+            {/* Left Content Column: Modular Sections */}
+            <div className="space-y-10 sm:space-y-12 lg:col-span-8">
+              {/* Sub-Section 2.1: Featured Image + Main Overview */}
+              <ServiceOverviewSection
+                heroImage={activeService.heroImage}
+                serviceName={activeService.name}
+                heading={detailContent.overviewHeading}
+                paragraphs={detailContent.overviewParagraphs}
+              />
+
+              {/* Sub-Section 2.2: 2-Column Gallery + Key Focus */}
+              <ServiceHighlightsSection
+                galleryImages={detailContent.galleryImages}
+                heading={detailContent.highlightHeading}
+                description={detailContent.highlightDescription}
+              />
+
+              {/* Sub-Section 2.3: Wide Video / Walkthrough Showcase */}
+              <ServiceShowcaseSection
+                image={detailContent.showcaseImage}
+                title={detailContent.showcaseTitle}
+                highlights={detailContent.showcaseHighlights}
+                serviceName={activeService.name}
+              />
+
+              {/* Sub-Section 2.4: Bottom Split Image + Ongoing Support */}
+              <ServiceSupportSection
+                image={detailContent.supportImage}
+                serviceName={activeService.name}
+                paragraphs={detailContent.supportParagraphs}
+              />
+
+              {/* Sub-Section 2.5: Key Features and Benefits (2x2 Grid) */}
+              <ServiceFeaturesSection features={extendedSections.features} />
+
+              {/* Sub-Section 2.6: Working Progress (4-Step Cards) */}
+              <ServiceProgressSection steps={extendedSections.progressSteps} />
+
+              {/* Sub-Section 2.7: Bottom Red CTA Banner */}
+              <ServiceBottomCtaSection heading={extendedSections.ctaHeading} />
+
+              {/* Sub-Section 2.8: FAQ Accordion */}
+              <ServiceFaqSection />
+            </div>
+
+            {/* Right Sidebar Column: Sticky & Non-Scrollable */}
+            <ServiceSidebar
+              activeService={activeService}
+              relatedServices={relatedServices}
+              allServices={SERVICES_DATA}
+            />
+          </div>
+        </div>
       </section>
     </div>
   );
