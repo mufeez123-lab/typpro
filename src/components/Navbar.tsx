@@ -125,25 +125,41 @@ export default function Navbar() {
     };
   }, []);
 
+  // Lock background scroll when mobile menu is open
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [mobileOpen]);
+
   const toggleMobileAccordion = (label: string) => {
-    setMobileExpanded((prev) => ({
-      ...prev,
-      [label]: !prev[label],
-    }));
+    setMobileExpanded((prev) => {
+      const nextOpen = !prev[label];
+      return {
+        "Business Setup": false,
+        Services: false,
+        Resources: false,
+        [label]: nextOpen,
+      };
+    });
   };
 
   const isSubpage = pathname !== "/";
 
   return (
-    <header
-      className={
-        isSticky
-          ? "fixed inset-x-0 top-0 z-50 bg-[#d70000] shadow-[0_8px_30px_rgba(0,0,0,0.18)] border-b border-[#b50000] animate-navbar-slide-down"
-          : isSubpage
-          ? "absolute inset-x-0 top-0 z-40 bg-[#d70000] border-b border-white/20 shadow-sm"
-          : "absolute inset-x-0 top-0 z-40 bg-transparent border-b border-white/25"
-      }
-    >
+    <>
+      <header
+        className={
+          isSticky
+            ? "fixed inset-x-0 top-0 z-50 bg-[#d70000] shadow-[0_8px_30px_rgba(0,0,0,0.18)] border-b border-[#b50000] animate-navbar-slide-down"
+            : isSubpage
+            ? "absolute inset-x-0 top-0 z-40 bg-[#d70000] border-b border-white/20 shadow-sm"
+            : "absolute inset-x-0 top-0 z-40 bg-transparent border-b border-white/25"
+        }
+      >
       <div className="relative mx-auto flex h-[86px] max-w-[1440px] items-center justify-between px-6 sm:px-10 lg:px-14">
         {/* Left: Brand Logo */}
         <div className="flex items-center">
@@ -296,42 +312,30 @@ export default function Navbar() {
           </a>
         </div>
 
-        {/* Mobile Menu Trigger */}
+        {/* Mobile Menu Trigger (Animated Hamburger -> X) */}
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
-         className="relative z-[70] inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/30 bg-black/10 text-white backdrop-blur-md transition-all duration-300 hover:border-white/70 hover:bg-white/10 active:scale-90 lg:hidden"
-          aria-label="Toggle navigation menu"
+          className="relative z-[70] inline-flex h-11 w-11 cursor-pointer flex-col items-center justify-center gap-[5px] rounded-[6px] border border-white/35 bg-white/10 text-white backdrop-blur-md transition-all duration-200 hover:border-white/75 hover:bg-white/20 active:scale-95 lg:hidden"
+          aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={mobileOpen}
+          aria-controls="mobile-nav-drawer"
         >
-          {mobileOpen ? (
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-            >
-              <line x1="18" y1="6" x2="6" y2="18" />
-              <line x1="6" y1="6" x2="18" y2="18" />
-            </svg>
-          ) : (
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-            >
-              <line x1="3" y1="7" x2="21" y2="7" />
-              <line x1="3" y1="12" x2="21" y2="12" />
-              <line x1="3" y1="17" x2="21" y2="17" />
-            </svg>
-          )}
+          <span
+            className={`block h-[2px] w-5 rounded-full bg-white transition-all duration-300 ease-in-out ${
+              mobileOpen ? "translate-y-[7px] rotate-45" : ""
+            }`}
+          />
+          <span
+            className={`block h-[2px] w-5 rounded-full bg-white transition-all duration-200 ease-in-out ${
+              mobileOpen ? "scale-x-0 opacity-0" : "opacity-100"
+            }`}
+          />
+          <span
+            className={`block h-[2px] w-5 rounded-full bg-white transition-all duration-300 ease-in-out ${
+              mobileOpen ? "-translate-y-[7px] -rotate-45" : ""
+            }`}
+          />
         </button>
       </div>
 
@@ -408,231 +412,349 @@ export default function Navbar() {
         </div>
       )}
 
+      </header>
+
       {/* ===================================================================
-          MOBILE: DRAWER WITH ACCORDION SECTIONS
+          MOBILE: SLIDE-OVER NAVIGATION DRAWER (Outside <header> so fixed
+          positioning works even when sticky navbar has CSS transform)
          =================================================================== */}
-    
-{/* MOBILE: DARK LUXURY NAVIGATION */}
-<div
-  aria-hidden={!mobileOpen}
-  className={`fixed inset-x-0 bottom-0 top-[86px] z-[60] overflow-y-auto bg-[#101010] text-white transition-all duration-500 ease-in-out lg:hidden ${
-    mobileOpen
-      ? "visible translate-y-0 opacity-100 pointer-events-auto"
-      : "invisible -translate-y-5 opacity-0 pointer-events-none"
-  }`}
->
-  {/* Ambient Background Effects */}
-  <div className="pointer-events-none fixed inset-0 overflow-hidden">
-    <div className="absolute -right-32 top-10 h-72 w-72 rounded-full bg-[#b5121d]/10 blur-[100px]" />
-    <div className="absolute -left-32 bottom-20 h-72 w-72 rounded-full bg-[#b5121d]/10 blur-[100px]" />
-  </div>
+      {/* Click-Outside Blurred Backdrop */}
+      <div
+        aria-hidden="true"
+        onClick={() => setMobileOpen(false)}
+        className={`fixed inset-0 z-[80] bg-black/55 backdrop-blur-xs transition-opacity duration-300 lg:hidden ${
+          mobileOpen
+            ? "pointer-events-auto opacity-100"
+            : "pointer-events-none opacity-0"
+        }`}
+      />
 
-  <div className="relative mx-auto max-w-[700px] px-6 pb-10 pt-2 sm:px-10">
+      {/* Slide-Over Panel */}
+      <aside
+        id="mobile-nav-drawer"
+        aria-label="Mobile Navigation"
+        aria-hidden={!mobileOpen}
+        className={`fixed bottom-0 right-0 top-0 z-[90] flex w-full max-w-[400px] flex-col bg-white text-[#0a0a0a] shadow-[0_24px_80px_rgba(0,0,0,0.35)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] lg:hidden ${
+          mobileOpen ? "translate-x-0" : "translate-x-full"
+        }`}
+      >
+        {/* Top Brand Header Bar matching 86px Navbar height */}
+        <div className="flex h-[86px] shrink-0 items-center justify-between border-b border-[#b50000] bg-[#d70000] px-6">
+          <div onClick={() => setMobileOpen(false)}>
+            <TypproLogo />
+          </div>
 
- 
+          <button
+            type="button"
+            onClick={() => setMobileOpen(false)}
+            aria-label="Close navigation menu"
+            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-[6px] border border-white/35 bg-white/10 text-white transition-all duration-200 hover:border-white hover:bg-white/20 active:scale-95"
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+            >
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
 
-    {/* Navigation */}
-    <nav className="space-y-1">
+        {/* Scrollable Navigation Links & Accordions */}
+        <div className="flex-1 overflow-y-auto px-5 py-5">
+          <p className="mb-3 px-2 text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#8c8c8c]">
+            Navigation
+          </p>
 
-      {NAV_ITEMS.map((item, index) => {
-        const expandable =
-          item.type === "mega" || item.type === "dropdown";
+          <nav className="space-y-1.5">
+            {NAV_ITEMS.map((item) => {
+              const expandable =
+                item.type === "mega" || item.type === "dropdown";
+              const expanded = mobileExpanded[item.label];
+              const isActive = activeLink === item.label;
 
-        const expanded = mobileExpanded[item.label];
-
-        return (
-          <div key={item.label}>
-
-            {expandable ? (
-              <>
-                <button
-                  type="button"
-                  aria-expanded={expanded}
-                  onClick={() => toggleMobileAccordion(item.label)}
-                  className="group flex w-full items-center justify-between border-b border-white/[0.09] py-5 text-left"
-                >
-                  <span className="flex items-center gap-5">
-                    <span className="text-[10px] font-medium tabular-nums text-[#b5121d]">
-                      0{index + 1}
-                    </span>
-
-                    <span className={`text-[22px] font-medium tracking-tight transition-colors duration-300 sm:text-[26px] ${
+              if (expandable) {
+                return (
+                  <div
+                    key={item.label}
+                    className={`overflow-hidden rounded-[6px] border transition-colors duration-200 ${
                       expanded
-                        ? "text-[#e34b54]"
-                        : "text-white group-hover:text-[#e34b54]"
-                    }`}>
-                      {item.label}
-                    </span>
-                  </span>
-
-                  <span className={`flex h-9 w-9 items-center justify-center rounded-full border transition-all duration-300 ${
-                    expanded
-                      ? "rotate-180 border-[#b5121d] bg-[#b5121d] text-white"
-                      : "border-white/20 text-white/60 group-hover:border-[#b5121d]"
-                  }`}>
-                    <svg
-                      width="15"
-                      height="15"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
+                        ? "border-[#d70000]/30 bg-[#fafafa]"
+                        : "border-transparent bg-white hover:bg-[#f7f7f7]"
+                    }`}
+                  >
+                    <button
+                      type="button"
+                      aria-expanded={expanded}
+                      onClick={() => toggleMobileAccordion(item.label)}
+                      className="flex w-full cursor-pointer items-center justify-between px-3.5 py-3.5 text-left"
                     >
-                      <path d="m6 9 6 6 6-6" />
-                    </svg>
-                  </span>
-                </button>
+                      <span className="flex items-center gap-2.5">
+                        <span
+                          className={`h-1.5 w-1.5 rounded-full transition-colors ${
+                            expanded || isActive
+                              ? "bg-[#d70000]"
+                              : "bg-[#d4d4d4]"
+                          }`}
+                        />
+                        <span
+                          className={`text-[15px] font-semibold tracking-[-0.01em] transition-colors ${
+                            expanded ? "text-[#d70000]" : "text-[#0a0a0a]"
+                          }`}
+                        >
+                          {item.label}
+                        </span>
+                      </span>
 
-                {/* Animated Submenu */}
-                <div
-                  className={`grid transition-[grid-template-rows,opacity] duration-300 ease-in-out ${
-                    expanded
-                      ? "grid-rows-[1fr] opacity-100"
-                      : "grid-rows-[0fr] opacity-0"
-                  }`}
-                >
-                  <div className="overflow-hidden">
-                    <div className="space-y-5 py-5 pl-8">
+                      <span
+                        className={`flex h-7 w-7 items-center justify-center rounded-[6px] transition-all duration-300 ${
+                          expanded
+                            ? "rotate-180 bg-[#d70000] text-white"
+                            : "bg-[#f2f2f2] text-[#555555]"
+                        }`}
+                      >
+                        <svg
+                          width="14"
+                          height="14"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2.3"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="m6 9 6 6 6-6" />
+                        </svg>
+                      </span>
+                    </button>
 
-                      {item.type === "mega" &&
-                        item.columns?.map((col) => (
-                          <div
-                            key={col.category}
-                            className="border-l border-[#b5121d]/50 pl-4"
-                          >
-                            <h4 className="mb-3 text-[10px] font-bold uppercase tracking-[0.2em] text-[#d94a52]">
-                              {col.category}
-                            </h4>
+                    {/* Smooth Grid-Row Animated Submenu */}
+                    <div
+                      className={`grid transition-[grid-template-rows,opacity] duration-300 ease-in-out ${
+                        expanded
+                          ? "grid-rows-[1fr] opacity-100"
+                          : "grid-rows-[0fr] opacity-0"
+                      }`}
+                    >
+                      <div className="overflow-hidden">
+                        <div className="space-y-3 px-3 pb-3.5 pt-1">
+                          {item.type === "mega" &&
+                            item.columns?.map((col) => (
+                              <div
+                                key={col.category}
+                                className="rounded-[6px] bg-[#f2f3f5] p-3"
+                              >
+                                <h4 className="mb-2 px-1 text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#d70000]">
+                                  {col.category}
+                                </h4>
 
-                            <div className="space-y-1">
-                              {col.items.map((sub) => (
+                                <div className="space-y-1">
+                                  {col.items.map((sub) => (
+                                    <Link
+                                      key={sub.title}
+                                      href={sub.href}
+                                      tabIndex={expanded ? 0 : -1}
+                                      onClick={() => {
+                                        setActiveLink(item.label);
+                                        setMobileOpen(false);
+                                      }}
+                                      className="group flex items-center justify-between gap-2.5 rounded-[6px] border border-[#e9eaec] bg-white px-3 py-2.5 text-[13px] font-medium text-[#222222] transition-all duration-200 hover:border-[#d70000]/45 hover:text-[#d70000]"
+                                    >
+                                      <span className="flex min-w-0 items-center gap-2.5">
+                                        <span className="flex h-6 w-6 shrink-0 items-center justify-center text-[#777777] transition-colors group-hover:text-[#d70000]">
+                                          {sub.icon}
+                                        </span>
+                                        <span className="truncate">
+                                          {sub.title}
+                                        </span>
+                                      </span>
+
+                                      <span className="flex shrink-0 items-center gap-1.5">
+                                        {sub.badge && (
+                                          <span className="rounded-[4px] bg-[#d70000]/10 px-1.5 py-0.5 text-[9.5px] font-bold uppercase tracking-wider text-[#d70000]">
+                                            {sub.badge}
+                                          </span>
+                                        )}
+                                        <svg
+                                          width="12"
+                                          height="12"
+                                          viewBox="0 0 24 24"
+                                          fill="none"
+                                          stroke="currentColor"
+                                          strokeWidth="2.2"
+                                          className="text-[#aaaaaa] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-[#d70000]"
+                                          aria-hidden="true"
+                                        >
+                                          <path d="M9 18l6-6-6-6" />
+                                        </svg>
+                                      </span>
+                                    </Link>
+                                  ))}
+                                </div>
+                              </div>
+                            ))}
+
+                          {item.type === "dropdown" && (
+                            <div className="space-y-1.5">
+                              {RESOURCES_DROPDOWN.map((res) => (
                                 <Link
-                                  key={sub.title}
-                                  href={sub.href}
+                                  key={res.title}
+                                  href={res.href}
                                   tabIndex={expanded ? 0 : -1}
                                   onClick={() => {
                                     setActiveLink(item.label);
                                     setMobileOpen(false);
                                   }}
-                                  className="group flex items-center justify-between gap-3 rounded-lg px-3 py-3 text-[13px] text-white/65 transition-all duration-200 hover:bg-white/[0.06] hover:text-white"
+                                  className="group flex items-start gap-3 rounded-[6px] border border-[#eaeaea] bg-white p-3 transition-colors duration-200 hover:border-[#d70000]/45"
                                 >
-                                  <span className="flex items-center gap-3">
-                                    <span className="text-white/40 group-hover:text-[#e34b54]">
-                                      {sub.icon}
-                                    </span>
-                                    {sub.title}
+                                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[6px] bg-[#f5f5f5] text-[#555555] transition-colors group-hover:bg-[#d70000]/10 group-hover:text-[#d70000]">
+                                    {res.icon}
                                   </span>
-
-                                  {sub.badge && (
-                                    <span className="rounded-full bg-[#b5121d]/20 px-2 py-1 text-[9px] font-bold uppercase text-[#ef747b]">
-                                      {sub.badge}
+                                  <span className="min-w-0">
+                                    <span className="block text-[13px] font-semibold text-[#111111] transition-colors group-hover:text-[#d70000]">
+                                      {res.title}
                                     </span>
-                                  )}
-
-                                  <span className="text-white/20 transition-all group-hover:translate-x-1 group-hover:text-[#e34b54]">
-                                    →
+                                    {res.description && (
+                                      <span className="mt-0.5 block text-[11.5px] leading-snug text-[#666666]">
+                                        {res.description}
+                                      </span>
+                                    )}
                                   </span>
                                 </Link>
                               ))}
                             </div>
-                          </div>
-                        ))}
-
-                      {item.type === "dropdown" && (
-                        <div className="space-y-2">
-                          {RESOURCES_DROPDOWN.map((res) => (
-                            <Link
-                              key={res.title}
-                              href={res.href}
-                              tabIndex={expanded ? 0 : -1}
-                              onClick={() => {
-                                setActiveLink(item.label);
-                                setMobileOpen(false);
-                              }}
-                              className="flex items-center gap-3 rounded-xl border border-white/[0.07] bg-white/[0.03] p-3 transition-colors hover:bg-white/[0.08]"
-                            >
-                              <span className="text-[#d94a52]">
-                                {res.icon}
-                              </span>
-                              <span>
-                                <span className="block text-[13px] font-medium text-white">
-                                  {res.title}
-                                </span>
-                                {res.description && (
-                                  <span className="mt-1 block text-[11px] text-white/40">
-                                    {res.description}
-                                  </span>
-                                )}
-                              </span>
-                            </Link>
-                          ))}
+                          )}
                         </div>
-                      )}
-
+                      </div>
                     </div>
                   </div>
-                </div>
-              </>
-            ) : (
-              <Link
-                href={item.href}
-                onClick={() => {
-                  setActiveLink(item.label);
-                  setMobileOpen(false);
-                }}
-                className="group flex items-center justify-between border-b border-white/[0.09] py-5"
+                );
+              }
+
+              return (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  onClick={() => {
+                    setActiveLink(item.label);
+                    setMobileOpen(false);
+                  }}
+                  className={`group flex items-center justify-between rounded-[6px] px-3.5 py-3.5 transition-colors duration-200 ${
+                    isActive
+                      ? "bg-[#fff5f5] text-[#d70000]"
+                      : "text-[#0a0a0a] hover:bg-[#f7f7f7]"
+                  }`}
+                >
+                  <span className="flex items-center gap-2.5">
+                    <span
+                      className={`h-1.5 w-1.5 rounded-full ${
+                        isActive ? "bg-[#d70000]" : "bg-[#d4d4d4]"
+                      }`}
+                    />
+                    <span className="text-[15px] font-semibold tracking-[-0.01em]">
+                      {item.label}
+                    </span>
+                  </span>
+
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className={`transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
+                      isActive ? "text-[#d70000]" : "text-[#999999]"
+                    }`}
+                    aria-hidden="true"
+                  >
+                    <path d="M7 17L17 7M17 7H9M17 7V15" />
+                  </svg>
+                </Link>
+              );
+            })}
+          </nav>
+        </div>
+
+        {/* Pinned Bottom Action Area */}
+        <div className="shrink-0 border-t border-[#ececec] bg-[#f8f8f8] px-5 py-4">
+          <Link
+            href="/contact"
+            onClick={() => setMobileOpen(false)}
+            className="group flex h-11 w-full items-center justify-between rounded-[6px] bg-[#d70000] pl-4 pr-2 text-[13px] font-semibold text-white shadow-sm transition-colors duration-200 hover:bg-[#b50000] active:scale-[0.99]"
+          >
+            <span>Book Free Consultation</span>
+            <span className="flex h-7 w-7 items-center justify-center rounded-[4px] bg-white text-[#0a0a0a] transition-transform duration-200 group-hover:translate-x-0.5">
+              <svg
+                width="13"
+                height="13"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
               >
-                <span className="flex items-center gap-5">
-                  <span className="text-[10px] font-medium tabular-nums text-[#b5121d]">
-                    0{index + 1}
-                  </span>
+                <path d="M7 17L17 7M17 7H9M17 7V15" />
+              </svg>
+            </span>
+          </Link>
 
-                  <span className="text-[22px] font-medium tracking-tight text-white transition-colors duration-300 group-hover:text-[#e34b54] sm:text-[26px]">
-                    {item.label}
-                  </span>
-                </span>
+          <div className="mt-2.5 grid grid-cols-2 gap-2.5">
+            <Link
+              href="/services/golden-visa"
+              onClick={() => setMobileOpen(false)}
+              className="flex h-10 items-center justify-center gap-1.5 rounded-[6px] border border-[#e2e2e2] bg-white px-3 text-[12px] font-semibold text-[#111111] transition-colors hover:border-[#0a0a0a]"
+            >
+              <svg
+                width="13"
+                height="13"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#d70000"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="2" y="5" width="20" height="14" rx="2.5" />
+                <line x1="10" y1="10" x2="22" y2="10" />
+                <line x1="6" y1="15" x2="10" y2="15" />
+              </svg>
+              <span>Golden Visa</span>
+            </Link>
 
-                <span className="text-xl text-white/30 transition-all group-hover:translate-x-1 group-hover:text-[#e34b54]">
-                  ↗
-                </span>
-              </Link>
-            )}
-
+            <a
+              href="tel:+971568204558"
+              className="flex h-10 items-center justify-center gap-1.5 rounded-[6px] border border-[#e2e2e2] bg-white px-3 text-[12px] font-semibold text-[#111111] transition-colors hover:border-[#d70000] hover:text-[#d70000]"
+            >
+              <svg
+                width="13"
+                height="13"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#d70000"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              <span>Call Now</span>
+            </a>
           </div>
-        );
-      })}
-
-    </nav>
-
-    {/* Contact Section */}
-
-      
-
-      <Link
-        href="/contact"
-        onClick={() => setMobileOpen(false)}
-        className="mt-5 flex h-12 items-center justify-center gap-3 rounded-lg bg-[#b5121d] text-[12px] font-bold uppercase tracking-wider text-white transition-all duration-300 hover:bg-[#d01a27] active:scale-[0.98]"
-      >
-        Get In Touch
-        <span className="text-lg">↗</span>
-      </Link>
-
-      <a
-        href="tel:+971568204558"
-        className="mt-4 flex items-center justify-center gap-2 text-[13px] font-medium text-white/60 transition-colors hover:text-white"
-      >
-        <span className="text-[#e34b54]">✆</span>
-        +971 56 820 4558
-      </a>
-
-
-   
-
-  </div>
-</div>
-
-    </header>
+        </div>
+      </aside>
+    </>
   );
 }
