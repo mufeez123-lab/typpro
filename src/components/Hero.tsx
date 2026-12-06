@@ -6,7 +6,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-[100svh] w-full items-center overflow-hidden bg-[#b5121d]"
+      className="relative flex  w-full items-center overflow-hidden bg-[#b5121d]"
     >
       {/* Background Artwork */}
       <div className="pointer-events-none absolute inset-0 z-0 select-none">
