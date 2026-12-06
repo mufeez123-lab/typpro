@@ -125,7 +125,7 @@ export default function Quality() {
       <div className="relative z-10 mx-auto w-full max-w-[1240px] px-6 sm:px-10 lg:px-12">
         {/* Top Centered Header */}
         <div className="mx-auto max-w-[780px] text-center">
-          <h2 className="text-[26px] font-medium leading-[1.18] tracking-[-0.02em] text-white sm:text-[48px] ">
+          <h2 className="text-[26px] font-semibold leading-[1.18] tracking-[-0.02em] text-white sm:text-[48px] ">
             Our Vision, Mission &amp; Values
           </h2>
 
