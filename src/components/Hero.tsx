@@ -1,3 +1,4 @@
+
 import Image from "next/image";
 import Link from "next/link";
 
@@ -5,9 +6,9 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-screen w-full items-center overflow-hidden bg-[#b5121d]"
+      className="relative flex min-h-[100svh] w-full items-center overflow-hidden bg-[#b5121d]"
     >
-      {/* Background Artwork: Crimson Fluted Glass & Handshake Silhouette */}
+      {/* Background Artwork */}
       <div className="pointer-events-none absolute inset-0 z-0 select-none">
         <Image
           src="/images/hero-bg.jpg"
@@ -18,7 +19,7 @@ export default function Hero() {
           sizes="100vw"
           className="object-cover object-center"
         />
-        {/* Subtle depth gradient on left for crisp text legibility without hiding ribbed blinds */}
+
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-r from-[#8f0c16]/35 via-transparent to-transparent"
@@ -26,9 +27,10 @@ export default function Hero() {
       </div>
 
       {/* Main Hero Content */}
-      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 pb-14 pt-28 sm:px-10 md:pb-20 md:pt-15 lg:px-14">
-        <div className="max-w-[820px]">
-          <h1 className="text-[32px] font-semibold leading-[1.08] tracking-[-0.028em] text-white sm:text-[54px] md:text-[62px] lg:text-[72px] ">
+      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 pb-14 pt-28 sm:px-8 sm:pb-16 sm:pt-32 md:px-10 md:pb-20 md:pt-32 lg:px-14 lg:pt-36 xl:px-16">
+        <div className="w-full max-w-[820px]">
+
+          <h1 className="text-[clamp(32px,5.2vw,72px)] font-semibold leading-[1.08] tracking-[-0.028em] text-white">
             Fast &amp; Reliable
             <br />
             Business Setup in UAE
@@ -37,17 +39,20 @@ export default function Hero() {
 
           <p className="mt-5 max-w-[640px] text-[13.5px] font-normal leading-[1.6] tracking-[0.005em] text-white/90 sm:text-[14px]">
             Your trusted partner for Mainland, Free Zone, and Offshore company
-            formation, PRO services, trade licensing, document clearing, and Golden Visa solutions in Dubai &amp; across the UAE.
+            formation, PRO services, trade licensing, document clearing, and
+            Golden Visa solutions in Dubai &amp; across the UAE.
           </p>
 
           {/* Hero CTA Buttons */}
-          <div className="mt-10 flex flex-col gap-4 sm:mt-12 sm:flex-row sm:items-center sm:gap-5">
-            {/* Primary Solid White CTA */}
+          <div className="mt-8 flex flex-col gap-4 sm:mt-10 sm:flex-row sm:items-center sm:gap-5">
+
+            {/* Primary CTA */}
             <Link
               href="#services"
-              className="group inline-flex h-[42px] w-full items-center rounded-[6px] justify-between bg-white px-3 text-[14px] font-medium text-[#b5121d] shadow-[0_6px_20px_rgba(90,8,15,0.2)] transition-all duration-200 hover:bg-white/95 hover:shadow-[0_10px_28px_rgba(90,8,15,0.28)] sm:w-[250px]"
+              className="group inline-flex h-[42px] w-full items-center justify-between rounded-[6px] bg-white px-3 text-[14px] font-medium text-[#b5121d] shadow-[0_6px_20px_rgba(90,8,15,0.2)] transition-all duration-200 hover:bg-white/95 hover:shadow-[0_10px_28px_rgba(90,8,15,0.28)] sm:w-[250px]"
             >
               <span>How we can help</span>
+
               <svg
                 width="17"
                 height="17"
@@ -65,12 +70,13 @@ export default function Hero() {
               </svg>
             </Link>
 
-            {/* Secondary Transparent Bordered CTA */}
+            {/* Secondary CTA */}
             <Link
               href="#contact"
-              className="group inline-flex h-[42px] w-full items-center justify-between rounded-[6px]  border border-white/75 bg-white/[0.04] px-5 text-[13px] font-medium text-white backdrop-blur-[2px] transition-all duration-200 hover:border-white hover:bg-white/15 sm:w-[262px]"
+              className="group inline-flex h-[42px] w-full items-center justify-between rounded-[6px] border border-white/75 bg-white/[0.04] px-5 text-[13px] font-medium text-white backdrop-blur-[2px] transition-all duration-200 hover:border-white hover:bg-white/15 sm:w-[262px]"
             >
               <span>Talk to our experts?</span>
+
               <svg
                 width="20"
                 height="20"
@@ -88,6 +94,7 @@ export default function Hero() {
                 <line x1="8" y1="13" x2="13" y2="13" />
               </svg>
             </Link>
+
           </div>
         </div>
       </div>

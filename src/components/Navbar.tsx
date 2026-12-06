@@ -282,7 +282,7 @@ export default function Navbar() {
         <div className="hidden items-center gap-3 md:flex">
           <Link
             href="/services/golden-visa"
-            className="inline-flex h-[38px] items-center gap-2 rounded-full bg-white px-5 text-[12.5px] font-semibold tracking-[0.005em] text-[#1c1c1c] shadow-sm transition-all duration-200 hover:bg-white/90 hover:shadow-md"
+            className="inline-flex h-[38px] items-center gap-2 rounded-[6px] bg-white px-5 text-[12.5px] font-semibold tracking-[0.005em] text-[#1c1c1c] shadow-sm transition-all duration-200 hover:bg-white/90 hover:shadow-md"
           >
             {/* Minimal visa/ID card icon */}
             <svg
@@ -306,7 +306,7 @@ export default function Navbar() {
 
           <a
             href="tel:+971568204558"
-            className="inline-flex h-[38px] font-bold items-center rounded-full border border-white/80 bg-white/[0.04] px-5 text-[13px] font-medium tracking-[0.02em] text-white backdrop-blur-[2px] transition-all duration-200 hover:border-white hover:bg-white/15"
+            className="inline-flex h-[38px] font-bold items-center rounded-[6px] border border-white/80 bg-white/[0.04] px-5 text-[13px] font-medium tracking-[0.02em] text-white backdrop-blur-[2px] transition-all duration-200 hover:border-white hover:bg-white/15"
           >
             +971 56 820 4558
           </a>
@@ -369,8 +369,8 @@ export default function Navbar() {
                     >
                       <div>
                         {/* Category Heading Box (Refer to Image 1) */}
-                        <div className="mb-3.5 flex items-center justify-between rounded-lg border border-slate-200 bg-white px-4 py-2.5 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
-                          <h3 className="text-[13.5px] font-bold tracking-tight text-[#1a1112]">
+                        <div className="mb-3.5 flex items-center justify-between rounded-lg border border-slate-200 bg-[#d70000] px-4 py-2.5 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+                          <h3 className="text-[13.5px] font-bold tracking-tight text-white">
                             {col.category}
                           </h3>
                         </div>
