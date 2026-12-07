@@ -68,14 +68,21 @@ export default function BlogNews() {
             <div>
               {/* Tag / Category with Red Line */}
               <div className="flex items-center gap-2.5">
-                <span className="text-[13px] font-bold tracking-wider text-[#e03a3e]">
+    <div className="inline-flex items-center ">
+                 <span
+                aria-hidden="true"
+                className="h-[5px] w-[5px] rounded-full bg-[#d70000]"
+              />
+             </div>
+                
+                <span className="text-[11px] uppercase font-bold  text-[#d70000]">
                   Blog &amp; News
                 </span>
-                <span className="h-[2px] w-10 bg-[#d70000]" />
+                {/* <span className="h-[2px] w-10 bg-[#d70000]" /> */}
               </div>
 
               {/* Main Heading */}
-              <h2 className="mt-4 text-[30px] font-semibold leading-[1.14] tracking-[-0.025em] text-[#141724] sm:text-[48px] ">
+              <h2 className="mt-4 text-[24px] font-semibold leading-[1.14] tracking-[-0.025em] text-[#141724] sm:text-[48px] ">
                 Insights &amp; Setup Guides
               </h2>
 
@@ -132,7 +139,7 @@ export default function BlogNews() {
                  
 
                   {/* Blog Post Title */}
-                  <h3 className="mt-3 text-[14px] font-medium leading-snug tracking-[-0.015em] text-[#141724] transition-colors duration-200 group-hover:text-[#e03a3e] sm">
+                  <h3 className="mt-3 text-[16px] font-medium leading-snug tracking-[-0.015em] text-[#141724] transition-colors duration-200 group-hover:text-[#e03a3e] sm">
                     <Link href={post.slug}>{post.title}</Link>
                   </h3>
                 </div>

@@ -105,7 +105,7 @@ export default function Footer() {
                   alt="TYPPRO Logo"
                   width={1024}
                   height={652}
-                  className="h-[70px] w-auto object-contain "
+                  className="h-[60px] sm:h-[70px] w-auto object-contain "
                 />
               </Link>
 
@@ -113,7 +113,7 @@ export default function Footer() {
                 Premier UAE business setup, mainland &amp; free zone company formation, PRO document clearing, and Golden Visa advisory in Dubai.
               </p>
 
-              {/* Newsletter */}
+              {/* Newsletter
               <div className="mt-7">
                 <h3 className="text-[15px] font-semibold text-[#111111]">
                   Newsletter
@@ -175,7 +175,7 @@ export default function Footer() {
                     Thank you for subscribing.
                   </p>
                 )}
-              </div>
+              </div> */}
 
               {/* 4 Circular Social Icons */}
               <div className="mt-6 flex items-center gap-2.5">

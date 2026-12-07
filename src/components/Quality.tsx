@@ -96,7 +96,7 @@ export default function Quality() {
   return (
     <section
       id="quality"
-      className="relative flex w-full items-center justify-center overflow-hidden py-14 sm:py-20"
+      className="relative flex w-full items-center justify-center overflow-hidden py-8 sm:py-20"
     >
       {/* Sticky Parallax Background (bg-scroll on mobile avoids iOS Safari bg-fixed zoom bug) */}
       <div
@@ -125,11 +125,11 @@ export default function Quality() {
       <div className="relative z-10 mx-auto w-full max-w-[1240px] px-6 sm:px-10 lg:px-12">
         {/* Top Centered Header */}
         <div className="mx-auto max-w-[780px] text-center">
-          <h2 className="text-[26px] font-semibold leading-[1.18] tracking-[-0.02em] text-white sm:text-[48px] ">
+          <h2 className="text-[24px] font-semibold leading-[1.18] tracking-[-0.02em] text-white sm:text-[48px] ">
             Our Vision, Mission &amp; Values
           </h2>
 
-          <p className="mx-auto mt-4 max-w-[640px] text-[13.5px] font-normal leading-[1.65] text-white/90 sm:text-[14px]">
+          <p className="mx-auto mt-4 max-w-[640px] text-[11.5px] font-normal leading-[1.65] text-white/90 sm:text-[14px]">
             Guided by strong principles and a forward-looking vision, we empower entrepreneurs and global enterprises to build enduring, high-impact businesses across Dubai and the UAE.
           </p>
         </div>
@@ -144,7 +144,7 @@ export default function Quality() {
               {/* Top-Right Red Curved Corner Badge */}
               <div
                 aria-hidden="true"
-                className="absolute right-2 top-2 flex h-14 w-14 items-center justify-center rounded-bl-[44px] rounded-tr-[8px] bg-[#d70000] text-[16px] font-bold text-white shadow-sm transition-colors duration-200 group-hover:bg-[#c62828]"
+                className="absolute right-2 top-2 flex h-14 w-14 items-center justify-center rounded-bl-[44px] rounded-tr-[8px] bg-[#d70000] text-[20px] font-bold text-white shadow-sm transition-colors duration-200 group-hover:bg-[#c62828]"
               >
                 <span>{item.number}</span>
               </div>
@@ -157,7 +157,7 @@ export default function Quality() {
               {/* Bottom Content: Title & Description */}
               <div className="">
                 {/* Card Title */}
-                <h3 className="text-[17px] font-semibold leading-snug tracking-[-0.015em] text-[#161a28]">
+                <h3 className="text-[20px] font-semibold leading-snug tracking-[-0.015em] text-[#161a28]">
                   {item.title}
                 </h3>
 

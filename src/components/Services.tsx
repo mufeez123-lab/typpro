@@ -140,14 +140,23 @@ export default function Services() {
   return (
     <section
       id="services"
-      className="relative overflow-hidden bg-[#f3f4f8] py-12 sm:py-20"
+      className="relative overflow-hidden bg-[#f3f4f8] py-6 sm:py-20"
     >
       <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
         {/* Top Header Row */}
-        <div className="flex flex-col mx-auto max-w-[1100px] gap-6 md:flex-row md:items-start md:justify-between lg:gap-12">
+        <div className="flex flex-col mx-auto max-w-[1200px] gap-0 md:flex-row md:items-start md:justify-between lg:gap-12">
+             <div className="mb-4 inline-flex items-center gap-2">
+              <span
+                aria-hidden="true"
+                className="h-[5px] w-[5px] rounded-full bg-[#d70000]"
+              />
+              <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#d70000]">
+                OUR SERVICES.
+              </span>
+            </div>
           {/* Left Heading */}
           <div className="">
-            <h2 className="text-[28px] font-semibold leading-[1.02] tracking-[-0.025em] text-[#191c28] sm:text-[48px] ">
+            <h2 className="text-[24px] mb-2 sm:mb-0 font-semibold leading-[1.02] tracking-[-0.025em] text-[#191c28] sm:text-[48px] ">
           Our Services <br/>
 Business Made Simple.
             </h2>
@@ -204,17 +213,17 @@ Business Made Simple.
                 {/* Card Content Section */}
                 <div className="flex flex-1 flex-col justify-between pt-5">
                   <div>
-                    <h3 className="text-[17px] font-semibold leading-snug tracking-[-0.01em] text-[#191c28] sm:text-[18px]">
+                    <h3 className="text-[20px] font-semibold leading-snug tracking-[-0.01em] text-[#191c28] sm:text-[18px]">
                       {service.title}
                     </h3>
 
-                    <p className="mt-2.5 text-[12.8px] font-normal leading-[1.6] text-[#63687c] sm:text-[13.2px]">
+                    <p className="mt-2 text-[12.8px] font-normal leading-[1.6] text-[#63687c] sm:text-[13.2px]">
                       {service.description}
                     </p>
                   </div>
 
                   {/* Read More Link */}
-                  <div className="mt-6 pt-1">
+                  <div className="mt-2 pt-1">
                     <Link
                       href={service.href}
                       className="group/link inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#191c28] transition-colors hover:text-[#d70000] sm:text-[11.5px]"

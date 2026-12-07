@@ -85,11 +85,17 @@ export default function ProcessStack() {
           <div className="relative mx-4 mt-4 max-w-[490px] pb-12 sm:mx-auto sm:mt-10 sm:pb-16 lg:mx-[60px] lg:pb-24">
   {/* Section Heading */}
         <div className="mb-8 sm:mb-12 lg:mb-16">
+              <div className="inline-flex items-center mr-3">
+                 <span
+                aria-hidden="true"
+                className="h-[5px] w-[5px] rounded-full bg-[#d70000]"
+              />
+             </div>
           <span className="text-[12px] font-bold uppercase  text-[#d70000]">
             HOW WE WORK
           </span>
 
-          <h2 className="mt-4 max-w-[650px] text-[28px] font-semibold leading-[1.1] tracking-tight text-[#111111] sm:text-[45px] ">
+          <h2 className="mt-4 max-w-[650px] text-[25px] font-semibold leading-[1.1] tracking-tight text-[#111111] sm:text-[45px] ">
             Process of
 Company Setup in
 UAE

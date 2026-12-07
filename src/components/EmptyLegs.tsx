@@ -106,18 +106,18 @@ export default function EmptyLegs() {
   return (
     <section
       id="empty-legs"
-      className="relative overflow-hidden bg-white py-12 sm:py-20 "
+      className="relative overflow-hidden bg-white py-8 sm:py-20 "
     >
-      <div className="relative z-10 mx-auto max-w-[1090px] px-5 sm:px-10 lg:px-14">
+      <div className="relative z-10 mx-auto max-w-[1240px] lg:max-w-[1090px] px-5 sm:px-10 lg:px-14">
         <div className="grid grid-cols-1 items-center gap-8 sm:gap-12 lg:grid-cols-12 lg:gap-14">
           {/* Left Column: Heading, Copy & Dotted World Map with Glowing Pins */}
           <div className="flex flex-col justify-between lg:col-span-6">
             <div>
-              <h2 className="text-[28px] font-semibold leading-[1.14] tracking-[-0.025em] text-[#141724] sm:text-[48px] ">
+              <h2 className="text-[24px] font-semibold leading-[1.14] tracking-[-0.025em] text-[#141724] sm:text-[48px] ">
                 Popular Business
-                <br />
+                
                 Setup Packages &amp;
-                <br />
+                
                 Special Offers
               </h2>
 

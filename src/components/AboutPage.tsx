@@ -211,7 +211,7 @@ Your trusted partner for business success in the UAE.            </h1>
           <div className="text-center">
           
 
-            <h2 className="mx-auto mt-3 max-w-[1250px] text-[20px] font-semibold leading-tight tracking-[-0.02em] text-[#111111] sm:text-[25px]">
+            <h2 className="mx-auto mt-3 max-w-[1250px] text-[24px] font-semibold leading-tight tracking-[-0.02em] text-[#111111] lg:text-[25px]">
               Trusted PRO Services Partner Across All Dubai &amp; UAE Government Departments
             </h2>
           </div>
@@ -310,12 +310,12 @@ Your trusted partner for business success in the UAE.            </h1>
           ========================================================================= */}
       <section className="mx-auto max-w-[800px] px-6 py-6">
         {/* Small label */}
-        <span className="block text-center text-[12px] font-bold tracking-widest text-[#6b7280] uppercase">
+        <span className="block text-center text-[12px] font-bold tracking-widest text-[#d70000] uppercase">
           FAQ&apos;S
         </span>
 
         {/* Big Headline */}
-        <h2 className="mt-2 text-center text-[28px] font-medium tracking-tight text-[#0f0c3d] sm:text-[34px] lg:text-[38px]">
+        <h2 className="mt-2 text-center text-[28px] font-semibold  text-[#0f0c3d] sm:text-[34px] lg:text-[38px]">
           Everything You Need to Know
         </h2>
 
@@ -443,7 +443,7 @@ function OurProjects() {
               Our Project
             </p>
 
-            <h2 className="mt-2 text-[28px] font-semibold uppercase leading-[1.05] tracking-[-1px] text-white sm:text-[38px] sm:tracking-[-1.7px]">
+            <h2 className="mt-3 text-[24px] font-semibold uppercase leading-[1.05] tracking-[-1px] text-white sm:text-[38px] sm:tracking-[-1.7px]">
               Comprehensive
               <br />
               Industry Solution

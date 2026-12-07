@@ -359,7 +359,7 @@ export default function CompanySetupProcess() {
           <div className="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-2 lg:grid-cols-3">
             {/* Slot 1: Section Title Block */}
             <div className="flex flex-col justify-center pb-2 pr-4 md:pb-0">
-              <h2 className="text-[28px] font-semibold leading-[1.18] tracking-[-0.025em] text-white sm:text-[30px] ">
+              <h2 className="text-[24px] font-semibold leading-[1.18] tracking-[-0.025em] text-white sm:text-[30px] ">
                 Simplified Process of
                 <br />
                 Company Setup in
@@ -403,7 +403,7 @@ export default function CompanySetupProcess() {
                   </div>
 
                   {/* Card Title */}
-                  <h4 className="mt-4 text-[15.5px] font-semibold leading-snug tracking-[-0.015em] transition-colors duration-200 text-[#d70000] sm:text-[16px]">
+                  <h4 className="mt-4 text-[18.5px] font-semibold leading-snug tracking-[-0.015em] transition-colors duration-200 text-[#d70000] sm:text-[16px]">
                     {step.title}
                   </h4>
 

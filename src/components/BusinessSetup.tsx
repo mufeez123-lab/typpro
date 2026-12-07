@@ -50,11 +50,11 @@ export default function BusinessSetup() {
   return (
     <section
       id="business-setup"
-      className="relative bg-[#faf6f6] py-12 sm:py-18"
+      className="relative bg-[#faf6f6] py-8 sm:py-18"
     >
       <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
         {/* Top Header Row: Heading Left + CTA Right */}
-        <div className="mb-8 flex flex-col gap-5 sm:mb-12 md:mb-14 md:flex-row md:items-end md:justify-between">
+        <div className="mb-8 flex flex-col gap-6 sm:mb-12 md:mb-14 md:flex-row md:items-end md:justify-between">
           <div>
             <div className="inline-flex items-center gap-2">
               <span
@@ -66,12 +66,12 @@ export default function BusinessSetup() {
               </span>
             </div>
 
-            <h2 className="mt-3 text-[28px] font-semibold leading-[1.15] tracking-[-0.025em] text-[#1a1112] sm:text-[42px] lg:text-[48px]">
+            <h2 className="mt-5 text-[24px] font-semibold leading-[1.15] tracking-[-0.025em] text-[#1a1112] sm:text-[42px] lg:text-[48px]">
               Tailored Solutions for Your <br/> Business
             </h2>
           </div>
 
-          <div className="shrink-0">
+          <div className="shrink-0 hidden md:block">
             <Link
               href="#services"
               className="inline-flex h-[42px] items-center justify-center rounded-[6px] bg-[#d70000] px-6 text-[14px] font-medium text-white shadow-[0_8px_22px_rgba(158,20,34,0.22)] transition-all duration-200 hover:bg-[#820f1b] hover:shadow-[0_12px_28px_rgba(158,20,34,0.3)]"

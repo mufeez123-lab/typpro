@@ -121,11 +121,21 @@ export default function SuccessStories() {
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           {/* Top Left: Pill Badge & Heading */}
           <div>
-            <div className="inline-flex items-center rounded-full bg-[#f1f4f9] px-3.5 py-1 text-[12px] font-semibold text-[#4b5563]">
+            
+            
+           
+            <div className="inline-flex  rounded-full   py-1 text-[12px] font-semibold text-[#d70000]">
+             <div className="inline-flex items-center mr-3">
+                 <span
+                aria-hidden="true"
+                className="h-[5px] w-[5px] rounded-full bg-[#d70000]"
+              />
+             </div>
+            
               7000 + Success Stories
             </div>
 
-            <h2 className="mt-3.5 text-[30px] font-semibold tracking-tight text-[#111827] sm:text-[48px]  leading-[1.18]">
+            <h2 className="mt-3.5 text-[24px] font-semibold tracking-tight text-[#111827] sm:text-[48px]  leading-[1.18]">
               Happy Clients Make Us the
               <br />
               Happiest!

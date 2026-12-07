@@ -178,7 +178,7 @@ export default function WhyChooseUs() {
   return (
     <section
       id="why-choose-us"
-      className="relative overflow-hidden bg-white py-12 sm:py-18"
+      className="relative overflow-hidden bg-white py-8 sm:py-18"
     >
       {/* Dotted World Map Background (map2.svg already carries built-in 0.08 opacity) */}
       <div
@@ -199,7 +199,7 @@ export default function WhyChooseUs() {
       {/* Section Content */}
       <div className="relative z-10 mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
         {/* Top Two-Column Intro */}
-        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-6">
+        <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-12 lg:gap-6">
           {/* Left Eyebrow */}
           <div className="lg:col-span-6 lg:pt-2">
             <div className="inline-flex items-center gap-2">
@@ -215,7 +215,7 @@ export default function WhyChooseUs() {
 
           {/* Right Heading & Copy */}
           <div className="lg:col-span-6">
-            <h2 className="text-[26px] font-semibold leading-[1.18] tracking-[-0.02em] text-[#d70000] sm:text-[48px] ">
+            <h2 className="text-[24px] font-semibold leading-[1.18] tracking-[-0.02em] text-[#d70000] sm:text-[48px] ">
               Empowering Your Business Vision in the UAE.
             </h2>
 

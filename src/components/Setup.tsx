@@ -96,7 +96,7 @@ export default function Industries() {
         <div className="mb-12 text-center sm:mb-16">
        
 
-          <h2 className="mt-3 text-[30px] font-semibold tracking-tight text-black sm:text-[48px]">
+          <h2 className="mt-3 text-[25px] font-semibold tracking-tight text-black sm:text-[48px]">
             Industries We Serve
           </h2>
 
@@ -108,7 +108,7 @@ export default function Industries() {
    <div className="relative mx-auto max-w-[1400px] overflow-hidden">
 
   {/* Left white gradient */}
-  <div className="pointer-events-none absolute left-0 top-0 z-10 h-full w-20 bg-gradient-to-r from-white to-transparent sm:w-32" />
+  <div className="pointer-events-none absolute left-0 top-0 z-10 h-full w-20  bg-gradient-to-r from-white to-transparent sm:w-32" />
 
   {/* Your sliding content */}
   <div className="logo-marquee flex w-max items-center">

@@ -54,7 +54,7 @@ function TypproLogo() {
         width={1024}
         height={652}
         priority
-        className="h-[46px] sm:h-[62px] w-auto object-contain transition-opacity duration-300 group-hover:opacity-90"
+        className="h-[60px] sm:h-[62px] w-auto object-contain transition-opacity duration-300 group-hover:opacity-90"
       />
     </Link>
   );

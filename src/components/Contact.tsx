@@ -365,12 +365,12 @@ Let’s simplify your UAE business journey. Contact us today!            </h1>
           ========================================================================= */}
       <section className="mx-auto max-w-[800px] px-6 py-6">
         {/* Small label */}
-        <span className="block text-center text-[12px] font-bold tracking-widest text-[#6b7280] uppercase">
+        <span className="block text-center text-[12px] font-bold tracking-widest text-[#d70000] uppercase">
           FAQ&apos;S
         </span>
 
         {/* Big Headline */}
-        <h2 className="mt-2 text-center text-[28px] font-medium tracking-tight text-[#0f0c3d] sm:text-[34px] lg:text-[38px]">
+        <h2 className="mt-2 text-center text-[28px] font-semibold  text-[#0f0c3d] sm:text-[34px] lg:text-[38px]">
           Everything You Need to Know
         </h2>
 

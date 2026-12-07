@@ -139,7 +139,7 @@ export default function About() {
   return (
     <section
       id="about"
-      className="relative overflow-hidden bg-[#d70000] py-12 text-white sm:py-18"
+      className="relative overflow-hidden bg-[#d70000] py-8 text-white sm:py-18"
     >
       <div className="mx-auto max-w-[1320px] px-6 sm:px-10 lg:px-14">
         <div className="grid grid-cols-1 items-center gap-10 sm:gap-12 lg:grid-cols-12 lg:gap-10">
@@ -155,11 +155,11 @@ export default function About() {
               </span>
             </div>
 
-            <h2 className="text-[28px] font-semibold leading-[1.12] tracking-[-0.025em] text-white sm:text-[48px] ">
+            <h2 className="mt-2 text-[24px] font-semibold leading-[1.12] tracking-[-0.025em] text-white sm:text-[48px] ">
               Empowering Global
-              <br />
+             
               Entrepreneurs &amp;
-              <br />
+         
               Enterprises in UAE
             </h2>
 
@@ -195,7 +195,7 @@ export default function About() {
 
               <Link
                 href="#business-setup"
-                className="group inline-flex h-[46px] items-center gap-2 rounded-[6px] border border-white/25 bg-transparent px-6 text-[11.5px] font-semibold uppercase tracking-[0.08em] text-white transition-all duration-200 hover:border-white/60 hover:bg-white/5"
+                className="group inline-flex h-[46px] items-center gap-2 rounded-[6px] border border-white/45 bg-transparent px-6 text-[11.5px] font-semibold uppercase tracking-[0.08em] text-white transition-all duration-200 hover:border-white/60 hover:bg-white/5"
               >
                 <span>EXPLORE SERVICES</span>
                 <svg
