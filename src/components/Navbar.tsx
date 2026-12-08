@@ -65,6 +65,7 @@ export default function Navbar() {
   const [isSticky, setIsSticky] = useState(false);
   const [activeLink, setActiveLink] = useState(() => {
     if (pathname.startsWith("/services")) return "Services";
+    if (pathname.startsWith("/blogs")) return "Resources";
     const matched = NAV_ITEMS.find((item) => item.href === pathname);
     return matched ? matched.label : "Home";
   });

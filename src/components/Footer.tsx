@@ -9,31 +9,31 @@ const FOOTER_COLUMNS = [
   {
     title: "Why Us",
     links: [
-      { label: "Company Formation", href: "#business-setup" },
-      { label: "Compliance & Trust", href: "#why-choose-us" },
-      { label: "Golden Visa", href: "#home" },
-      { label: "Client Benefits", href: "#about" },
-      { label: "Partner Referrals", href: "#contact" },
+      { label: "Company Formation", href: "/services/business-setup-packages" },
+      { label: "Compliance & Trust", href: "/quality" },
+      { label: "Golden Visa", href: "/services/golden-visa" },
+      { label: "Client Benefits", href: "/about" },
+      { label: "Partner Referrals", href: "/contact" },
     ],
   },
   {
     title: "Jurisdictions",
     links: [
-      { label: "Dubai Mainland", href: "#business-setup" },
-      { label: "UAE Free Zones", href: "#business-setup" },
-      { label: "Offshore Setup", href: "#business-setup" },
-      { label: "Abu Dhabi & Sharjah", href: "#business-setup" },
-      { label: "GCC Expansion", href: "#services" },
+      { label: "Dubai Mainland", href: "/services/dubai-mainland" },
+      { label: "UAE Free Zones", href: "/services/uae-free-zone-setup" },
+      { label: "Offshore Setup", href: "/services/offshore-company-setup" },
+      { label: "Abu Dhabi & Sharjah", href: "/services/abu-dhabi-mainland" },
+      { label: "GCC Expansion", href: "/services/business-support-services" },
     ],
   },
   {
     title: "Services",
     links: [
-      { label: "Business Setup", href: "#business-setup" },
-      { label: "PRO & Visa Services", href: "#services" },
-      { label: "Corporate Banking", href: "#services" },
-      { label: "Tax & Accounting", href: "#services" },
-      { label: "Wealth Advisory", href: "#about" },
+      { label: "Business Setup", href: "/services/business-setup-packages" },
+      { label: "PRO & Visa Services", href: "/services/pro-visa-services" },
+      { label: "Corporate Banking", href: "/services/business-support-services" },
+      { label: "Tax & Accounting", href: "/services/tax-accounting" },
+      { label: "Wealth Advisory", href: "/services/corporate-services" },
     ],
   },
 ];
@@ -41,8 +41,8 @@ const FOOTER_COLUMNS = [
 const BOTTOM_LINKS = [
   { label: "Contact Us", href: "/contact" },
   { label: "About Us", href: "/about" },
-  // { label: "Sitemap", href: "#home" },
-  { label: "Privacy Policy", href: "#home" },
+  { label: "Blogs", href: "/blogs" },
+  { label: "Services", href: "/services" },
 ];
 
 export default function Footer() {

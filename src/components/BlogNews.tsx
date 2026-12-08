@@ -27,7 +27,7 @@ const BLOG_POSTS: BlogPost[] = [
     image:
       "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=85",
     alt: "Dubai commercial business center and skyline",
-    slug: "#",
+    slug: "/blogs/dubai-mainland-vs-free-zone-jurisdiction-guide",
   },
   {
     id: "post-2",
@@ -39,7 +39,7 @@ const BLOG_POSTS: BlogPost[] = [
     image:
       "https://images.unsplash.com/photo-1580674684081-7617fbf3d745?auto=format&fit=crop&w=900&q=85",
     alt: "UAE residency visa and investment consulting",
-    slug: "#",
+    slug: "/blogs/uae-golden-visa-10-year-residency-requirements",
   },
   {
     id: "post-3",
@@ -51,7 +51,7 @@ const BLOG_POSTS: BlogPost[] = [
     image:
       "https://images.unsplash.com/photo-1554224154-26032ffc0d07?auto=format&fit=crop&w=900&q=85",
     alt: "Corporate accounting and tax compliance in Dubai",
-    slug: "#",
+    slug: "/blogs/uae-corporate-tax-and-vat-compliance-essentials",
   },
 ];
 
@@ -94,7 +94,7 @@ export default function BlogNews() {
               {/* View More Button */}
               <div className="mt-8">
                 <Link
-                  href="#blog"
+                  href="/blogs"
                   className="inline-flex items-center gap-2 rounded-[6px] bg-[#d70000] px-4 py-2 text-[12.5px] font-bold uppercase tracking-wider text-white shadow-[0_6px_20px_rgba(224,58,62,0.35)] transition-all duration-200 hover:bg-[#c62828] hover:shadow-[0_8px_24px_rgba(224,58,62,0.45)]"
                 >
                   <span>VIEW MORE</span>

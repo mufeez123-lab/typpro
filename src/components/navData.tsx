@@ -696,7 +696,7 @@ export const RESOURCES_DROPDOWN: DropdownItem[] = [
   },
   {
     title: "Blogs",
-    href: "#blogs",
+    href: "/blogs",
     description: "Latest insights, guides & updates",
     icon: <BookOpenIcon />,
   },
