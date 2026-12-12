@@ -12,6 +12,30 @@ body {
   font-family: var(--font-montserrat), "Montserrat", sans-serif;
 }
 
+/* Large laptops (15"-17", ~1600-1920px): scale rem-based sizing
+   (Tailwind text, spacing, max-widths) proportionally so content
+   and margins don't look shrunken. Design below 1536px is untouched. */
+@media (min-width: 1536px) {
+  html {
+    font-size: 106.25%; /* 17px */
+  }
+}
+@media (min-width: 1760px) {
+  html {
+    font-size: 112.5%; /* 18px */
+  }
+}
+@media (min-width: 1900px) {
+  html {
+    font-size: 118.75%; /* 19px */
+  }
+}
+@media (min-width: 2400px) {
+  html {
+    font-size: 125%; /* 20px */
+  }
+}
+
 @keyframes marqueeLeft {
   0% {
     transform: translate3d(0, 0, 0);
