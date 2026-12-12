@@ -161,7 +161,7 @@ export default function Navbar() {
             : "absolute inset-x-0 top-0 z-40 bg-transparent border-b border-white/25"
         }
       >
-      <div className="relative mx-auto flex h-[86px] max-w-[1440px] items-center justify-between px-6 sm:px-10 lg:px-14">
+      <div className="relative mx-auto flex h-[86px] sm:max-w-[1440px] lg:max-w-[1750px] items-center justify-between px-6 sm:px-10 lg:px-14">
         {/* Left: Brand Logo */}
         <div className="flex items-center">
           <TypproLogo />

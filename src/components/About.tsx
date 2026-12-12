@@ -141,7 +141,7 @@ export default function About() {
       id="about"
       className="relative overflow-hidden bg-[#d70000] py-8 text-white sm:py-18"
     >
-      <div className="mx-auto max-w-[1320px] px-6 sm:px-10 lg:px-14">
+      <div className="mx-auto sm:max-w-[1320px] lg:max-w-[1420px] px-6 sm:px-10 lg:px-14">
         <div className="grid grid-cols-1 items-center gap-10 sm:gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Left Column: Mission Copy, CTAs & Pillars */}
           <div className="lg:col-span-6">
@@ -155,7 +155,7 @@ export default function About() {
               </span>
             </div>
 
-            <h2 className="mt-2 text-[24px] font-semibold leading-[1.12] tracking-[-0.025em] text-white sm:text-[48px] ">
+            <h2 className="mt-2 text-[24px] font-semibold leading-[1.12] tracking-[-0.025em] text-white sm:text-[48px] lg:text-[56px] ">
               Empowering Global
              
               Entrepreneurs &amp;
@@ -219,8 +219,8 @@ export default function About() {
             <div className="mt-10 grid max-w-[500px] grid-cols-3 gap-3 sm:mt-14 sm:gap-8">
               {ABOUT_PILLARS.map((pillar) => (
                 <div key={pillar.line1} className="flex flex-col items-start">
-                  <div className="mb-3 scale-90 origin-left sm:mb-4 sm:scale-100">{pillar.icon}</div>
-                  <p className="text-[12px] font-medium leading-[1.35] text-white sm:text-[15px]">
+                  <div className="mb-3 scale-90 origin-left sm:mb-4 sm:scale-100 lg:scale-120">{pillar.icon}</div>
+                  <p className="text-[12px] font-medium leading-[1.35] text-white sm:text-[15px] lg:text-[19px]">
                     {pillar.line1}
                     <br />
                     {pillar.line2}
@@ -232,7 +232,7 @@ export default function About() {
 
           {/* Right Column: Portrait Image + Floating Glass Stat Card */}
           <div className="lg:col-span-5 lg:flex lg:justify-end">
-            <div className="relative aspect-[4/4.5] w-full max-w-[500px] overflow-hidden rounded-[14px] bg-[#161616]">
+            <div className="relative aspect-[3.4/4.5] w-full max-w-[500px] overflow-hidden rounded-[14px] bg-[#161616]">
               <Image
                 src="/images/about-portrait.jpg"
                 alt="TYPPRO corporate advisor in Dubai"

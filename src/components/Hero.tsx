@@ -27,7 +27,7 @@ export default function Hero() {
       </div>
 
       {/* Main Hero Content */}
-      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 pb-14 pt-28 sm:px-8 sm:pb-16 sm:pt-32 md:px-10 md:pb-20 md:pt-32 lg:px-14 lg:pt-36 xl:px-16">
+      <div className="relative z-10 mx-auto w-full sm:max-w-[1440px]  px-5 pb-14 pt-28 sm:px-8 sm:pb-16 sm:pt-32 md:px-10 md:pb-20 md:pt-32 lg:px-14 lg:pt-36 xl:px-16">
         <div className="w-full max-w-[820px]">
 
           <h1 className="text-[clamp(32px,5.2vw,72px)] font-semibold leading-[1.08] tracking-[-0.028em] text-white">

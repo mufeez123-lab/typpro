@@ -52,7 +52,7 @@ export default function BusinessSetup() {
       id="business-setup"
       className="relative bg-[#faf6f6] py-8 sm:py-18"
     >
-      <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
+      <div className=" px-6 sm:px-10 lg:px-14">
         {/* Top Header Row: Heading Left + CTA Right */}
         <div className="mb-8 flex flex-col gap-6 sm:mb-12 md:mb-14 md:flex-row md:items-end md:justify-between">
           <div>
@@ -86,7 +86,7 @@ export default function BusinessSetup() {
           {BUSINESS_SETUP_CARDS.map((card) => (
             <article
               key={card.title}
-              className={`group relative flex min-h-[300px] flex-col justify-end overflow-hidden rounded-[15px] bg-[#1e0a0c] sm:min-h-[430px] lg:min-h-[390px] ${card.spanClass}`}
+              className={`group relative flex min-h-[300px] flex-col justify-end overflow-hidden rounded-[15px] bg-[#1e0a0c] sm:min-h-[430px] lg:min-h-[490px] ${card.spanClass}`}
             >
               {/* Full-bleed background photography */}
               <Image
