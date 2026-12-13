@@ -180,14 +180,14 @@ export default function WhyChooseUs() {
       id="why-choose-us"
       className="relative overflow-hidden bg-white py-8 sm:py-18"
     >
-      {/* Dotted World Map Background (map2.svg already carries built-in 0.08 opacity) */}
+      {/* Dotted World Map Background (map.png already carries built-in 0.08 opacity) */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 bottom-0 top-[150px] z-0 flex items-start justify-center select-none sm:top-[170px]"
       >
         <div className="relative h-full w-full max-w-[1160px]">
           <Image
-            src="/images/map2.svg"
+            src="/images/map.png"
             alt=""
             width={1288}
             height={805}

@@ -108,7 +108,7 @@ export default function EmptyLegs() {
       id="empty-legs"
       className="relative overflow-hidden bg-white py-8 sm:py-20 "
     >
-      <div className="relative z-10 mx-auto max-w-[1240px] lg:max-w-[1090px] px-5 sm:px-10 lg:px-14">
+      <div className="relative z-10 mx-auto max-w-[1240px] lg:max-w-[1490px] px-5 sm:px-10 lg:px-14">
         <div className="grid grid-cols-1 items-center gap-8 sm:gap-12 lg:grid-cols-12 lg:gap-14">
           {/* Left Column: Heading, Copy & Dotted World Map with Glowing Pins */}
           <div className="flex flex-col justify-between lg:col-span-6">
@@ -121,7 +121,7 @@ export default function EmptyLegs() {
                 Special Offers
               </h2>
 
-              <p className="mt-4 sm:mt-5 max-w-[480px] text-[13px] font-normal leading-[1.72] text-[#555a6d] sm:text-[14px]">
+              <p className="mt-4 sm:mt-5 max-w-[480px] text-[13px] font-medium leading-[1.72] text-[#555a6d] sm:text-[15px]">
                 Take advantage of our transparent, all-inclusive company formation and licensing packages tailored to your commercial goals in Dubai and across the UAE.
               </p>
             </div>
@@ -129,130 +129,16 @@ export default function EmptyLegs() {
             {/* Dotted World Map Illustration with Pins */}
             <div className="relative mt-7 h-[190px] w-full max-w-[620px] select-none sm:mt-10 sm:h-[280px]">
               {/* Semi-transparent Dotted Map Vector */}
-              <div className="absolute inset-0 flex items-center justify-center opacity-85">
+              <div className="absolute inset-0 flex items-center invert justify-center ">
                 <Image
-                  src="/images/map2.svg"
+                  src="/images/map.png"
                   alt="Global Flight Routes World Map"
                   fill
-                  className="object-contain object-left"
+                  className="object-contain object-left  "
                 />
               </div>
 
-              {/* Glowing Interactive Flight Pins */}
-              {/* Pin 1: North America (Red) */}
-              <div
-                className="group/pin absolute left-[18%] top-[38%] -translate-x-1/2 -translate-y-full cursor-pointer transition-transform duration-300 hover:scale-125"
-                title="New York"
-              >
-                <div className="relative flex flex-col items-center">
-                  <svg
-                    width="26"
-                    height="34"
-                    viewBox="0 0 24 32"
-                    fill="none"
-                    className="drop-shadow-[0_6px_10px_rgba(234,56,76,0.35)]"
-                  >
-                    <path
-                      d="M12 0C5.37 0 0 5.37 0 12C0 21 12 32 12 32C12 32 24 21 24 12C24 5.37 18.63 0 12 0Z"
-                      fill="#ea384c"
-                    />
-                    <circle cx="12" cy="12" r="5" fill="white" />
-                  </svg>
-                  <div className="h-1.5 w-3.5 rounded-full bg-[#ea384c] blur-[2px] opacity-70" />
-                </div>
-              </div>
-
-              {/* Pin 2: South America (Orange/Amber) */}
-              <div
-                className="group/pin absolute left-[32%] top-[68%] -translate-x-1/2 -translate-y-full cursor-pointer transition-transform duration-300 hover:scale-125"
-                title="Sao Paulo"
-              >
-                <div className="relative flex flex-col items-center">
-                  <svg
-                    width="24"
-                    height="32"
-                    viewBox="0 0 24 32"
-                    fill="none"
-                    className="drop-shadow-[0_6px_10px_rgba(245,158,11,0.35)]"
-                  >
-                    <path
-                      d="M12 0C5.37 0 0 5.37 0 12C0 21 12 32 12 32C12 32 24 21 24 12C24 5.37 18.63 0 12 0Z"
-                      fill="#f59e0b"
-                    />
-                    <circle cx="12" cy="12" r="5" fill="white" />
-                  </svg>
-                  <div className="h-1.5 w-3.5 rounded-full bg-[#f59e0b] blur-[2px] opacity-70" />
-                </div>
-              </div>
-
-              {/* Pin 3: Europe (Purple) */}
-              <div
-                className="group/pin absolute left-[54%] top-[34%] -translate-x-1/2 -translate-y-full cursor-pointer transition-transform duration-300 hover:scale-125"
-                title="London / Paris"
-              >
-                <div className="relative flex flex-col items-center">
-                  <svg
-                    width="26"
-                    height="34"
-                    viewBox="0 0 24 32"
-                    fill="none"
-                    className="drop-shadow-[0_6px_10px_rgba(139,92,246,0.4)]"
-                  >
-                    <path
-                      d="M12 0C5.37 0 0 5.37 0 12C0 21 12 32 12 32C12 32 24 21 24 12C24 5.37 18.63 0 12 0Z"
-                      fill="#8b5cf6"
-                    />
-                    <circle cx="12" cy="12" r="5" fill="white" />
-                  </svg>
-                  <div className="h-1.5 w-3.5 rounded-full bg-[#8b5cf6] blur-[2px] opacity-70" />
-                </div>
-              </div>
-
-              {/* Pin 4: Middle East / Africa (Blue) */}
-              <div
-                className="group/pin absolute left-[45%] top-[54%] -translate-x-1/2 -translate-y-full cursor-pointer transition-transform duration-300 hover:scale-125"
-                title="Dubai / Nairobi"
-              >
-                <div className="relative flex flex-col items-center">
-                  <svg
-                    width="24"
-                    height="32"
-                    viewBox="0 0 24 32"
-                    fill="none"
-                    className="drop-shadow-[0_6px_10px_rgba(59,130,246,0.35)]"
-                  >
-                    <path
-                      d="M12 0C5.37 0 0 5.37 0 12C0 21 12 32 12 32C12 32 24 21 24 12C24 5.37 18.63 0 12 0Z"
-                      fill="#3b82f6"
-                    />
-                    <circle cx="12" cy="12" r="5" fill="white" />
-                  </svg>
-                  <div className="h-1.5 w-3.5 rounded-full bg-[#3b82f6] blur-[2px] opacity-70" />
-                </div>
-              </div>
-
-              {/* Pin 5: Asia Pacific / Australia (Cyan/Blue) */}
-              <div
-                className="group/pin absolute left-[78%] top-[72%] -translate-x-1/2 -translate-y-full cursor-pointer transition-transform duration-300 hover:scale-125"
-                title="Sydney"
-              >
-                <div className="relative flex flex-col items-center">
-                  <svg
-                    width="26"
-                    height="34"
-                    viewBox="0 0 24 32"
-                    fill="none"
-                    className="drop-shadow-[0_6px_10px_rgba(99,102,241,0.4)]"
-                  >
-                    <path
-                      d="M12 0C5.37 0 0 5.37 0 12C0 21 12 32 12 32C12 32 24 21 24 12C24 5.37 18.63 0 12 0Z"
-                      fill="#6366f1"
-                    />
-                    <circle cx="12" cy="12" r="5" fill="white" />
-                  </svg>
-                  <div className="h-1.5 w-3.5 rounded-full bg-[#6366f1] blur-[2px] opacity-70" />
-                </div>
-              </div>
+            
             </div>
           </div>
 
@@ -281,7 +167,7 @@ export default function EmptyLegs() {
                 {/* Route Row: London ----------- [Globe+Plane] ----------- Sydney */}
                 <div className="flex items-center justify-between gap-2 sm:gap-3">
                   {/* Origin City */}
-                  <span className="text-[13.5px] font-bold tracking-tight text-[#141724] sm:text-[17px]">
+                  <span className="text-[13.5px] font-bold tracking-tight text-[#141724] sm:text-[18px]">
                     {currentDeal.from}
                   </span>
 
@@ -312,18 +198,18 @@ export default function EmptyLegs() {
                   </div>
 
                   {/* Destination City */}
-                  <span className="text-right text-[13.5px] font-bold tracking-tight text-[#141724] sm:text-[17px]">
+                  <span className="text-right text-[13.5px] font-bold tracking-tight text-[#141724] sm:text-[18px]">
                     {currentDeal.to}
                   </span>
                 </div>
 
                 {/* Flight Tagline Description */}
-                <p className="mt-5 text-[12px] font-normal leading-[1.65] text-[#60657b] ">
+                <p className="mt-5 text-[12px] sm:text-[15px] font-medium leading-[1.65] text-[#60657b] ">
                   {currentDeal.description}
                 </p>
 
                 {/* Metadata Row: Pax, Date, Time */}
-                <div className="mt-2 flex flex-wrap items-center gap-4 text-[12.5px] font-medium text-[#646a80] sm:gap-6">
+                <div className="mt-2 flex flex-wrap items-center justify-between gap-3 text-[12.5px] font-medium text-[#646a80] sm:gap-6">
                   {/* Pax */}
                   <div className="inline-flex items-center gap-1.5">
                     <svg

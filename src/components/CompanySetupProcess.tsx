@@ -136,11 +136,11 @@ export default function CompanySetupProcess() {
         className="pointer-events-none absolute left-0 right-0 top-0 h-[240px] sm:h-[280px] lg:h-[300px] bg-white"
       />
 
-      <div className="relative z-10 mx-auto max-w-[1140px] px-5 pt-6 sm:px-10 sm:pt-10 lg:px-12 lg:pt-12 pb-16 sm:pb-32">
+      <div className="relative z-10 mx-auto max-w-[1140px] sm:max-w-[1540px] px-5 pt-6 sm:px-10 sm:pt-10 lg:px-12 lg:pt-12 pb-16 sm:pb-32">
         {/* PART 1: Top Hero / Flight Booking Banner with Overhanging Widget */}
         <div className="relative w-full">
           {/* Banner Main Container */}
-          <div className="relative min-h-[360px] sm:min-h-[480px] lg:min-h-[470px] w-full overflow-hidden rounded-[10px] ">
+          <div className="relative min-h-[360px] sm:min-h-[480px] lg:min-h-[550px] w-full overflow-hidden rounded-[10px] ">
             {/* Background Photography: Dubai Skyline / Business Center */}
             <div className="pointer-events-none absolute inset-0 z-0 select-none">
               <Image
@@ -160,7 +160,7 @@ export default function CompanySetupProcess() {
             </div>
 
             {/* Left Column Content: Play Button, Heading, CTA */}
-            <div className="relative z-10 flex min-h-[360px] sm:min-h-[480px] lg:min-h-[470px] flex-col justify-center p-6 sm:p-12 lg:w-[60%] lg:p-14">
+            <div className="relative z-10 flex min-h-[360px] sm:min-h-[480px] lg:min-h-[470px] flex-col justify-center p-6 sm:p-12 lg:w-[60%] lg:p-18">
               {/* Play Button */}
               <button
                 type="button"
@@ -176,11 +176,11 @@ export default function CompanySetupProcess() {
               </button>
 
               {/* Banner Heading */}
-              <h3 className="max-w-[460px] text-[26px] font-semibold leading-[1.08] tracking-[-0.02em] text-white sm:text-[48px] sm:leading-[1.05]">
+              <h3 className="max-w-[460px] text-[26px] font-semibold  tracking-[-0.02em] text-white sm:text-[55px] sm:leading-[1.05]">
                 Business Setup
-                <br />
-                in UAE – Calculate
-                <br />
+                
+                in UAE-Calculate
+                
                 Your Cost Now
               </h3>
 
@@ -198,7 +198,7 @@ export default function CompanySetupProcess() {
           </div>
 
           {/* Right Floating White Booking Widget (protruding past the bottom of the banner on desktop) */}
-          <div className="mt-8 lg:mt-0 lg:absolute lg:right-8 lg:top-8 lg:w-[380px] lg:z-20">
+          <div className="mt-8 lg:mt-0 lg:absolute lg:right-12 lg:top-8 lg:w-[500px] lg:z-20">
             <div className="w-full rounded-[16px] bg-white p-6 sm:p-7 shadow-[0_20px_50px_rgba(0,0,0,0.35)] text-[#141724]">
               {/* Tabs: Mainland | Free Zone */}
               <div className="flex items-center justify-between border-b border-[#edf0f5]">
@@ -328,7 +328,7 @@ export default function CompanySetupProcess() {
                   {/* Form Fields Stack */}
                   <div className="mt-5 space-y-3.5">
                     {/* Business Activity */}
-                    <div className="relative rounded-[8px] border border-[#e2e8f0] bg-white px-3.5 py-2 transition-colors focus-within:border-[#e03a3e]">
+                    <div className="relative rounded-[8px] border border-[#e2e8f0] bg-white px-2 sm:py-4 py-4 transition-colors focus-within:border-[#e03a3e]">
                       <label className="block text-[11px] font-medium text-[#717b96]">
                         Business Activity
                       </label>
@@ -363,7 +363,7 @@ export default function CompanySetupProcess() {
                     </div>
 
                     {/* Jurisdiction */}
-                    <div className="relative rounded-[8px] border border-[#e2e8f0] bg-white px-3.5 py-2 transition-colors focus-within:border-[#e03a3e]">
+                    <div className="relative rounded-[8px] border border-[#e2e8f0] bg-white px-3.5 sm:py-4 py-4 transition-colors focus-within:border-[#e03a3e]">
                       <label className="block text-[11px] font-medium text-[#717b96]">
                         Jurisdiction
                       </label>
@@ -413,7 +413,7 @@ export default function CompanySetupProcess() {
                     </div>
 
                     {/* Visas Required */}
-                    <div className="relative rounded-[8px] border border-[#e2e8f0] bg-white px-3.5 py-2 transition-colors focus-within:border-[#e03a3e]">
+                    <div className="relative rounded-[8px] border border-[#e2e8f0] bg-white px-3.5 sm:py-4 py-4 transition-colors focus-within:border-[#e03a3e]">
                       <label className="block text-[11px] font-medium text-[#717b96]">
                         Visas Required
                       </label>
@@ -447,7 +447,7 @@ export default function CompanySetupProcess() {
                     </div>
 
                     {/* Office Space */}
-                    <div className="relative rounded-[8px] border border-[#e2e8f0] bg-white px-3.5 py-2 transition-colors focus-within:border-[#e03a3e]">
+                    <div className="relative rounded-[8px] border border-[#e2e8f0] bg-white px-3.5 sm:py-4 py-4 transition-colors focus-within:border-[#e03a3e]">
                       <label className="block text-[11px] font-medium text-[#717b96]">
                         Office Space
                       </label>
@@ -502,8 +502,8 @@ export default function CompanySetupProcess() {
         <div className="mt-14 sm:mt-24 lg:mt-28">
           <div className="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-2 lg:grid-cols-3">
             {/* Slot 1: Section Title Block */}
-            <div className="flex flex-col justify-center pb-2 pr-4 md:pb-0">
-              <h2 className="text-[24px] font-semibold leading-[1.18] tracking-[-0.025em] text-white sm:text-[30px] ">
+            <div className="flex flex-col justify-center pb-2 pr-4 md:pb-0 ">
+              <h2 className="text-[24px] font-semibold leading-[1.18] tracking-[-0.025em] text-white sm:text-[38px] ">
                 Simplified Process of
                 <br />
                 Company Setup in
@@ -511,7 +511,7 @@ export default function CompanySetupProcess() {
                 UAE
               </h2>
 
-              <p className="mt-4 max-w-[340px] text-[13.5px] font-normal leading-[1.68] text-white">
+              <p className="mt-4  text-[13.5px] sm:text-[15px] font-normal leading-[1.68] text-white">
                 If you choose our Dubai business setup services, this is how we will assist
                 you:
               </p>
@@ -521,12 +521,12 @@ export default function CompanySetupProcess() {
             {PROCESS_STEPS.map((step) => (
               <div
                 key={step.number}
-                className="group flex flex-col justify-between rounded-[10px] border border-white/[0.07] bg-white p-6 shadow-md transition-all duration-300 hover:-translate-y-1 hover:border-white/15 hover:shadow-xl sm:p-7"
+                className="group flex flex-col justify-between rounded-[10px] border border-white/[0.07] bg-white py-6 px-2 shadow-md transition-all duration-300 hover:-translate-y-1 hover:border-white/15 hover:shadow-xl sm:py-10 sm:px-5"
               >
                 <div>
                   {/* Card Top: Number (Orange-Red) + Diagonal Arrow (Top Right) */}
                   <div className="flex items-center justify-between">
-                    <span className="text-[22px] font-bold text-[#d70000] sm:text-[24px]">
+                    <span className="text-[22px] font-semibold text-[#d70000] sm:text-[35px]">
                       {step.number}
                     </span>
 
@@ -547,12 +547,12 @@ export default function CompanySetupProcess() {
                   </div>
 
                   {/* Card Title */}
-                  <h4 className="mt-4 text-[18.5px] font-semibold leading-snug tracking-[-0.015em] transition-colors duration-200 text-[#d70000] sm:text-[16px]">
+                  <h4 className="mt-4 text-[18.5px] font-bold leading-snug tracking-[-0.015em] transition-colors duration-200 text-[#d70000] sm:text-[17px]">
                     {step.title}
                   </h4>
 
                   {/* Card Description */}
-                  <p className="mt-2.5 text-[12.4px] font-normal leading-[1.68] text-[#d70000] sm:text-[12.8px]">
+                  <p className="mt-2.5 text-[12.4px] font-normal leading-[1.68] text-[#d70000] sm:text-[13px]">
                     {step.description}
                   </p>
                 </div>

@@ -142,18 +142,10 @@ export default function Services() {
       id="services"
       className="relative overflow-hidden bg-white py-6 sm:py-20"
     >
-      <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
+      <div className="mx-auto  px-6 sm:px-10 lg:px-14">
         {/* Top Header Row */}
-        <div className="flex flex-col mx-auto max-w-[1200px] gap-0 md:flex-row md:items-start md:justify-between lg:gap-12">
-             <div className="mb-4 inline-flex items-center gap-2">
-              <span
-                aria-hidden="true"
-                className="h-[5px] w-[5px] rounded-full bg-[#d70000]"
-              />
-              <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#d70000]">
-                OUR SERVICES.
-              </span>
-            </div>
+        <div className="flex flex-col mx-auto max-w-[1440px]  gap-0 md:flex-row md:items-start md:justify-between lg:gap-10">
+             
           {/* Left Heading */}
           <div className="">
             <h2 className="text-[24px] mb-2 sm:mb-0 font-semibold leading-[1.02] tracking-[-0.025em] text-[#191c28] sm:text-[48px] ">
@@ -164,7 +156,7 @@ Business Made Simple.
 
           {/* Right Description & Controls */}
           <div className="flex max-w-[440px] flex-col justify-between gap-6 md:pt-2">
-            <p className="text-[13.5px] font-normal leading-[1.68] text-[#5b6074] sm:text-[14px]">
+            <p className="text-[13.5px] font-semibold leading-[1.68] text-[#5b6074] sm:text-[14px]">
               From setup to growth, we are your all-in-one partner for
               establishing and running a successful business in the UAE.
             </p>
@@ -185,7 +177,7 @@ Business Made Simple.
           <div
             ref={sliderRef}
             onScroll={handleScroll}
-            className="flex gap-0 overflow-x-auto pb-6 pt-2 scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="flex gap-0 overflow-x-auto pb-6 pt-2 scroll-smooth   [scrollbar-width:none] gap-1 sm:gap-8 [&::-webkit-scrollbar]:hidden"
             style={{
               scrollSnapType: "x mandatory",
             }}
@@ -193,13 +185,13 @@ Business Made Simple.
             {SERVICES.map((service, index) => (
               <div
                 key={service.id}
-                className="group flex w-[86%] shrink-0 flex-col justify-between rounded-[18px]   p-4  transition-all duration-300 hover:shadow-[0_12px_36px_rgba(15,23,42,0.08)] sm:w-[calc(50%-12px)] md:w-[calc(33.333%-16px)] lg:w-[calc(27.8%-16px)] sm:p-3"
+                className="group flex w-[86%] bg-[#d7dde8]/40 shadow-md shrink-0 flex-col justify-between rounded-[18px]    transition-all duration-300 hover:shadow-[0_12px_36px_rgba(15,23,42,0.08)] sm:w-[calc(50%-12px)] md:w-[calc(33.333%-16px)] lg:w-[calc(24.8%-10px)] "
                 style={{
                   scrollSnapAlign: "start",
                 }}
               >
                 {/* Image Section */}
-                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[7px] bg-[#eef1f6]">
+                <div className="relative aspect-[3/3] w-full overflow-hidden rounded-[7px] bg-[#eef1f6]">
                   <Image
                     src={service.image}
                     alt={service.title}
@@ -213,7 +205,7 @@ Business Made Simple.
                 {/* Card Content Section */}
                 <div className="flex flex-1 flex-col justify-between pt-5">
                   <div>
-                    <h3 className="text-[20px] font-semibold leading-snug tracking-[-0.01em] text-[#191c28] sm:text-[18px]">
+                    <h3 className="text-[20px] font-semibold  text-[#191c28] sm:text-[19px]">
                       {service.title}
                     </h3>
 

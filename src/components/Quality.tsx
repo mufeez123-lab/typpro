@@ -68,7 +68,7 @@ const PILLARS: PillarItem[] = [
     number: "03",
     title: "Our Core Values",
     description:
-      "Built on uncompromising integrity, client-first dedication, operational excellence, and absolute transparency—fostering enduring partnerships that drive sustainable business growth and long-term success across the UAE.",
+      "Built on uncompromising integrity, client-first dedication, operational excellence, and absolute transparency—fostering enduring partnerships that drive sustainable business  growth and long-term success across the UAE.",
     icon: (
       <svg
         className="h-16 w-16 text-[#d8232a] transition-transform duration-300 group-hover:scale-105"
@@ -122,7 +122,7 @@ export default function Quality() {
         />
       </div>
 
-      <div className="relative z-10 mx-auto w-full max-w-[1240px] px-6 sm:px-10 lg:px-12">
+      <div className="relative z-10 mx-auto w-full max-w-[1350px]  px-6 sm:px-10 lg:px-12">
         {/* Top Centered Header */}
         <div className="mx-auto max-w-[780px] text-center">
           <h2 className="text-[24px] font-semibold leading-[1.18] tracking-[-0.02em] text-white sm:text-[48px] ">
@@ -135,11 +135,11 @@ export default function Quality() {
         </div>
 
         {/* 3 Pillar Cards Grid */}
-        <div className="mt-10 grid grid-cols-1 gap-5 sm:mt-16 sm:gap-6 md:grid-cols-3 mx-auto max-w-[1000px]">
+        <div className="mt-10 grid grid-cols-1 gap-5 sm:mt-16 sm:gap-6 md:grid-cols-3 mx-auto max-w-[1000px] lg:max-w-[1450px]">
           {PILLARS.map((item) => (
             <div
               key={item.number}
-              className="group relative flex min-h-[265px] flex-col justify-between overflow-hidden rounded-[6px] bg-white p-6 shadow-[0_16px_45px_rgba(0,0,0,0.22)] transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_24px_55px_rgba(0,0,0,0.32)] sm:min-h-[380px] sm:p-8 lg:min-h-[310px]"
+              className="group relative flex min-h-[265px] flex-col justify-between overflow-hidden rounded-[6px] bg-white p-6 shadow-[0_16px_45px_rgba(0,0,0,0.22)] transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_24px_55px_rgba(0,0,0,0.32)] sm:min-h-[380px] sm:p-8 lg:min-h-[340px]"
             >
               {/* Top-Right Red Curved Corner Badge */}
               <div
