@@ -116,7 +116,7 @@ export default function SuccessStories() {
       id="success-stories"
       className="relative overflow-hidden bg-white py-14 sm:py-16 lg:py-20"
     >
-      <div className="mx-auto max-w-[1240px] px-6 sm:px-10 lg:px-12">
+      <div className="mx-auto max-w-[1480px] px-6 sm:px-10 lg:px-12">
         {/* Top Header Row */}
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           {/* Top Left: Pill Badge & Heading */}
@@ -144,7 +144,7 @@ export default function SuccessStories() {
 
           {/* Top Right: Explanatory Paragraph */}
           <div className="max-w-[460px] pb-1">
-            <p className="text-[13.5px] font-normal leading-[1.7] text-[#4b5563] sm:text-[14px]">
+            <p className="text-[14.5px] font-medium leading-[1.7] text-[#4b5563] sm:text-[15px]">
               Valuable feedback like this is what pushes us to do even better. For every
               successful business setup in Dubai done by us, we feel immense joy knowing
               we&apos;ve helped dreams become reality.
@@ -155,7 +155,7 @@ export default function SuccessStories() {
         {/* Reviews Showcase Row */}
         <div className="mt-10 flex flex-col gap-5 lg:mt-12 lg:flex-row lg:items-stretch">
           {/* Left Column: Separate Google Card & Trustpilot Card */}
-          <div className="w-full lg:w-[270px] lg:shrink-0 flex flex-col">
+          <div className="w-full lg:w-[330px] lg:shrink-0 flex flex-col">
             {/* Top Google Card */}
             <div className="rounded-[20px] border border-[#e5e9f2] bg-white p-5 shadow-[0_8px_30px_rgba(0,0,0,0.04)]">
               {/* Google Brand Header */}
@@ -165,12 +165,12 @@ export default function SuccessStories() {
                   alt="Google"
                   width={96}
                   height={32}
-                  className="h-7 w-auto object-contain"
+                  className="h-10 w-auto object-contain"
                 />
               </div>
 
               {/* Card Headline */}
-              <h3 className="mt-3.5 text-center text-[15px] font-bold leading-snug tracking-tight text-[#1e293b]">
+              <h3 className="mt-3.5 text-center text-[20px] font-bold leading-snug tracking-tight text-[#1e293b]">
                 Leading Business Setup
                 <br />
                 Consultants in Dubai
@@ -178,7 +178,7 @@ export default function SuccessStories() {
 
               {/* Rating Block: Number 5 + 5 Stars + Review Count */}
               <div className="mt-4 flex items-center justify-center gap-3">
-                <span className="text-[40px] font-bold leading-none tracking-tight text-[#1e293b]">
+                <span className="text-[50px] font-bold leading-none tracking-tight text-[#1e293b]">
                   5
                 </span>
 
@@ -188,7 +188,7 @@ export default function SuccessStories() {
                     {[...Array(5)].map((_, i) => (
                       <svg
                         key={i}
-                        className="h-4 w-4 fill-[#fbbc04] text-[#fbbc04]"
+                        className="h-5 w-5 fill-[#fbbc04] text-[#fbbc04]"
                         viewBox="0 0 20 20"
                       >
                         <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
@@ -197,7 +197,7 @@ export default function SuccessStories() {
                   </div>
 
                   {/* Reviews Count */}
-                  <span className="mt-1 text-[11px] font-medium text-[#64748b] underline">
+                  <span className="mt-1 text-[13px] font-medium text-[#64748b] underline">
                     240+ Google reviews
                   </span>
                 </div>
@@ -206,7 +206,7 @@ export default function SuccessStories() {
               {/* Review us on Google Button */}
               <Link
                 href="#contact"
-                className="mt-5 flex w-full items-center justify-center gap-1.5  border border-[#d1d5db] bg-white py-2 text-[12.5px] font-medium text-[#374151] transition-all duration-200 hover:border-gray-400 hover:bg-gray-50"
+                className="mt-5 flex w-full items-center justify-center gap-1.5  border border-[#d1d5db] bg-white py-3 text-[12.5px] font-medium text-[#374151] transition-all duration-200 hover:border-gray-400 hover:bg-gray-50"
               >
                 <span>Review us on</span>
                 <span className="font-semibold tracking-tight">
@@ -224,10 +224,10 @@ export default function SuccessStories() {
             <div className="mt-3 rounded-[16px] border border-[#e5e9f2] bg-white p-3 shadow-[0_4px_16px_rgba(0,0,0,0.03)]">
               <Link
                 href="#contact"
-                className="flex w-full items-center justify-center gap-1.5  border border-[#0f8764] bg-white py-2 text-[12.5px] font-medium text-[#374151] transition-all duration-200 hover:bg-[#f0fdf4]"
+                className="flex w-full items-center justify-center gap-1.5  border border-[#0f8764] bg-white py-3  text-[12.5px] font-medium text-[#374151] transition-all duration-200 hover:bg-[#f0fdf4]"
               >
                 <span>Review us on</span>
-                <TrustpilotStarIcon className="h-4 w-4" />
+                <TrustpilotStarIcon className="h-5 w-5" />
                 <span className="font-bold tracking-tight text-[#111827]">Trustpilot</span>
               </Link>
             </div>
@@ -246,39 +246,39 @@ export default function SuccessStories() {
             />
 
             {/* Seamless Infinite Marquee Track */}
-            <div className="flex overflow-hidden py-1 select-none">
+            <div className="flex overflow-hidden  select-none">
               <div className="animate-marquee-reviews flex items-stretch gap-4 sm:gap-5">
                 {/* Set 1 */}
                 {REVIEWS.map((rev) => (
                   <div
                     key={`orig-${rev.id}`}
-                    className="flex w-[268px] sm:w-[320px] shrink-0 flex-col justify-between rounded-[22px] border border-[#edf1f7] bg-white p-5 sm:p-6 shadow-[0_6px_25px_rgba(0,0,0,0.03)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_30px_rgba(0,0,0,0.06)] cursor-pointer"
+                    className="flex w-[268px] sm:w-[340px] h-[328px] sm:h-[420px] shrink-0 flex-col justify-between rounded-[22px] border border-[#edf1f7] bg-[#d70000]/20 p-5 sm:p-6 shadow-[0_6px_25px_rgba(0,0,0,0.03)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_30px_rgba(0,0,0,0.06)] cursor-pointer"
                   >
                     <div>
                       {/* Card Top: Quotation Mark Icon + 5 Stars */}
                       <div className="flex items-center justify-between">
-                        <QuoteIcon className="h-6 w-6 text-[#cbd5e1]" />
+                        <QuoteIcon className="h-7 w-7 text-black" />
                         <div className="flex items-center gap-0.5">
                           {[...Array(rev.rating)].map((_, i) => (
                             <svg
                               key={i}
-                              className="h-4 w-4 fill-[#fbbc04] text-[#fbbc04]"
+                              className="h-5 w-5 fill-[#fbbc04] text-[#fbbc04]"
                               viewBox="0 0 20 20"
                             >
-                              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.95１-.69l１.０７-３．２９２z" />
                             </svg>
                           ))}
                         </div>
                       </div>
 
                       {/* Review Text */}
-                      <p className="mt-4 text-[13px] sm:text-[13.5px] font-normal leading-[1.68] text-[#334155]">
+                      <p className="mt-4 text-[13px] sm:text-[15.5px] font-normal leading-[1.68] text-black">
                         {rev.text}
                       </p>
                     </div>
 
                     {/* Card Bottom: Avatar & Author Row */}
-                    <div className="mt-6 flex items-center gap-3 border-t border-[#f1f5f9] pt-4">
+                    <div className="mt-6 flex items-center gap-3 border-t border-[#f1f5f9]  pt-4">
                       {/* Avatar Circle */}
                       <div
                         className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[13px] font-bold text-white shadow-sm ${rev.avatarBg}`}
@@ -288,10 +288,10 @@ export default function SuccessStories() {
 
                       {/* Author Info */}
                       <div className="flex flex-col">
-                        <span className="text-[13.5px] font-bold tracking-tight text-[#111827]">
+                        <span className="text-[15.5px] font-bold tracking-tight text-[#111827]">
                           {rev.name}
                         </span>
-                        <div className="mt-0.5 flex items-center gap-1.5 text-[11px] font-medium text-[#94a3b8]">
+                        <div className="mt-0.5 flex items-center gap-1.5 text-[13px] font-medium text-black">
                           <GoogleGIcon className="h-3 w-3" />
                           <span>{rev.source}</span>
                         </div>

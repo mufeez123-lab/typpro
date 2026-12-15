@@ -17,54 +17,48 @@ const SERVICES: ServiceCard[] = [
     id: "pro-visa-services",
     title: "PRO & Visa Services",
     description:
-      "End-to-end visa and immigration clearance, Emirates ID processing, and MOHRE labour approvals for investors, employees, and families.",
-    image:
-      "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=900&q=80",
+      "Visa processing, Emirates ID, immigration clearance, and MOHRE approvals.",
+    image: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=900&q=80",
     href: "/services/pro-visa-services",
   },
   {
     id: "business-licensing",
     title: "Business Licensing",
     description:
-      "Commercial, industrial, and professional trade license applications, renewals, activity additions, and statutory amendments.",
-    image:
-      "https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&w=900&q=80",
+      "Trade license applications, renewals, amendments, and activity updates.",
+    image: "https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&w=900&q=80",
     href: "/services/business-licensing",
   },
   {
     id: "tax-accounting",
     title: "Tax & Accounting",
     description:
-      "Expert corporate tax filing, VAT registration, bookkeeping, and advisory ensuring full compliance with UAE FTA regulations.",
-    image:
-      "https://images.unsplash.com/photo-1554224154-26032ffc0d07?auto=format&fit=crop&w=900&q=80",
+      "VAT, corporate tax, bookkeeping, and financial compliance services.",
+    image: "https://images.unsplash.com/photo-1554224154-26032ffc0d07?auto=format&fit=crop&w=900&q=80",
     href: "/services/tax-accounting",
   },
   {
     id: "corporate-services",
     title: "Corporate Services & Clearing",
     description:
-      "Swift government document clearing, corporate legal documentation, ministry transaction approvals, and business center support.",
-    image:
-      "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80",
+      "Government documentation, legal paperwork, and approval processing.",
+    image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80",
     href: "/services/corporate-services",
   },
   {
     id: "free-zone-setup",
     title: "Free Zone Company Formation",
     description:
-      "Tax-efficient incorporation in top UAE Free Zones with 100% foreign ownership, flexible desk options, and zero currency restrictions.",
-    image:
-      "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=80",
+      "Easy company setup with 100% foreign ownership across UAE Free Zones.",
+    image: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=80",
     href: "/services/free-zone-setup",
   },
   {
     id: "golden-visa",
     title: "UAE Golden Visa Solutions",
     description:
-      "10-year self-sponsored residency for real estate investors, business owners, professionals, and their family members.",
-    image:
-      "https://images.unsplash.com/photo-1580674684081-7617fbf3d745?auto=format&fit=crop&w=900&q=80",
+      "Long-term UAE residency solutions for investors, professionals, and families.",
+    image: "https://images.unsplash.com/photo-1580674684081-7617fbf3d745?auto=format&fit=crop&w=900&q=80",
     href: "/services/golden-visa",
   },
 ];
@@ -185,7 +179,7 @@ Business Made Simple.
             {SERVICES.map((service, index) => (
               <div
                 key={service.id}
-                className="group flex w-[86%] bg-[#d7dde8]/40 shadow-md shrink-0 flex-col justify-between rounded-[18px]    transition-all duration-300 hover:shadow-[0_12px_36px_rgba(15,23,42,0.08)] sm:w-[calc(50%-12px)] md:w-[calc(33.333%-16px)] lg:w-[calc(24.8%-10px)] "
+                className="group flex w-[86%] bg-[#d7dde8]/40  shrink-0 flex-col justify-between rounded-[18px]    transition-all duration-300 hover:shadow-[0_12px_36px_rgba(15,23,42,0.08)] sm:w-[calc(50%-12px)] md:w-[calc(33.333%-16px)] lg:w-[calc(24.8%-10px)] "
                 style={{
                   scrollSnapAlign: "start",
                 }}
@@ -203,13 +197,13 @@ Business Made Simple.
                 </div>
 
                 {/* Card Content Section */}
-                <div className="flex flex-1 flex-col justify-between pt-5">
+                <div className="flex flex-1 flex-col justify-between py-3 sm:py-5 px-3 sm:px-8">
                   <div>
-                    <h3 className="text-[20px] font-semibold  text-[#191c28] sm:text-[19px]">
+                    <h3 className="text-[20px] font-semibold  text-[#191c28] sm:text-[22px]">
                       {service.title}
                     </h3>
 
-                    <p className="mt-2 text-[12.8px] font-normal leading-[1.6] text-[#63687c] sm:text-[13.2px]">
+                    <p className="mt-2 text-[12.8px] font-normal leading-[1.6] text-[#63687c] sm:text-[15.2px]">
                       {service.description}
                     </p>
                   </div>

@@ -80,7 +80,7 @@ export default function Footer() {
 
   return (
     <footer className="relative bg-[#d70000] px-3 pb-6 pt-10 sm:px-6 sm:pb-8 sm:pt-20 lg:px-8 lg:pt-24">
-      <div className="mx-auto max-w-[1340px]">
+      <div className="mx-auto ">
         {/* Rounded White Card Container */}
         <div className="relative overflow-hidden rounded-[20px] bg-white px-5 py-9 sm:rounded-[32px] sm:px-11 sm:py-14 lg:px-14 lg:py-16">
           {/* Giant Pale-Blush Background Watermark */}
@@ -109,7 +109,7 @@ export default function Footer() {
                 />
               </Link>
 
-              <p className="mt-5 max-w-[265px] text-[13.5px] font-normal leading-[1.68] text-[#6b7280]">
+              <p className="mt-5 max-w-[365px] text-[15.5px] font-normal leading-[1.68] text-[#6b7280]">
                 Premier UAE business setup, mainland &amp; free zone company formation, PRO document clearing, and Golden Visa advisory in Dubai.
               </p>
 
@@ -182,7 +182,7 @@ export default function Footer() {
                 <a
                   href="#facebook"
                   aria-label="Facebook"
-                  className="flex h-9 w-9 items-center justify-center rounded-full bg-[#f6f6f7] text-[#1a1a1a] transition-colors duration-200 hover:bg-[#c8102e] hover:text-white"
+                  className="flex h-12 w-12 items-center justify-center rounded-full bg-[#f6f6f7] text-[#1a1a1a] transition-colors duration-200 hover:bg-[#c8102e] hover:text-white"
                 >
                   <svg
                     width="13"
@@ -198,7 +198,7 @@ export default function Footer() {
                 <a
                   href="#youtube"
                   aria-label="YouTube"
-                  className="flex h-9 w-9 items-center justify-center rounded-full bg-[#f6f6f7] text-[#1a1a1a] transition-colors duration-200 hover:bg-[#c8102e] hover:text-white"
+                  className="flex h-12 w-12 items-center justify-center rounded-full bg-[#f6f6f7] text-[#1a1a1a] transition-colors duration-200 hover:bg-[#c8102e] hover:text-white"
                 >
                   <svg
                     width="14"
@@ -214,7 +214,7 @@ export default function Footer() {
                 <a
                   href="#pinterest"
                   aria-label="Pinterest"
-                  className="flex h-9 w-9 items-center justify-center rounded-full bg-[#f6f6f7] text-[#1a1a1a] transition-colors duration-200 hover:bg-[#c8102e] hover:text-white"
+                  className="flex h-12 w-12 items-center justify-center rounded-full bg-[#f6f6f7] text-[#1a1a1a] transition-colors duration-200 hover:bg-[#c8102e] hover:text-white"
                 >
                   <svg
                     width="13"
@@ -230,7 +230,7 @@ export default function Footer() {
                 <a
                   href="#twitter"
                   aria-label="Twitter"
-                  className="flex h-9 w-9 items-center justify-center rounded-full bg-[#f6f6f7] text-[#1a1a1a] transition-colors duration-200 hover:bg-[#c8102e] hover:text-white"
+                  className="flex h-12 w-12 items-center justify-center rounded-full bg-[#f6f6f7] text-[#1a1a1a] transition-colors duration-200 hover:bg-[#c8102e] hover:text-white"
                 >
                   <svg
                     width="13"
@@ -249,7 +249,7 @@ export default function Footer() {
             <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-5 lg:pt-14">
               {FOOTER_COLUMNS.map((col) => (
                 <div key={col.title}>
-                  <h3 className="text-[15px] font-semibold text-[#111111]">
+                  <h3 className="text-[18px] font-semibold text-[#111111]">
                     {col.title}
                   </h3>
                   <ul className="mt-4 space-y-2.5">
@@ -257,7 +257,7 @@ export default function Footer() {
                       <li key={item.label}>
                         <Link
                           href={item.href}
-                          className="text-[13.5px] font-normal text-[#6b7280] transition-colors duration-200 hover:text-[#c8102e]"
+                          className="text-[15px] font-medium text-[#6b7280] transition-colors duration-200 hover:text-[#c8102e]"
                         >
                           {item.label}
                         </Link>
@@ -275,11 +275,11 @@ export default function Footer() {
 
               {/* Contact & Working Hours */}
               <div className="min-w-[195px]">
-                <h3 className="text-[15px] font-semibold text-[#111111]">
+                <h3 className="text-[18px] font-semibold text-[#111111]">
                   Contact
                 </h3>
 
-                <ul className="mt-4 space-y-2.5 text-[13px] font-medium text-[#1f2937]">
+                <ul className="mt-4 space-y-2.5 text-[15px] font-medium text-[#1f2937]">
                   <li>
                     <a
                       href="mailto:tpdclearing@gmail.com"

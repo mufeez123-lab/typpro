@@ -61,8 +61,8 @@ export default function BlogNews() {
       id="blog-news"
       className="relative overflow-hidden bg-white py-8"
     >
-      <div className="mx-auto max-w-[1840px] px-6 sm:px-10 lg:px-12">
-        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-10 xl:gap-14">
+      <div className="mx-auto  px-6 sm:px-10 lg:px-12">
+        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-11 lg:gap-10 xl:gap-3">
           {/* Left Column: Heading, Subtitle, CTA Button & Jet Watermark */}
           <div className="flex flex-col justify-between lg:col-span-3">
             <div>
@@ -75,7 +75,7 @@ export default function BlogNews() {
               />
              </div>
                 
-                <span className="text-[11px] uppercase font-bold  text-[#d70000]">
+                <span className="text-[13px] uppercase font-bold  text-[#d70000]">
                   Blog &amp; News
                 </span>
                 {/* <span className="h-[2px] w-10 bg-[#d70000]" /> */}
@@ -83,11 +83,11 @@ export default function BlogNews() {
 
               {/* Main Heading */}
               <h2 className="mt-4 text-[24px] font-semibold leading-[1.14] tracking-[-0.025em] text-[#141724] sm:text-[48px] ">
-                Insights &amp; Setup Guides
+               Business Insights & Company Formation Guides
               </h2>
 
               {/* Subtitle Description */}
-              <p className="mt-5 max-w-[340px] text-[13px] font-normal leading-[1.72] text-[#646a80] sm:text-[13.5px]">
+              <p className="mt-5 relative text-[13px] font-medium leading-[1.72] text-[#646a80] sm:text-[17.5px]">
                 We provide expert analysis and step-by-step guides to help you make informed decisions about company setup, licensing, and residency in the UAE.
               </p>
 
@@ -115,7 +115,7 @@ export default function BlogNews() {
               >
                 <div>
                   {/* Top Image Container with Date Badge */}
-                  <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[14px] bg-[#f0f3f8]">
+                  <div className="relative aspect-[4.5/3] w-full overflow-hidden rounded-[14px] bg-[#f0f3f8]">
                     <Image
                       src={post.image}
                       alt={post.alt}
@@ -139,7 +139,7 @@ export default function BlogNews() {
                  
 
                   {/* Blog Post Title */}
-                  <h3 className="mt-3 text-[16px] font-medium leading-snug tracking-[-0.015em] text-[#141724] transition-colors duration-200 group-hover:text-[#e03a3e] sm">
+                  <h3 className="mt-3 text-[22px] font-semibold leading-snug tracking-[-0.015em] text-[#141724] transition-colors duration-200 group-hover:text-[#e03a3e] sm">
                     <Link href={post.slug}>{post.title}</Link>
                   </h3>
                 </div>
@@ -148,7 +148,7 @@ export default function BlogNews() {
                 <div className="pt-2">
                   <Link
                     href={post.slug}
-                    className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#141724] transition-colors duration-200 group-hover:text-[#e03a3e]"
+                    className="inline-flex items-center gap-1.5 text-[13px] font-semibold uppercase tracking-wider text-[#141724] transition-colors duration-200 group-hover:text-[#e03a3e]"
                   >
                     <span>READ MORE</span>
                     <span
