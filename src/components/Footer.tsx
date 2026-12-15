@@ -397,7 +397,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom Copyright & Utility Bar */}
-        <div className="mt-7 flex flex-col items-center justify-between gap-4 px-2 text-center text-[12px] text-white sm:flex-row sm:text-left sm:text-[12.5px]">
+        <div className="mt-7 flex flex-col items-center justify-between gap-4 px-2 text-center text-[12px] text-white sm:flex-row sm:text-left sm:text-[14.5px]">
           <p>
             © Copyright{" "}
             <span className="font-medium text-white">2026</span> by TYPPRO.
