@@ -187,7 +187,7 @@ export default function WhyChooseUs() {
       >
         <div className="relative h-full w-full max-w-[1160px]">
           <Image
-            src="/images/map.png"
+              src="/images/map2.svg"
             alt=""
             width={1288}
             height={805}

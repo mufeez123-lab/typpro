@@ -1,8 +1,9 @@
+
 "use client";
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 export interface ServiceCard {
   id: string;
@@ -18,7 +19,8 @@ const SERVICES: ServiceCard[] = [
     title: "PRO & Visa Services",
     description:
       "Visa processing, Emirates ID, immigration clearance, and MOHRE approvals.",
-    image: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=900&q=80",
+    image:
+      "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=900&q=80",
     href: "/services/pro-visa-services",
   },
   {
@@ -26,7 +28,8 @@ const SERVICES: ServiceCard[] = [
     title: "Business Licensing",
     description:
       "Trade license applications, renewals, amendments, and activity updates.",
-    image: "https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&w=900&q=80",
+    image:
+      "https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&w=900&q=80",
     href: "/services/business-licensing",
   },
   {
@@ -34,7 +37,8 @@ const SERVICES: ServiceCard[] = [
     title: "Tax & Accounting",
     description:
       "VAT, corporate tax, bookkeeping, and financial compliance services.",
-    image: "https://images.unsplash.com/photo-1554224154-26032ffc0d07?auto=format&fit=crop&w=900&q=80",
+    image:
+      "https://images.unsplash.com/photo-1554224154-26032ffc0d07?auto=format&fit=crop&w=900&q=80",
     href: "/services/tax-accounting",
   },
   {
@@ -42,7 +46,8 @@ const SERVICES: ServiceCard[] = [
     title: "Corporate Services & Clearing",
     description:
       "Government documentation, legal paperwork, and approval processing.",
-    image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80",
+    image:
+      "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80",
     href: "/services/corporate-services",
   },
   {
@@ -50,7 +55,8 @@ const SERVICES: ServiceCard[] = [
     title: "Free Zone Company Formation",
     description:
       "Easy company setup with 100% foreign ownership across UAE Free Zones.",
-    image: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=80",
+    image:
+      "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=80",
     href: "/services/free-zone-setup",
   },
   {
@@ -58,77 +64,248 @@ const SERVICES: ServiceCard[] = [
     title: "UAE Golden Visa Solutions",
     description:
       "Long-term UAE residency solutions for investors, professionals, and families.",
-    image: "https://images.unsplash.com/photo-1580674684081-7617fbf3d745?auto=format&fit=crop&w=900&q=80",
+    image:
+      "https://images.unsplash.com/photo-1580674684081-7617fbf3d745?auto=format&fit=crop&w=900&q=80",
     href: "/services/golden-visa",
   },
 ];
 
 export default function Services() {
   const sliderRef = useRef<HTMLDivElement>(null);
+
+  const isDragging = useRef(false);
+  const startX = useRef(0);
+  const lastX = useRef(0);
+  const hasMoved = useRef(false);
+
+  const loopWidth = useRef(0);
+
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
+  const [isReady, setIsReady] = useState(false);
 
-  // Scroll to next slide
-  const scrollNext = () => {
-    if (!sliderRef.current) return;
-    const { scrollLeft, scrollWidth, clientWidth } = sliderRef.current;
-    const card = sliderRef.current.firstElementChild as HTMLElement | null;
-    const cardWidth = card ? card.offsetWidth + 24 : 330;
+  // Three identical sets for seamless infinite marquee
+  const extendedServices = [
+    ...SERVICES,
+    ...SERVICES,
+    ...SERVICES,
+  ];
 
-    if (scrollLeft + clientWidth >= scrollWidth - 25) {
-      // Loop smoothly back to the first card
-      sliderRef.current.scrollTo({ left: 0, behavior: "smooth" });
-    } else {
-      sliderRef.current.scrollBy({ left: cardWidth, behavior: "smooth" });
+  // Measure the width of one complete set of cards
+  const measureLoop = useCallback(() => {
+    const slider = sliderRef.current;
+    if (!slider) return;
+
+    const firstCard = slider.children[0] as HTMLElement;
+    const lastCard = slider.children[SERVICES.length - 1] as HTMLElement;
+
+    if (!firstCard || !lastCard) return;
+
+    const gap =
+      parseFloat(getComputedStyle(slider).columnGap) || 0;
+
+    loopWidth.current =
+      lastCard.offsetLeft +
+      lastCard.offsetWidth -
+      firstCard.offsetLeft +
+      gap;
+
+    if (!isReady && loopWidth.current > 0) {
+      slider.scrollLeft = loopWidth.current;
+      setIsReady(true);
     }
-  };
+  }, [isReady]);
 
-  // Scroll to previous slide
-  const scrollPrev = () => {
-    if (!sliderRef.current) return;
-    const { scrollLeft, scrollWidth, clientWidth } = sliderRef.current;
-    const card = sliderRef.current.firstElementChild as HTMLElement | null;
-    const cardWidth = card ? card.offsetWidth + 24 : 330;
-
-    if (scrollLeft <= 15) {
-      // Loop back to the end
-      sliderRef.current.scrollTo({
-        left: scrollWidth - clientWidth,
-        behavior: "smooth",
-      });
-    } else {
-      sliderRef.current.scrollBy({ left: -cardWidth, behavior: "smooth" });
-    }
-  };
-
-  // Scroll directly to a specific slide index
-  const scrollToIndex = (index: number) => {
-    if (!sliderRef.current) return;
-    const card = sliderRef.current.firstElementChild as HTMLElement | null;
-    const cardWidth = card ? card.offsetWidth + 24 : 330;
-    sliderRef.current.scrollTo({ left: index * cardWidth, behavior: "smooth" });
-    setActiveIndex(index);
-  };
-
-  // Auto-slide effect every 3.5 seconds when not hovered/paused
+  // Initialize and measure carousel
   useEffect(() => {
-    if (isPaused) return;
+    const slider = sliderRef.current;
+    if (!slider) return;
 
-    const interval = setInterval(() => {
-      scrollNext();
-    }, 3500);
+    const observer = new ResizeObserver(() => {
+      measureLoop();
+    });
 
-    return () => clearInterval(interval);
-  }, [isPaused]);
+    observer.observe(slider);
 
-  // Track active slide index based on scroll position
+    measureLoop();
+
+    return () => observer.disconnect();
+  }, [measureLoop]);
+
+  // Keep scroll position inside the middle copy
+  const normalizeScroll = useCallback(() => {
+    const slider = sliderRef.current;
+    const width = loopWidth.current;
+
+    if (!slider || !width) return;
+
+    while (slider.scrollLeft < width) {
+      slider.scrollLeft += width;
+    }
+
+    while (slider.scrollLeft >= width * 2) {
+      slider.scrollLeft -= width;
+    }
+  }, []);
+
+  // Update pagination based on current card
+  const updateActiveIndex = useCallback(() => {
+    const slider = sliderRef.current;
+    if (!slider || !loopWidth.current) return;
+
+    const gap =
+      parseFloat(getComputedStyle(slider).columnGap) || 0;
+
+    const firstCard = slider.children[0] as HTMLElement;
+    const cardStep = firstCard.offsetWidth + gap;
+
+    if (!cardStep) return;
+
+    let position =
+      (slider.scrollLeft - loopWidth.current) % loopWidth.current;
+
+    if (position < 0) position += loopWidth.current;
+
+    const index =
+      Math.round(position / cardStep) % SERVICES.length;
+
+    setActiveIndex((previous) =>
+      previous === index ? previous : index
+    );
+  }, []);
+
+  // Continuous auto-slide + infinite loop
+  useEffect(() => {
+    if (!isReady) return;
+
+    let frameId: number;
+    let lastTime = 0;
+
+    const speed = 28; // Pixels per second
+
+    const animate = (time: number) => {
+      const slider = sliderRef.current;
+
+      if (slider) {
+        if (lastTime !== 0) {
+          const delta = Math.min(time - lastTime, 40);
+
+          // Auto-slide always runs, including during manual dragging
+          slider.scrollLeft += (speed * delta) / 1000;
+
+          normalizeScroll();
+          updateActiveIndex();
+        }
+
+        lastTime = time;
+      }
+
+      frameId = requestAnimationFrame(animate);
+    };
+
+    frameId = requestAnimationFrame(animate);
+
+    return () => cancelAnimationFrame(frameId);
+  }, [isReady, normalizeScroll, updateActiveIndex]);
+
+  // Free drag start
+  const handlePointerDown = (
+    e: React.PointerEvent<HTMLDivElement>
+  ) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+
+    isDragging.current = true;
+    hasMoved.current = false;
+
+    startX.current = e.clientX;
+    lastX.current = e.clientX;
+
+    if (sliderRef.current) {
+      sliderRef.current.style.cursor = "grabbing";
+    }
+  };
+
+  // Mouse and touch dragging
+  useEffect(() => {
+    const handlePointerMove = (e: PointerEvent) => {
+      if (!isDragging.current) return;
+
+      const slider = sliderRef.current;
+      if (!slider) return;
+
+      const movement = e.clientX - lastX.current;
+
+      if (Math.abs(e.clientX - startX.current) > 4) {
+        hasMoved.current = true;
+      }
+
+      if (hasMoved.current) {
+        e.preventDefault();
+
+        slider.scrollLeft -= movement;
+
+        normalizeScroll();
+        updateActiveIndex();
+      }
+
+      lastX.current = e.clientX;
+    };
+
+    const handlePointerUp = () => {
+      isDragging.current = false;
+
+      if (sliderRef.current) {
+        sliderRef.current.style.cursor = "grab";
+      }
+    };
+
+    window.addEventListener("pointermove", handlePointerMove, {
+      passive: false,
+    });
+
+    window.addEventListener("pointerup", handlePointerUp);
+    window.addEventListener("pointercancel", handlePointerUp);
+
+    return () => {
+      window.removeEventListener("pointermove", handlePointerMove);
+      window.removeEventListener("pointerup", handlePointerUp);
+      window.removeEventListener("pointercancel", handlePointerUp);
+    };
+  }, [normalizeScroll, updateActiveIndex]);
+
+  // Prevent accidental navigation after dragging
+  const handleClickCapture = (
+    e: React.MouseEvent<HTMLDivElement>
+  ) => {
+    if (hasMoved.current) {
+      e.preventDefault();
+      e.stopPropagation();
+      hasMoved.current = false;
+    }
+  };
+
+  // Manual pagination navigation
+  const scrollToIndex = (index: number) => {
+    const slider = sliderRef.current;
+    if (!slider) return;
+
+    const firstCard = slider.children[0] as HTMLElement;
+
+    const gap =
+      parseFloat(getComputedStyle(slider).columnGap) || 0;
+
+    const cardStep = firstCard.offsetWidth + gap;
+
+    slider.scrollLeft =
+      loopWidth.current + index * cardStep;
+
+    normalizeScroll();
+    updateActiveIndex();
+  };
+
+  // Track manual scrolling
   const handleScroll = () => {
-    if (!sliderRef.current) return;
-    const { scrollLeft } = sliderRef.current;
-    const card = sliderRef.current.firstElementChild as HTMLElement | null;
-    const cardWidth = card ? card.offsetWidth + 24 : 330;
-    const newIndex = Math.round(scrollLeft / cardWidth);
-    setActiveIndex(Math.min(Math.max(0, newIndex), SERVICES.length - 1));
+    normalizeScroll();
+    updateActiveIndex();
   };
 
   return (
@@ -136,54 +313,57 @@ export default function Services() {
       id="services"
       className="relative overflow-hidden bg-white py-6 sm:py-20"
     >
-      <div className="mx-auto  px-6 sm:px-10 lg:px-14">
+      <div className="mx-auto px-6 sm:px-10 lg:px-14">
+
         {/* Top Header Row */}
-        <div className="flex flex-col mx-auto max-w-[1440px]  gap-0 md:flex-row md:items-start md:justify-between lg:gap-10">
-             
+        <div className="flex flex-col mx-auto max-w-[1440px] gap-0 md:flex-row md:items-start md:justify-between lg:gap-10">
+
           {/* Left Heading */}
           <div className="">
-            <h2 className="text-[24px] mb-2 sm:mb-0 font-semibold leading-[1.02] tracking-[-0.025em] text-[#191c28] sm:text-[48px] ">
-          Our Services <br/>
-Business Made Simple.
+            <h2 className="text-[24px] mb-2 sm:mb-0 font-semibold leading-[1.02] tracking-[-0.025em] text-[#191c28] sm:text-[48px]">
+              Our Services <br />
+              Business Made Simple.
             </h2>
           </div>
 
-          {/* Right Description & Controls */}
+          {/* Right Description */}
           <div className="flex max-w-[440px] flex-col justify-between gap-6 md:pt-2">
             <p className="text-[13.5px] font-semibold leading-[1.68] text-[#5b6074] sm:text-[14px]">
               From setup to growth, we are your all-in-one partner for
               establishing and running a successful business in the UAE.
             </p>
-
-     
           </div>
         </div>
 
-        {/* Carousel / Auto-slider Row */}
+        {/* Carousel / Infinite Marquee */}
         <div
           className="relative mt-8"
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
-          onTouchStart={() => setIsPaused(true)}
-          onTouchEnd={() => setIsPaused(false)}
+          onPointerDown={handlePointerDown}
+          onClickCapture={handleClickCapture}
+          onDragStart={(e) => e.preventDefault()}
         >
+
           {/* Scrollable Track */}
           <div
             ref={sliderRef}
             onScroll={handleScroll}
-            className="flex gap-0 overflow-x-auto pb-6 pt-2 scroll-smooth   [scrollbar-width:none] gap-1 sm:gap-8 [&::-webkit-scrollbar]:hidden"
+            className="flex gap-1 overflow-x-auto pb-6 pt-2 sm:gap-8 [&::-webkit-scrollbar]:hidden"
             style={{
-              scrollSnapType: "x mandatory",
+              scrollBehavior: "auto",
+              scrollSnapType: "none",
+              scrollbarWidth: "none",
+              cursor: "grab",
+              userSelect: "none",
+              WebkitOverflowScrolling: "touch",
+              touchAction: "pan-y",
             }}
           >
-            {SERVICES.map((service, index) => (
+            {extendedServices.map((service, index) => (
               <div
-                key={service.id}
-                className="group flex w-[86%] bg-[#d7dde8]/40  shrink-0 flex-col justify-between rounded-[18px]    transition-all duration-300 hover:shadow-[0_12px_36px_rgba(15,23,42,0.08)] sm:w-[calc(50%-12px)] md:w-[calc(33.333%-16px)] lg:w-[calc(24.8%-10px)] "
-                style={{
-                  scrollSnapAlign: "start",
-                }}
+                key={`${service.id}-${index}`}
+                className="group flex w-[86%] bg-[#d7dde8]/40 shrink-0 flex-col justify-between rounded-[18px] transition-all duration-300 hover:shadow-[0_12px_36px_rgba(15,23,42,0.08)] sm:w-[calc(50%-12px)] md:w-[calc(33.333%-16px)] lg:w-[calc(24.8%-10px)]"
               >
+
                 {/* Image Section */}
                 <div className="relative aspect-[3/3] w-full overflow-hidden rounded-[7px] bg-[#eef1f6]">
                   <Image
@@ -193,13 +373,14 @@ Business Made Simple.
                     sizes="(max-width: 640px) 85vw, (max-width: 1024px) 45vw, 28vw"
                     className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
                     unoptimized
+                    draggable={false}
                   />
                 </div>
 
                 {/* Card Content Section */}
                 <div className="flex flex-1 flex-col justify-between py-3 sm:py-5 px-3 sm:px-8">
                   <div>
-                    <h3 className="text-[20px] font-semibold  text-[#191c28] sm:text-[22px]">
+                    <h3 className="text-[20px] font-semibold text-[#191c28] sm:text-[22px]">
                       {service.title}
                     </h3>
 
@@ -212,9 +393,11 @@ Business Made Simple.
                   <div className="mt-2 pt-1">
                     <Link
                       href={service.href}
+                      draggable={false}
                       className="group/link inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#191c28] transition-colors hover:text-[#d70000] sm:text-[11.5px]"
                     >
                       <span>READ MORE</span>
+
                       <span
                         aria-hidden="true"
                         className="transition-transform duration-200 group-hover/link:translate-x-1"
@@ -244,6 +427,7 @@ Business Made Simple.
               />
             ))}
           </div>
+
         </div>
       </div>
     </section>
