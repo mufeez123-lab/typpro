@@ -46,7 +46,7 @@ export default function BlogsPage({ extraClassName = "" }: BlogsPageProps) {
 
           {/* Right Explanatory Paragraph */}
           <div className="lg:col-span-5 lg:pt-2 items-center">
-            <p className="text-[13.5px] font-normal leading-[1.7] text-white sm:text-[14.5px] mt-1 sm:mt-5">
+            <p className="text-[13.5px] font-normal leading-[1.7] text-white sm:text-[16px] mt-1 sm:mt-5">
               Stay informed with practical articles on Dubai Mainland &amp; Free
               Zone setup, Golden Visas, corporate tax compliance, and PRO
               procedures.

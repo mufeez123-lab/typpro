@@ -61,7 +61,7 @@ export default function ProcessStack() {
         <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-2 lg:gap-12">
 
           {/* Left Sticky Image */}
-          <div className="relative z-0 h-[34vh] overflow-hidden sm:h-[55vh] lg:sticky lg:top-24 lg:h-[calc(100vh-120px)]">
+          <div className="relative z-0 h-[34vh] overflow-hidden sm:h-[55vh] lg:sticky lg:top-0 lg:h-[calc(100vh-10px)]">
             <img
               src="/images/image-process.webp"
               alt="Professional working on a project"

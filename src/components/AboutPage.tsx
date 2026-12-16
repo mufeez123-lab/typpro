@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import WhyChooseUs from "./WhyChooseUs";
 import Stack from "./Stack";
 import BusinessSetup from "./BusinessSetup";
 import Setup from "./Setup";
+import FaqSection from "./FaqSection";
 
 export interface AboutProps {
   extraClassName?: string;
@@ -95,13 +96,13 @@ export default function About({ extraClassName = "" }: AboutProps) {
             <path strokeLinecap="round" strokeLinejoin="round" d="M7 17L17 7M17 7H9M17 7V15" />
           </svg>
         </Link>
-            <h1 className="text-[26px] font-bold leading-[1.18] tracking-[-0.03em] text-white sm:text-[38px] ">
+            <h1 className="text-[26px] font-bold leading-[1.18] tracking-[-0.03em] text-white sm:text-[48px] ">
 Your trusted partner for business success in the UAE.            </h1>
           </div>
 
           {/* Right Explanatory Paragraph */}
           <div className="lg:col-span-5 lg:pt-2 items-center">
-            <p className="text-[13.5px] font-normal leading-[1.7] text-white sm:text-[14.5px] mt-1 sm:mt-5">
+            <p className="text-[13.5px] font-normal leading-[1.7] text-white sm:text-[16px] mt-1 sm:mt-5">
            We simplify business setup with expert guidance and trusted UAE solutions, making your business journey seamless and successful.
             </p>
           </div>
@@ -211,7 +212,7 @@ Your trusted partner for business success in the UAE.            </h1>
           <div className="text-center">
           
 
-            <h2 className="mx-auto mt-3 max-w-[1250px] text-[24px] font-semibold leading-tight tracking-[-0.02em] text-[#111111] lg:text-[25px]">
+            <h2 className="mx-auto mt-3 max-w-[1250px] text-[24px] font-semibold leading-tight tracking-[-0.02em] text-[#111111] lg:text-[32px]">
               Trusted PRO Services Partner Across All Dubai &amp; UAE Government Departments
             </h2>
           </div>
@@ -308,75 +309,7 @@ Your trusted partner for business success in the UAE.            </h1>
       {/* =========================================================================
           SECTION 4: FAQ'S ("Everything You Need to Know") Accordion
           ========================================================================= */}
-      <section className="mx-auto max-w-[800px] px-6 py-6">
-        {/* Small label */}
-        <span className="block text-center text-[12px] font-bold tracking-widest text-[#d70000] uppercase">
-          FAQ&apos;S
-        </span>
-
-        {/* Big Headline */}
-        <h2 className="mt-2 text-center text-[28px] font-semibold  text-[#0f0c3d] sm:text-[34px] lg:text-[38px]">
-          Everything You Need to Know
-        </h2>
-
-        {/* Accordion List */}
-        <div className="mt-10 space-y-4">
-          {FAQS.map((faq, index) => {
-            const isOpen = activeFaq === index;
-            return (
-              <div
-                key={index}
-                className={`overflow-hidden transition-all duration-300 ease-in-out ${
-                  isOpen
-                    ? "rounded-[14px] shadow-sm border border-transparent"
-                    : "border-b border-[#e5e7eb]"
-                }`}
-              >
-                {/* Header Button */}
-                <button
-                  type="button"
-                  onClick={() => toggleFaq(index)}
-                  className={`flex w-full items-center justify-between text-left cursor-pointer transition-all duration-300 ease-in-out ${
-                    isOpen
-                      ? "bg-[#d70000] p-5 font-semibold text-[15px] sm:text-[16px] text-white rounded-t-[14px]"
-                      : "bg-transparent p-5 font-semibold text-[15px] sm:text-[16px] text-[#111827] rounded-t-[14px] hover:text-[#0d093b]"
-                  }`}
-                >
-                  <span>{faq.question}</span>
-                  <svg
-                    className={`h-5 w-5 shrink-0 transition-transform duration-300 ease-in-out ${
-                      isOpen ? "rotate-180 text-white" : "rotate-0 text-[#6b7280]"
-                    }`}
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    strokeWidth={isOpen ? "2.5" : "2"}
-                  >
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
-                  </svg>
-                </button>
-
-                {/* Animated Dropdown Content */}
-                <div
-                  className={`grid transition-[grid-template-rows,opacity] duration-300 ease-in-out ${
-                    isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
-                  }`}
-                  style={{
-                    gridTemplateRows: isOpen ? "1fr" : "0fr",
-                    opacity: isOpen ? 1 : 0,
-                  }}
-                >
-                  <div className="overflow-hidden">
-                    <div className="border-x border-b border-[#e5e7eb] bg-white p-5 sm:p-6 text-[13.5px] leading-relaxed text-[#4b5563] rounded-b-[14px]">
-                      {faq.answer}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
+      <FaqSection ctaHref="/contact" />
     </div>
   );
 }
@@ -401,19 +334,20 @@ const PROJECT_ITEMS: ProjectItem[] = [
     title: "Our Mission",
     heading: "Delivering Excellence Through Innovation",
     description:
-      "Our mission is to deliver reliable, high-quality industrial solutions through innovation, technical expertise and a commitment to excellence. ",
+      "Our mission is to deliver reliable, high-quality UAE business setup and PRO solutions through technical expertise and a commitment to excellence.",
     image: "/images/contact-bg-1.jpg",
-    href: "/about/mission",
-    panelClass: "project-panel-orange",
+    href: "/services",
+    panelClass: "project-panel-red",
   },
   {
     number: "02.",
     title: "Our Vision",
-    heading: "Building A Better Industrial Future",
+    heading: "Building A Better Business Future",
     description:
-      "Our vision is to become a trusted leader in industrial solutions, recognized for quality, innovation and customer satisfaction.",
-    image: "/images/vision.jpg",
-    href: "/about/vision",
+      "Our vision is to be the UAE's most trusted corporate advisory partner, recognized for quality, speed, and lasting client success.",
+    image:
+      "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1200&q=85",
+    href: "/services",
     panelClass: "project-panel-white",
   },
   {
@@ -421,29 +355,66 @@ const PROJECT_ITEMS: ProjectItem[] = [
     title: "Our Core Values",
     heading: "The Principles That Define Us",
     description:
-      "Integrity, quality, safety, teamwork and customer commitment are at the heart of everything we do.",
-    image: "/images/core-values.jpg",
-    href: "/about/core-values",
+      "Integrity, transparency, operational accuracy, and client-first dedication are at the heart of every approval we deliver.",
+    image:
+      "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=85",
+    href: "/services",
     panelClass: "project-panel-dark",
+  },
+  {
+    number: "04.",
+    title: "Our Core Values",
+    heading: "The Principles That Define Us",
+    description:
+      "Integrity, transparency, operational accuracy, and client-first dedication are at the heart of every approval we deliver.",
+    image:
+      "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=85",
+    href: "/services",
+    panelClass: "project-panel-red",
   },
 ];
 
 function OurProjects() {
   const [activeProject, setActiveProject] = useState(0);
+  const accordionRef = useRef<HTMLDivElement>(null);
+
+  // Measure exact open content width so inner text/image unmask smoothly without reflowing
+  useEffect(() => {
+    const el = accordionRef.current;
+    if (!el) return;
+
+    const syncContentWidth = () => {
+      const containerW = el.clientWidth;
+      const isTablet = window.innerWidth <= 1023;
+      const tabW = isTablet ? 64 : 76;
+      const gaps = 2 * 8; // 2 gaps between 3 panels (8px each)
+      const contentW = Math.max(260, containerW - tabW * 3 - gaps);
+      el.style.setProperty("--panel-content-w", `${contentW}px`);
+    };
+
+    syncContentWidth();
+    const observer = new ResizeObserver(syncContentWidth);
+    observer.observe(el);
+    window.addEventListener("resize", syncContentWidth);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", syncContentWidth);
+    };
+  }, []);
 
   return (
     <section className="our-projects-section w-full overflow-hidden bg-[#181818] px-5 py-16 sm:px-10 lg:px-12 lg:py-24">
-      <div className="mx-auto grid max-w-[990px] grid-cols-1 gap-12 lg:grid-cols-[0.95fr_1.35fr] lg:items-stretch lg:gap-10">
-
+      <div className="mx-auto grid max-w-[1490px] grid-cols-1 gap-12 lg:grid-cols-[0.9fr_1.4fr] lg:items-stretch lg:gap-10">
         {/* Left: section introduction */}
-        <div className="flex flex-col ">
+        <div className="flex flex-col justify-between">
           <div>
             <p className="flex items-center gap-2 text-[14px] font-semibold text-white">
-              {/* <span className="h-4 w-[2px] bg-white" /> */}
+              <span className="h-3.5 w-[2px] bg-[#d70000]" />
               Our Project
             </p>
 
-            <h2 className="mt-3 text-[24px] font-semibold uppercase leading-[1.05] tracking-[-1px] text-white sm:text-[38px] sm:tracking-[-1.7px]">
+            <h2 className="mt-3 text-[28px] font-semibold uppercase leading-[1.05] tracking-[-1px] text-white sm:text-[48px] sm:tracking-[-1.7px]">
               Comprehensive
               <br />
               Industry Solution
@@ -451,40 +422,48 @@ function OurProjects() {
           </div>
 
           <div className="mt-10 lg:mt-24">
-            <p className="max-w-[510px] text-[12px] leading-[1.9] text-white ">
+            <p className="max-w-[480px] text-[15px] font-normal leading-[1.85] text-white/80 sm:text-[16px]">
               We don&apos;t just deliver services — we deliver confidence. With
               decades of hands-on experience and a commitment to quality, we
-              empower industries with reliable, efficient solutions.
+              empower businesses with reliable, efficient solutions.
             </p>
 
             <Link
-              href="/projects"
-              className="mt-12 inline-flex items-center group gap-2 rounded-[5px] bg-white px-5 py-1.5 text-[14px] font-bold text-[#d70000] transition-colors  "
+              href="/services"
+              className="group mt-10 inline-flex items-center gap-3 rounded-[5px] bg-[#d70000] py-2 pl-5 pr-2 text-[13.5px] font-bold text-white transition-colors hover:bg-[#b50000]"
             >
-              View all Services
-              <span className="flex h-9 w-9 items-center group-hover:rotate-45 transition-transform duration-300 justify-center rounded-[4px] bg-white text-[30px] group-hover:translate-x-1 font-normal text-[#d70000]">
+              <span>View all Services</span>
+              <span className="flex h-8 w-8 items-center justify-center rounded-[4px] bg-white text-[18px] font-normal text-[#d70000] transition-transform duration-300 group-hover:translate-x-0.5">
                 ↗
               </span>
             </Link>
           </div>
         </div>
 
-        {/* Right: expandable project panels */}
-        <div className="project-accordion flex min-h-[440px] gap-1">
+        {/* Right: expandable horizontal curtain accordion panels */}
+        <div ref={accordionRef} className="project-accordion flex gap-2">
           {PROJECT_ITEMS.map((project, index) => {
             const isActive = activeProject === index;
+            const isRedPanel = project.panelClass === "project-panel-red";
 
             return (
               <article
                 key={project.number}
+                onClick={() => {
+                  if (!isActive) setActiveProject(index);
+                }}
                 className={`project-panel ${project.panelClass} ${
                   isActive ? "is-active" : ""
                 }`}
               >
+                {/* Persistent Vertical Tab Strip (stays visible even when active) */}
                 <button
                   type="button"
                   className="project-panel-tab"
-                  onClick={() => setActiveProject(index)}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setActiveProject(index);
+                  }}
                   aria-expanded={isActive}
                   aria-label={`Show ${project.title}`}
                 >
@@ -494,13 +473,16 @@ function OurProjects() {
                   </span>
                 </button>
 
+                {/* Horizontal Curtain-Reveal Content Drawer */}
                 <div
                   className="project-panel-content"
                   aria-hidden={!isActive}
                 >
                   <div className="project-panel-content-inner">
-                    <h3>{project.heading}</h3>
-                    <p >{project.description}</p>
+                    <div>
+                      <h3>{project.heading}</h3>
+                      <p>{project.description}</p>
+                    </div>
 
                     <img
                       src={project.image}
@@ -509,15 +491,29 @@ function OurProjects() {
                       loading="lazy"
                     />
 
-                    <Link
-              href="/projects"
-              className="mt-3 inline-flex items-center group gap-2 rounded-[5px] bg-[#d70000] px-2 py-2 text-[11px] font-bold text-white transition-colors  "
-            >
-              View all Services
-              <span className="flex h-4 w-4 items-center group-hover:rotate-45 transition-transform duration-300 justify-center rounded-[4px] bg-white  text-[20px] group-hover:translate-y-[-1] font-normal text-[#d70000]">
-                ↗
-              </span>
-            </Link>
+                    <div className="mt-5">
+                      <Link
+                        href={project.href}
+                        onClick={(e) => e.stopPropagation()}
+                        tabIndex={isActive ? 0 : -1}
+                        className={`group inline-flex items-center gap-3 rounded-[5px] py-2 pl-4 pr-2 text-[13px] font-bold transition-colors ${
+                          isRedPanel
+                            ? "bg-white text-[#171717] hover:bg-[#171717] hover:text-white"
+                            : "bg-[#d70000] text-white hover:bg-[#b50000]"
+                        }`}
+                      >
+                        <span>View all Services</span>
+                        <span
+                          className={`flex h-7 w-7 items-center justify-center rounded-[4px] text-[16px] font-normal transition-transform duration-300 group-hover:translate-x-0.5 ${
+                            isRedPanel
+                              ? "bg-[#d70000] text-white"
+                              : "bg-white text-[#d70000]"
+                          }`}
+                        >
+                          ↗
+                        </span>
+                      </Link>
+                    </div>
                   </div>
                 </div>
               </article>
@@ -528,158 +524,130 @@ function OurProjects() {
 
       <style jsx>{`
         .project-accordion {
+          --panel-content-w: 440px;
           width: 100%;
-          height: 546px;
+          height: 520px;
           overflow: hidden;
         }
 
         .project-panel {
           position: relative;
           display: flex;
-          flex: 0 0 86px;
+          flex: 0 0 76px;
           min-width: 0;
-          height: 90%;
+          height: 100%;
           overflow: hidden;
-          border-radius: 11px;
-          transition: flex 700ms cubic-bezier(0.22, 1, 0.36, 1);
+          border-radius: 10px;
+          cursor: pointer;
+          transition: flex 720ms cubic-bezier(0.22, 1, 0.36, 1);
+          will-change: flex;
         }
 
         .project-panel.is-active {
           flex: 1 1 0%;
+          cursor: default;
         }
 
-        .project-panel-orange {
-          color: #d70000;
-          background: white;
+        .project-panel-red {
+          color: #ffffff;
+          background: #d70000;
         }
 
         .project-panel-white {
           color: #171717;
-          background: #fff;
+          background: #ffffff;
         }
 
         .project-panel-dark {
-          color: #fff;
-          background: #d70000;
+          color: #ffffff;
+          background: #262626;
         }
 
         .project-panel-tab {
           position: relative;
           display: flex;
-          flex: 0 0 86px;
+          flex: 0 0 76px;
           flex-direction: column;
           align-items: center;
           justify-content: space-between;
-          padding: 27px 10px;
+          padding: 26px 10px 28px;
           border: 0;
+          border-right: 1px solid transparent;
           background: transparent;
           color: inherit;
           cursor: pointer;
+          z-index: 2;
+          transition: border-color 450ms ease;
+        }
+
+        .project-panel.is-active.project-panel-red .project-panel-tab,
+        .project-panel.is-active.project-panel-dark .project-panel-tab {
+          border-right-color: rgba(255, 255, 255, 0.16);
+        }
+
+        .project-panel.is-active.project-panel-white .project-panel-tab {
+          border-right-color: rgba(0, 0, 0, 0.08);
         }
 
         .project-panel-number {
-          font-size: 23px;
+          font-size: 29px;
           font-weight: 500;
+          letter-spacing: -0.02em;
         }
 
+        /* Vertical title stays visible on ALL tabs (active & inactive) like the recording */
         .project-panel-vertical-title {
-          position: absolute;
-          top: 50%;
-          left: 50%;
-          width: 340px;
-          transform: translate(-50%, -50%) rotate(-90deg);
+          writing-mode: vertical-rl;
+          transform: rotate(180deg);
           white-space: nowrap;
-          text-align: center;
-          font-size: 22px;
-          font-weight: 500;
+          font-size: 17px;
+          font-weight: 600;
+          letter-spacing: 0.06em;
           text-transform: uppercase;
         }
 
-        .project-panel.is-active .project-panel-vertical-title {
-          opacity: 0;
-          pointer-events: none;
-        }
-
+        /* Curtain reveal: never hides abruptly — unmasks smoothly with panel flex width */
         .project-panel-content {
-          flex: 1;
+          flex: 1 1 0%;
           min-width: 0;
+          height: 100%;
           overflow: hidden;
-          visibility: hidden;
-          opacity: 0;
-          transition:
-            opacity 300ms ease,
-            visibility 0s linear 450ms;
-        }
-
-        .project-panel.is-active .project-panel-content {
-          visibility: visible;
-          opacity: 1;
-          transition: opacity 350ms ease 180ms;
         }
 
         .project-panel-content-inner {
-          width: 100%;
-          min-width: 0;
-          padding: 30px 6px 20px;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          width: var(--panel-content-w);
+          min-width: var(--panel-content-w);
+          height: 100%;
+          padding: 23px 28px 32px;
+          box-sizing: border-box;
         }
-          .project-panel-content-inner img{
-          
-          }
 
         .project-panel-content h3 {
-          max-width: 450px;
-          font-size: clamp(23px, 2.2vw, 16px);
+          max-width: 420px;
+          font-size: clamp(22px, 2vw, 32px);
           font-weight: 700;
-          line-height: 1.12;
-          letter-spacing: -1px;
+          line-height: 1.18;
+          letter-spacing: -0.02em;
         }
 
         .project-panel-content p {
-          max-width: 450px;
-          margin-top: 20px;
-          font-size: 11px;
-          padding-right: 10px;
-          line-height: 1.7;
+          max-width: 420px;
+          margin-top: 14px;
+          font-size: 16px;
+          line-height: 1.65;
+          opacity: 0.88;
         }
 
         .project-panel-image {
           display: block;
-          width: 100%;
-          height: 200px;
-          margin-top: 30px;
-          border-radius: 10px;
+          width: 85%;
+          height: 215px;
+          margin-top: 22px;
+          border-radius: 8px;
           object-fit: cover;
-        }
-
-        .project-panel-link {
-          display: inline-flex;
-          align-items: center;
-          gap: 22px;
-          margin-top: 30px;
-          padding: 8px 10px 8px 25px;
-          border-radius: 5px;
-          background: #fff;
-          color: #171717;
-          font-size: 14px;
-          font-weight: 700;
-          transition: background 250ms ease, color 250ms ease;
-        }
-
-        .project-panel-link span {
-          display: flex;
-          width: 36px;
-          height: 36px;
-          align-items: center;
-          justify-content: center;
-          border-radius: 3px;
-          background: #ff3d00;
-          color: #fff;
-          font-size: 24px;
-        }
-
-        .project-panel-link:hover {
-          background: #171717;
-          color: #fff;
         }
 
         @media (max-width: 1023px) {
@@ -687,8 +655,21 @@ function OurProjects() {
             height: 480px;
           }
 
+          .project-panel {
+            flex: 0 0 64px;
+          }
+
+          .project-panel-tab {
+            flex: 0 0 64px;
+            padding: 22px 8px;
+          }
+
+          .project-panel-vertical-title {
+            font-size: 14px;
+          }
+
           .project-panel-content-inner {
-            padding: 35px 25px;
+            padding: 26px 20px;
           }
 
           .project-panel-image {
@@ -701,31 +682,30 @@ function OurProjects() {
             height: auto;
             flex-direction: column;
             overflow: visible;
-            gap: 8px;
+            gap: 10px;
           }
 
           .project-panel,
           .project-panel.is-active {
             flex: none;
             width: 100%;
-            height: 65px;
-            flex-direction: column;
-            transition: height 600ms cubic-bezier(0.22, 1, 0.36, 1);
-          }
-
-          .project-panel.is-active {
             height: auto;
-            min-height: 430px;
+            flex-direction: column;
           }
 
           .project-panel-tab {
-            flex: 0 0 65px;
+            flex: 0 0 auto;
             width: 100%;
-            min-height: 65px;
+            min-height: 60px;
             flex-direction: row;
             justify-content: flex-start;
-            gap: 20px;
-            padding: 15px 20px;
+            gap: 16px;
+            padding: 16px 20px;
+            border-right: 0;
+          }
+
+          .project-panel.is-active .project-panel-tab {
+            border-right-color: transparent;
           }
 
           .project-panel-number {
@@ -733,41 +713,51 @@ function OurProjects() {
           }
 
           .project-panel-vertical-title {
-            position: static;
-            width: auto;
+            writing-mode: horizontal-tb;
             transform: none;
             font-size: 15px;
             text-align: left;
           }
 
-          .project-panel.is-active .project-panel-vertical-title {
+          .project-panel-content {
+            display: grid;
+            grid-template-rows: 0fr;
+            height: auto;
+            opacity: 0;
+            transition:
+              grid-template-rows 520ms cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 380ms ease;
+          }
+
+          .project-panel.is-active .project-panel-content {
+            grid-template-rows: 1fr;
             opacity: 1;
           }
 
-          .project-panel-content {
+          .project-panel-content-inner {
             width: 100%;
-            flex: 1;
+            min-width: 0;
+            height: auto;
+            overflow: hidden;
+            padding: 0 20px;
+            transition: padding 420ms ease;
           }
 
-          .project-panel-content-inner {
-            padding: 12px 20px 25px;
+          .project-panel.is-active .project-panel-content-inner {
+            padding: 4px 20px 22px;
           }
 
           .project-panel-content h3 {
-            font-size: 24px;
+            font-size: 22px;
           }
 
           .project-panel-content p {
-            margin-top: 12px;
-            font-size: 13px;
+            margin-top: 10px;
+            font-size: 13.5px;
           }
 
           .project-panel-image {
-            height: 145px;
-            margin-top: 20px;
-          }
-
-          .project-panel-link {
+            height: 165px;
             margin-top: 18px;
           }
         }
@@ -775,7 +765,7 @@ function OurProjects() {
         @media (prefers-reduced-motion: reduce) {
           .project-panel,
           .project-panel-content,
-          .project-panel-link {
+          .project-panel-tab {
             transition: none;
           }
         }
