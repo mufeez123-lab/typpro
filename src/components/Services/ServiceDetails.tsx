@@ -1,4 +1,3 @@
-import Image from "next/image";
 import {
   SERVICES_DATA,
   ServiceItem,
@@ -32,18 +31,23 @@ export default function ServiceDetails({ slug, service }: ServiceDetailsProps) {
       <section aria-label={activeService.name} className="w-full bg-white">
         {/* Upper Hero Area */}
         <div className="relative overflow-hidden">
-          {/* Right-Side Decorative Curved Quarter Round */}
+          {/* Right-Side Decorative Rotating 90° Quarter Circle */}
           <svg
             aria-hidden="true"
-            viewBox="0 0 260 200"
-            className="pointer-events-none select-none absolute bottom-0  right-0 z-0 h-auto w-[140px] sm:w-[200px] lg:w-[265px] xl:w-[295px]"
+            viewBox="0 0 150 150"
+            className="pointer-events-none select-none absolute bottom-0 right-0 z-0 h-auto w-[140px] sm:w-[200px] lg:w-[265px] xl:w-[295px]"
           >
-            <path
-              d="M 260 65 A 180 180 0 0 0 101.1 160.5"
+            <circle
+              cx="200"
+              cy="200"
+              r="180"
               fill="none"
               stroke="#f0f0f0"
               strokeWidth="54"
+              strokeDasharray="267 267"
               strokeLinecap="butt"
+              className="animate-spin-slow "
+              style={{ transformOrigin: "200px 200px" }}
             />
           </svg>
 
@@ -54,15 +58,20 @@ export default function ServiceDetails({ slug, service }: ServiceDetailsProps) {
               <div className="relative lg:col-span-6">
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none opacity-10 select-none absolute -left-4 top-[18px] z-0 h-[88px] w-[88px] -translate-y-1/2 sm:-left-11 sm:top-[28px] sm:h-[150px] sm:w-[150px] lg:-left-14 lg:top-[32px] lg:h-[172px] lg:w-[172px]"
+                  className="pointer-events-none opacity-55 select-none absolute -left-4 top-[18px] z-0 h-[88px] w-[88px] -translate-y-1/2 sm:-left-11 sm:top-[28px] sm:h-[150px] sm:w-[150px] lg:-left-14 lg:top-[32px] lg:h-[172px] lg:w-[172px]"
                 >
-                  <Image
-                    src="/images/icon.png"
-                    alt=""
-                    width={182}
-                    height={182}
-                    priority
-                    className="animate-spin-slow h-full w-full object-contain"
+                  <div
+                    className="animate-spin-slow h-full w-full bg-[#f0f0f0]"
+                    style={{
+                      WebkitMaskImage: "url('/images/icon.png')",
+                      maskImage: "url('/images/icon.png')",
+                      WebkitMaskRepeat: "no-repeat",
+                      maskRepeat: "no-repeat",
+                      WebkitMaskPosition: "center",
+                      maskPosition: "center",
+                      WebkitMaskSize: "contain",
+                      maskSize: "contain",
+                    }}
                   />
                 </div>
 
