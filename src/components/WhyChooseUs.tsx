@@ -207,7 +207,7 @@ export default function WhyChooseUs() {
                 aria-hidden="true"
                 className="h-[5px] w-[5px] rounded-full bg-[#d70000]"
               />
-              <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#d70000]">
+              <span className="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#d70000]">
                 WHY CHOOSE US.
               </span>
             </div>
@@ -219,7 +219,7 @@ export default function WhyChooseUs() {
               Empowering Your Business Vision in the UAE.
             </h2>
 
-            <p className="mt-5 max-w-[675px] text-[14px] font-normal leading-[1.68] text-[#222222] ">
+            <p className="mt-5 max-w-[675px] text-[16px] font-medium leading-[1.68] text-[#222222] ">
               At TYPPRO, we streamline your company formation journey from initial activity selection to full trade licensing, residency visa issuance, and corporate banking support. With comprehensive expertise across Dubai Mainland, Abu Dhabi, Sharjah, Ajman, and premier UAE Free Zones, we provide transparent guidance and complete peace of mind.
             </p>
           </div>
@@ -243,7 +243,7 @@ export default function WhyChooseUs() {
               </p>
 
               {/* Uppercase Crimson Caption */}
-              <p className="mt-3.5 text-[10.5px] font-medium uppercase tracking-[0.06em] text-[#d70000] sm:text-[11px]">
+              <p className="mt-3.5 text-[10.5px] font-medium uppercase tracking-[0.06em] text-[#d70000] sm:text-[12px]">
                 {stat.label}
               </p>
             </div>

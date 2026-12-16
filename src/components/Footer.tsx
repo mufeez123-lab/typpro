@@ -109,7 +109,7 @@ export default function Footer() {
                 />
               </Link>
 
-              <p className="mt-5 max-w-[365px] text-[15.5px] font-normal leading-[1.68] text-[#6b7280]">
+              <p className="mt-5 max-w-[365px] text-[16px] font-medium leading-[1.68] text-[#6b7280]">
                 Premier UAE business setup, mainland &amp; free zone company formation, PRO document clearing, and Golden Visa advisory in Dubai.
               </p>
 
@@ -341,13 +341,13 @@ export default function Footer() {
                       <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
                       <circle cx="12" cy="10" r="3" />
                     </svg>
-                    <span className="text-[12px] leading-snug text-[#4b5563]">
+                    <span className="text-[15px] leading-snug text-[#4b5563]">
                       Office 301–312, LEADER REAL ESTATE L.L.C, Al Souq Al Kabeer, Bur Dubai
                     </span>
                   </li>
                 </ul>
 
-                <h3 className="mt-7 text-[15px] font-semibold text-[#111111]">
+                <h3 className="mt-7 text-[18px] font-semibold text-[#111111]">
                   Working Hours
                 </h3>
 
@@ -368,7 +368,9 @@ export default function Footer() {
                       <circle cx="12" cy="12" r="10" />
                       <polyline points="12 6 12 12 16 14" />
                     </svg>
-                    <span>Mon - Friday: 08am-05pm</span>
+                    <span className="text-[15px] font-medium text-[#1f2937]">
+                      Mon - Friday: 08am-05pm
+                    </span>
                   </li>
                   <li className="flex items-center gap-2.5">
                     <svg
@@ -388,7 +390,9 @@ export default function Footer() {
                       <line x1="8" y1="2" x2="8" y2="6" />
                       <line x1="3" y1="10" x2="21" y2="10" />
                     </svg>
-                    <span>Sat-Sunday : Closed</span>
+                    <span className="text-[15px] font-medium text-[#1f2937]">
+                      Sat-Sunday : Closed
+                    </span>
                   </li>
                 </ul>
               </div>

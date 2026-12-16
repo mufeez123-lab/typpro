@@ -37,7 +37,7 @@ export default function Hero() {
             <span className="text-[#5d0c14]">.</span>
           </h1>
 
-          <p className="mt-5 max-w-[640px] text-[13.5px] font-normal leading-[1.6] tracking-[0.005em] text-white/90 sm:text-[14px]">
+          <p className="mt-5 max-w-[640px] text-[13.5px] font-medium leading-[1.6] tracking-[0.005em] text-white/90 sm:text-[16px]">
             Your trusted partner for Mainland, Free Zone, and Offshore company
             formation, PRO services, trade licensing, document clearing, and
             Golden Visa solutions in Dubai &amp; across the UAE.

@@ -124,7 +124,7 @@ export default function SuccessStories() {
             
             
            
-            <div className="inline-flex  rounded-full   py-1 text-[12px] font-semibold text-[#d70000]">
+            <div className="inline-flex  rounded-full   py-1  font-semibold text-[#d70000]">
              <div className="inline-flex items-center mr-3">
                  <span
                 aria-hidden="true"
@@ -132,7 +132,9 @@ export default function SuccessStories() {
               />
              </div>
             
-              7000 + Success Stories
+              <span className="text-[12px] font-semibold text-[#d70000]">
+                7000 + Success Stories
+              </span>
             </div>
 
             <h2 className="mt-3.5 text-[24px] font-semibold tracking-tight text-[#111827] sm:text-[48px]  leading-[1.18]">

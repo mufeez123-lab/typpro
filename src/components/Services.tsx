@@ -1,4 +1,3 @@
-
 "use client";
 
 import Image from "next/image";
@@ -70,52 +69,97 @@ const SERVICES: ServiceCard[] = [
   },
 ];
 
+const SLIDE_CARDS_COUNT = 2; // Auto-slide 2 boxes at a time
+const AUTO_SLIDE_INTERVAL_MS = 3200; // Interval between 2-box slides
+
+function wrapPosition(pos: number, width: number): number {
+  if (width <= 0) return pos;
+  let wrapped = pos;
+  while (wrapped < width) wrapped += width;
+  while (wrapped >= width * 2) wrapped -= width;
+  return wrapped;
+}
+
 export default function Services() {
   const sliderRef = useRef<HTMLDivElement>(null);
 
-  const isDragging = useRef(false);
-  const startX = useRef(0);
-  const lastX = useRef(0);
-  const hasMoved = useRef(false);
+  const isDraggingRef = useRef(false);
+  const isTouchingRef = useRef(false);
+  const isUserScrollingRef = useRef(false);
 
-  const loopWidth = useRef(0);
+  const startXRef = useRef(0);
+  const lastXRef = useRef(0);
+  const lastMoveTimeRef = useRef(0);
+  const hasMovedRef = useRef(false);
+
+  const loopWidthRef = useRef(0);
+  const virtualScrollRef = useRef(0);
+  const velocityRef = useRef(0);
+  const targetScrollRef = useRef<number | null>(null);
+  const lastAutoSlideAtRef = useRef(0);
+  const resumeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const isReadyRef = useRef(false);
 
   const [activeIndex, setActiveIndex] = useState(0);
   const [isReady, setIsReady] = useState(false);
 
-  // Three identical sets for seamless infinite marquee
-  const extendedServices = [
-    ...SERVICES,
-    ...SERVICES,
-    ...SERVICES,
-  ];
+  // Three identical sets for seamless infinite sliding
+  const extendedServices = [...SERVICES, ...SERVICES, ...SERVICES];
 
-  // Measure the width of one complete set of cards
+  // Update active pagination dot from current scroll position
+  const updateActiveIndex = useCallback((scrollPos: number) => {
+    const width = loopWidthRef.current;
+    if (!width) return;
+
+    const cardStep = width / SERVICES.length;
+    if (!cardStep) return;
+
+    let offset = (scrollPos - width) % width;
+    if (offset < 0) offset += width;
+
+    const index = Math.round(offset / cardStep) % SERVICES.length;
+    setActiveIndex((prev) => (prev === index ? prev : index));
+  }, []);
+
+  // Measure the exact distance between set 1 and set 2 for a zero-seam loop
   const measureLoop = useCallback(() => {
     const slider = sliderRef.current;
     if (!slider) return;
 
-    const firstCard = slider.children[0] as HTMLElement;
-    const lastCard = slider.children[SERVICES.length - 1] as HTMLElement;
+    const firstCard = slider.children[0] as HTMLElement | undefined;
+    const secondSetFirstCard = slider.children[SERVICES.length] as
+      | HTMLElement
+      | undefined;
 
-    if (!firstCard || !lastCard) return;
+    if (!firstCard || !secondSetFirstCard) return;
 
-    const gap =
-      parseFloat(getComputedStyle(slider).columnGap) || 0;
+    const nextLoopWidth =
+      secondSetFirstCard.offsetLeft - firstCard.offsetLeft;
+    if (nextLoopWidth <= 0) return;
 
-    loopWidth.current =
-      lastCard.offsetLeft +
-      lastCard.offsetWidth -
-      firstCard.offsetLeft +
-      gap;
+    const prevLoopWidth = loopWidthRef.current;
+    loopWidthRef.current = nextLoopWidth;
 
-    if (!isReady && loopWidth.current > 0) {
-      slider.scrollLeft = loopWidth.current;
+    if (!isReadyRef.current) {
+      virtualScrollRef.current = nextLoopWidth;
+      slider.scrollLeft = nextLoopWidth;
+      lastAutoSlideAtRef.current = performance.now();
+      isReadyRef.current = true;
       setIsReady(true);
+    } else if (prevLoopWidth > 0 && prevLoopWidth !== nextLoopWidth) {
+      const relative =
+        (((virtualScrollRef.current - prevLoopWidth) % prevLoopWidth) +
+          prevLoopWidth) %
+        prevLoopWidth;
+      const scaledPos =
+        nextLoopWidth + (relative / prevLoopWidth) * nextLoopWidth;
+      virtualScrollRef.current = scaledPos;
+      targetScrollRef.current = null;
+      slider.scrollLeft = scaledPos;
     }
-  }, [isReady]);
+  }, []);
 
-  // Initialize and measure carousel
+  // Initialize and keep loop measurements accurate on resize
   useEffect(() => {
     const slider = sliderRef.current;
     if (!slider) return;
@@ -125,77 +169,85 @@ export default function Services() {
     });
 
     observer.observe(slider);
-
     measureLoop();
 
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
+    };
   }, [measureLoop]);
 
-  // Keep scroll position inside the middle copy
-  const normalizeScroll = useCallback(() => {
-    const slider = sliderRef.current;
-    const width = loopWidth.current;
-
-    if (!slider || !width) return;
-
-    while (slider.scrollLeft < width) {
-      slider.scrollLeft += width;
-    }
-
-    while (slider.scrollLeft >= width * 2) {
-      slider.scrollLeft -= width;
-    }
-  }, []);
-
-  // Update pagination based on current card
-  const updateActiveIndex = useCallback(() => {
-    const slider = sliderRef.current;
-    if (!slider || !loopWidth.current) return;
-
-    const gap =
-      parseFloat(getComputedStyle(slider).columnGap) || 0;
-
-    const firstCard = slider.children[0] as HTMLElement;
-    const cardStep = firstCard.offsetWidth + gap;
-
-    if (!cardStep) return;
-
-    let position =
-      (slider.scrollLeft - loopWidth.current) % loopWidth.current;
-
-    if (position < 0) position += loopWidth.current;
-
-    const index =
-      Math.round(position / cardStep) % SERVICES.length;
-
-    setActiveIndex((previous) =>
-      previous === index ? previous : index
-    );
-  }, []);
-
-  // Continuous auto-slide + infinite loop
+  // Auto-slide 2 cards at a time + smooth ease-out tweening + mouse drag momentum
   useEffect(() => {
     if (!isReady) return;
 
-    let frameId: number;
+    let frameId = 0;
     let lastTime = 0;
-
-    const speed = 28; // Pixels per second
 
     const animate = (time: number) => {
       const slider = sliderRef.current;
+      const width = loopWidthRef.current;
 
-      if (slider) {
+      if (slider && width > 0) {
         if (lastTime !== 0) {
-          const delta = Math.min(time - lastTime, 40);
+          const delta = Math.min(time - lastTime, 48);
+          const cardStep = width / SERVICES.length;
 
-          // Auto-slide always runs, including during manual dragging
-          slider.scrollLeft += (speed * delta) / 1000;
+          const isInteracting =
+            isDraggingRef.current ||
+            isTouchingRef.current ||
+            isUserScrollingRef.current;
 
-          normalizeScroll();
-          updateActiveIndex();
+          if (isInteracting) {
+            lastAutoSlideAtRef.current = time;
+          } else {
+            let needsWrite = false;
+
+            if (targetScrollRef.current !== null) {
+              // Smooth ease-out glide to target card position
+              const diff = targetScrollRef.current - virtualScrollRef.current;
+              if (Math.abs(diff) <= 0.6) {
+                virtualScrollRef.current = targetScrollRef.current;
+                targetScrollRef.current = null;
+                lastAutoSlideAtRef.current = time;
+              } else {
+                virtualScrollRef.current +=
+                  diff * Math.min(1, (delta / 16.67) * 0.13);
+              }
+              needsWrite = true;
+            } else if (Math.abs(velocityRef.current) > 0.025) {
+              // Smooth momentum inertia after mouse drag release
+              virtualScrollRef.current += velocityRef.current * delta;
+              velocityRef.current *= Math.pow(0.92, delta / 16.67);
+              lastAutoSlideAtRef.current = time;
+              needsWrite = true;
+            } else {
+              velocityRef.current = 0;
+              // Trigger next 2-box slide when interval elapses
+              if (time - lastAutoSlideAtRef.current >= AUTO_SLIDE_INTERVAL_MS) {
+                const offsetInSet = virtualScrollRef.current - width;
+                const currentCardIndex = Math.round(offsetInSet / cardStep);
+                targetScrollRef.current =
+                  width + (currentCardIndex + SLIDE_CARDS_COUNT) * cardStep;
+                lastAutoSlideAtRef.current = time;
+              }
+            }
+
+            if (needsWrite) {
+              const wrapped = wrapPosition(virtualScrollRef.current, width);
+              if (wrapped !== virtualScrollRef.current) {
+                const shift = wrapped - virtualScrollRef.current;
+                virtualScrollRef.current = wrapped;
+                if (targetScrollRef.current !== null) {
+                  targetScrollRef.current += shift;
+                }
+              }
+
+              slider.scrollLeft = virtualScrollRef.current;
+              updateActiveIndex(virtualScrollRef.current);
+            }
+          }
         }
-
         lastTime = time;
       }
 
@@ -203,55 +255,76 @@ export default function Services() {
     };
 
     frameId = requestAnimationFrame(animate);
-
     return () => cancelAnimationFrame(frameId);
-  }, [isReady, normalizeScroll, updateActiveIndex]);
+  }, [isReady, updateActiveIndex]);
 
-  // Free drag start
-  const handlePointerDown = (
-    e: React.PointerEvent<HTMLDivElement>
-  ) => {
-    if (e.pointerType === "mouse" && e.button !== 0) return;
+  // Mouse drag start (touch uses native smooth scroll + sync)
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
 
-    isDragging.current = true;
-    hasMoved.current = false;
+    const slider = sliderRef.current;
+    if (!slider) return;
 
-    startX.current = e.clientX;
-    lastX.current = e.clientX;
+    if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
 
-    if (sliderRef.current) {
-      sliderRef.current.style.cursor = "grabbing";
-    }
+    isDraggingRef.current = true;
+    isUserScrollingRef.current = false;
+    hasMovedRef.current = false;
+    targetScrollRef.current = null;
+    velocityRef.current = 0;
+
+    virtualScrollRef.current = slider.scrollLeft;
+    startXRef.current = e.clientX;
+    lastXRef.current = e.clientX;
+    lastMoveTimeRef.current = performance.now();
+    lastAutoSlideAtRef.current = performance.now();
+
+    slider.style.cursor = "grabbing";
   };
 
-  // Mouse and touch dragging
+  // Global mouse drag tracking + release momentum calculation
   useEffect(() => {
     const handlePointerMove = (e: PointerEvent) => {
-      if (!isDragging.current) return;
+      if (!isDraggingRef.current || e.pointerType !== "mouse") return;
 
       const slider = sliderRef.current;
-      if (!slider) return;
+      const width = loopWidthRef.current;
+      if (!slider || !width) return;
 
-      const movement = e.clientX - lastX.current;
+      const now = performance.now();
+      const dt = Math.max(now - lastMoveTimeRef.current, 1);
+      const dx = e.clientX - lastXRef.current;
 
-      if (Math.abs(e.clientX - startX.current) > 4) {
-        hasMoved.current = true;
+      if (Math.abs(e.clientX - startXRef.current) > 4) {
+        hasMovedRef.current = true;
       }
 
-      if (hasMoved.current) {
+      if (hasMovedRef.current) {
         e.preventDefault();
 
-        slider.scrollLeft -= movement;
+        const nextPos = wrapPosition(virtualScrollRef.current - dx, width);
+        virtualScrollRef.current = nextPos;
+        slider.scrollLeft = nextPos;
+        updateActiveIndex(nextPos);
 
-        normalizeScroll();
-        updateActiveIndex();
+        const instantVelocity = Math.max(-2.5, Math.min(2.5, -dx / dt));
+        velocityRef.current =
+          velocityRef.current * 0.55 + instantVelocity * 0.45;
       }
 
-      lastX.current = e.clientX;
+      lastXRef.current = e.clientX;
+      lastMoveTimeRef.current = now;
     };
 
-    const handlePointerUp = () => {
-      isDragging.current = false;
+    const handlePointerUp = (e: PointerEvent) => {
+      if (!isDraggingRef.current || e.pointerType !== "mouse") return;
+
+      isDraggingRef.current = false;
+      lastAutoSlideAtRef.current = performance.now();
+
+      if (performance.now() - lastMoveTimeRef.current > 90) {
+        velocityRef.current = 0;
+      }
 
       if (sliderRef.current) {
         sliderRef.current.style.cursor = "grab";
@@ -261,7 +334,6 @@ export default function Services() {
     window.addEventListener("pointermove", handlePointerMove, {
       passive: false,
     });
-
     window.addEventListener("pointerup", handlePointerUp);
     window.addEventListener("pointercancel", handlePointerUp);
 
@@ -270,42 +342,106 @@ export default function Services() {
       window.removeEventListener("pointerup", handlePointerUp);
       window.removeEventListener("pointercancel", handlePointerUp);
     };
-  }, [normalizeScroll, updateActiveIndex]);
+  }, [updateActiveIndex]);
 
-  // Prevent accidental navigation after dragging
-  const handleClickCapture = (
-    e: React.MouseEvent<HTMLDivElement>
-  ) => {
-    if (hasMoved.current) {
+  // Native touch swipe coordination
+  const handleTouchStart = () => {
+    if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
+    isTouchingRef.current = true;
+    targetScrollRef.current = null;
+    velocityRef.current = 0;
+    lastAutoSlideAtRef.current = performance.now();
+  };
+
+  const handleTouchEnd = () => {
+    if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
+    resumeTimerRef.current = setTimeout(() => {
+      const slider = sliderRef.current;
+      if (slider) {
+        virtualScrollRef.current = slider.scrollLeft;
+      }
+      isTouchingRef.current = false;
+      isUserScrollingRef.current = false;
+      lastAutoSlideAtRef.current = performance.now();
+    }, 350);
+  };
+
+  // Sync native touch / trackpad wheel scrolling seamlessly into the infinite loop
+  const handleScroll = () => {
+    const slider = sliderRef.current;
+    const width = loopWidthRef.current;
+    if (!slider || !width || isDraggingRef.current) return;
+
+    const current = slider.scrollLeft;
+
+    // Ignore scroll events caused by our own rAF/drag writes
+    if (
+      !isTouchingRef.current &&
+      Math.abs(current - virtualScrollRef.current) <= 2
+    ) {
+      return;
+    }
+
+    const wrapped = wrapPosition(current, width);
+
+    if (Math.abs(wrapped - current) > 1) {
+      slider.scrollLeft = wrapped;
+    }
+
+    virtualScrollRef.current = wrapped;
+    targetScrollRef.current = null;
+    velocityRef.current = 0;
+    updateActiveIndex(wrapped);
+
+    isUserScrollingRef.current = true;
+    lastAutoSlideAtRef.current = performance.now();
+
+    if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
+    resumeTimerRef.current = setTimeout(() => {
+      isUserScrollingRef.current = false;
+      isTouchingRef.current = false;
+      lastAutoSlideAtRef.current = performance.now();
+    }, 260);
+  };
+
+  // Prevent accidental link clicks right after a mouse drag
+  const handleClickCapture = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (hasMovedRef.current) {
       e.preventDefault();
       e.stopPropagation();
-      hasMoved.current = false;
+      hasMovedRef.current = false;
     }
   };
 
-  // Manual pagination navigation
+  // Smooth pagination dot navigation via shortest loop path
   const scrollToIndex = (index: number) => {
-    const slider = sliderRef.current;
-    if (!slider) return;
+    const width = loopWidthRef.current;
+    if (!width) return;
 
-    const firstCard = slider.children[0] as HTMLElement;
+    const cardStep = width / SERVICES.length;
+    const desiredInMiddle = width + index * cardStep;
 
-    const gap =
-      parseFloat(getComputedStyle(slider).columnGap) || 0;
+    const candidates = [
+      desiredInMiddle - width,
+      desiredInMiddle,
+      desiredInMiddle + width,
+    ];
+    let bestTarget = desiredInMiddle;
+    let smallestDist = Infinity;
 
-    const cardStep = firstCard.offsetWidth + gap;
+    for (const candidate of candidates) {
+      const dist = Math.abs(candidate - virtualScrollRef.current);
+      if (dist < smallestDist) {
+        smallestDist = dist;
+        bestTarget = candidate;
+      }
+    }
 
-    slider.scrollLeft =
-      loopWidth.current + index * cardStep;
-
-    normalizeScroll();
-    updateActiveIndex();
-  };
-
-  // Track manual scrolling
-  const handleScroll = () => {
-    normalizeScroll();
-    updateActiveIndex();
+    velocityRef.current = 0;
+    isUserScrollingRef.current = false;
+    targetScrollRef.current = bestTarget;
+    lastAutoSlideAtRef.current = performance.now();
+    setActiveIndex(index);
   };
 
   return (
@@ -314,10 +450,8 @@ export default function Services() {
       className="relative overflow-hidden bg-white py-6 sm:py-20"
     >
       <div className="mx-auto px-6 sm:px-10 lg:px-14">
-
         {/* Top Header Row */}
         <div className="flex flex-col mx-auto max-w-[1440px] gap-0 md:flex-row md:items-start md:justify-between lg:gap-10">
-
           {/* Left Heading */}
           <div className="">
             <h2 className="text-[24px] mb-2 sm:mb-0 font-semibold leading-[1.02] tracking-[-0.025em] text-[#191c28] sm:text-[48px]">
@@ -328,21 +462,23 @@ export default function Services() {
 
           {/* Right Description */}
           <div className="flex max-w-[440px] flex-col justify-between gap-6 md:pt-2">
-            <p className="text-[13.5px] font-semibold leading-[1.68] text-[#5b6074] sm:text-[14px]">
+            <p className="text-[13.5px] font-medium leading-[1.68] text-[#5b6074] sm:text-[16px]">
               From setup to growth, we are your all-in-one partner for
               establishing and running a successful business in the UAE.
             </p>
           </div>
         </div>
 
-        {/* Carousel / Infinite Marquee */}
+        {/* Carousel / Infinite Slider */}
         <div
           className="relative mt-8"
           onPointerDown={handlePointerDown}
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+          onTouchCancel={handleTouchEnd}
           onClickCapture={handleClickCapture}
           onDragStart={(e) => e.preventDefault()}
         >
-
           {/* Scrollable Track */}
           <div
             ref={sliderRef}
@@ -355,7 +491,7 @@ export default function Services() {
               cursor: "grab",
               userSelect: "none",
               WebkitOverflowScrolling: "touch",
-              touchAction: "pan-y",
+              touchAction: "pan-x pan-y",
             }}
           >
             {extendedServices.map((service, index) => (
@@ -363,7 +499,6 @@ export default function Services() {
                 key={`${service.id}-${index}`}
                 className="group flex w-[86%] bg-[#d7dde8]/40 shrink-0 flex-col justify-between rounded-[18px] transition-all duration-300 hover:shadow-[0_12px_36px_rgba(15,23,42,0.08)] sm:w-[calc(50%-12px)] md:w-[calc(33.333%-16px)] lg:w-[calc(24.8%-10px)]"
               >
-
                 {/* Image Section */}
                 <div className="relative aspect-[3/3] w-full overflow-hidden rounded-[7px] bg-[#eef1f6]">
                   <Image
@@ -419,7 +554,7 @@ export default function Services() {
                 type="button"
                 onClick={() => scrollToIndex(dotIndex)}
                 aria-label={`Go to slide ${dotIndex + 1}`}
-                className={`h-2 transition-all duration-300 rounded-full ${
+                className={`h-2 cursor-pointer transition-all duration-300 rounded-full ${
                   activeIndex === dotIndex
                     ? "w-7 bg-[#191c28]"
                     : "w-2 bg-[#cbd2e1] hover:bg-[#9aa2b6]"
@@ -427,7 +562,6 @@ export default function Services() {
               />
             ))}
           </div>
-
         </div>
       </div>
     </section>

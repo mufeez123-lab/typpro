@@ -511,7 +511,7 @@ export default function CompanySetupProcess() {
                 UAE
               </h2>
 
-              <p className="mt-4  text-[13.5px] sm:text-[15px] font-normal leading-[1.68] text-white">
+              <p className="mt-4  text-[13.5px] sm:text-[15px] font-medium leading-[1.68] text-white">
                 If you choose our Dubai business setup services, this is how we will assist
                 you:
               </p>
@@ -552,7 +552,7 @@ export default function CompanySetupProcess() {
                   </h4>
 
                   {/* Card Description */}
-                  <p className="mt-2.5 text-[12.4px] font-normal leading-[1.68] text-[#d70000] sm:text-[15px]">
+                  <p className="mt-2.5 text-[12.4px] font-medium leading-[1.68] text-[#d70000] sm:text-[15px]">
                     {step.description}
                   </p>
                 </div>

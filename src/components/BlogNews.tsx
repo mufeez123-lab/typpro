@@ -87,7 +87,7 @@ export default function BlogNews() {
               </h2>
 
               {/* Subtitle Description */}
-              <p className="mt-5 relative text-[13px] font-medium leading-[1.72] text-[#646a80] sm:text-[17.5px]">
+              <p className="mt-5 relative text-[13px] font-medium leading-[1.72] text-[#646a80] sm:text-[16px]">
                 We provide expert analysis and step-by-step guides to help you make informed decisions about company setup, licensing, and residency in the UAE.
               </p>
 

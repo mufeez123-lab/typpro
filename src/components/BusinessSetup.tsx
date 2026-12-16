@@ -61,7 +61,7 @@ export default function BusinessSetup() {
                 aria-hidden="true"
                 className="h-[5px] w-[5px] rounded-full bg-[#d70000]"
               />
-              <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#d70000]">
+              <span className="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#d70000]">
                 BUSINESS SETUP.
               </span>
             </div>

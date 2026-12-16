@@ -150,7 +150,7 @@ export default function About() {
                 aria-hidden="true"
                 className="h-[5px] w-[5px] rounded-full bg-white"
               />
-              <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-white">
+              <span className="text-[12px] font-semibold uppercase tracking-[0.08em] text-white">
                 ABOUT US.
               </span>
             </div>
@@ -163,7 +163,7 @@ export default function About() {
               Enterprises in UAE
             </h2>
 
-            <p className="mt-6 max-w-[520px] text-[14px] font-normal leading-[1.72] text-white ">
+            <p className="mt-6 max-w-[520px] text-[16px] font-medium leading-[1.42] text-white ">
               Experience seamless company formation and total regulatory confidence with TYPPRO.
               Based in Bur Dubai, we specialize in mainland company registration, Free Zone licensing,
               offshore structuring, Golden Visas, and government document clearance. Our seasoned
