@@ -51,7 +51,7 @@ export default async function BlogDetailPage({ params }: BlogSlugPageProps) {
     <main className="relative min-h-screen w-full overflow-x-clip bg-white">
       <Navbar />
       <div className="pt-[86px]">
-        <article className="mx-auto max-w-[900px] px-5 py-12 sm:px-8 sm:py-16 lg:py-20">
+        <article className="mx-auto max-w-[1250px] px-5 py-12 sm:px-8 sm:py-16 lg:py-20">
           <Link
             href="/blogs"
             className="inline-flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-wider text-[#d70000] transition-opacity hover:opacity-80"
@@ -64,37 +64,7 @@ export default async function BlogDetailPage({ params }: BlogSlugPageProps) {
             {post.title}
           </h1>
 
-          <div className="mt-5 flex flex-wrap items-center gap-5 border-b border-[#e5e7eb] pb-5 text-[13px] font-medium text-[#6b7280]">
-            <div className="inline-flex items-center gap-2">
-              <span className="relative h-7 w-7 overflow-hidden rounded-full bg-[#e5e7eb]">
-                <Image
-                  src={post.authorAvatar}
-                  alt={post.author}
-                  fill
-                  sizes="28px"
-                  className="object-cover"
-                />
-              </span>
-              <span className="text-[#111827]">{post.author}</span>
-            </div>
-
-            <span>{post.category}</span>
-            <span>{post.readTime}</span>
-
-            <div className="inline-flex items-center gap-1.5">
-              <svg
-                width="13"
-                height="13"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                className="text-[#d70000]"
-                aria-hidden="true"
-              >
-                <path d="M20 2H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h4l4 3 4-3h4a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2Z" />
-              </svg>
-              <span>Comments ({post.commentsCount})</span>
-            </div>
-          </div>
+      
 
           <div className="relative mt-8 aspect-[16/9] w-full overflow-hidden rounded-[8px] bg-[#f3f4f6]">
             <Image

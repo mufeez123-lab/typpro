@@ -23,7 +23,7 @@ const NAV_ITEMS: NavLinkItem[] = [
   { label: "About", href: "/about", type: "link" },
   {
     label: "Business Setup",
-    href: "/#business-setup",
+    href: "/#",
     type: "mega",
     columns: BUSINESS_SETUP_MENU,
   },
@@ -35,7 +35,7 @@ const NAV_ITEMS: NavLinkItem[] = [
   },
   {
     label: "Resources",
-    href: "#resources",
+    href: "#",
     type: "dropdown",
   },
   { label: "Contact Us", href: "/contact", type: "link" },
@@ -65,7 +65,8 @@ export default function Navbar() {
   const [isSticky, setIsSticky] = useState(false);
   const [activeLink, setActiveLink] = useState(() => {
     if (pathname.startsWith("/services")) return "Services";
-    if (pathname.startsWith("/blogs")) return "Resources";
+    if (pathname.startsWith("/blogs") || pathname.startsWith("/cost-calculator"))
+      return "Resources";
     const matched = NAV_ITEMS.find((item) => item.href === pathname);
     return matched ? matched.label : "Home";
   });

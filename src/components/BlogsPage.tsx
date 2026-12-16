@@ -63,7 +63,7 @@ export default function BlogsPage({ extraClassName = "" }: BlogsPageProps) {
         aria-label="Latest Blog Articles"
         className="w-full bg-white py-14 sm:py-20 lg:py-24"
       >
-        <div className="mx-auto max-w-[1160px] px-5 sm:px-8 lg:px-10">
+        <div className="mx-auto max-w-[1660px] px-5 sm:px-8 lg:px-10">
           <div className="grid grid-cols-1 gap-x-7 gap-y-11 sm:grid-cols-2 lg:grid-cols-3 lg:gap-y-14">
             {BLOG_POSTS_DATA.map((post) => (
               <article
@@ -86,42 +86,14 @@ export default function BlogsPage({ extraClassName = "" }: BlogsPageProps) {
                   </Link>
 
                   {/* Article Title */}
-                  <h2 className="mt-5 text-[17.5px] font-bold leading-[1.38] tracking-[-0.015em] text-[#111827] transition-colors duration-200 group-hover:text-[#d70000] sm:text-[18.5px]">
+                  <h2 className="mt-5 text-[17.5px] font-bold leading-[1.38] tracking-[-0.015em] text-[#111827] transition-colors duration-200 group-hover:text-[#d70000] sm:text-[22px]">
                     <Link href={`/blogs/${post.slug}`}>{post.title}</Link>
                   </h2>
 
-                  {/* Author Avatar & Comments Meta Row */}
-                  <div className="mt-3.5 flex flex-wrap items-center gap-5 text-[12px] font-medium text-[#6b7280]">
-                    <div className="inline-flex items-center gap-2">
-                      <span className="relative h-6 w-6 shrink-0 overflow-hidden rounded-full bg-[#e5e7eb]">
-                        <Image
-                          src={post.authorAvatar}
-                          alt={post.author}
-                          fill
-                          sizes="24px"
-                          className="object-cover"
-                        />
-                      </span>
-                      <span>{post.author}</span>
-                    </div>
-
-                    <div className="inline-flex items-center gap-1.5">
-                      <svg
-                        width="13"
-                        height="13"
-                        viewBox="0 0 24 24"
-                        fill="currentColor"
-                        className="shrink-0 text-[#d70000]"
-                        aria-hidden="true"
-                      >
-                        <path d="M20 2H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h4l4 3 4-3h4a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2Z" />
-                      </svg>
-                      <span>Comments ({post.commentsCount})</span>
-                    </div>
-                  </div>
+              
 
                   {/* Excerpt */}
-                  <p className="mt-3.5 line-clamp-2 text-[13px] font-normal leading-[1.72] text-[#6b7280]">
+                  <p className="mt-3.5 line-clamp-2 text-[16px] font-normal leading-[1.32] text-[#6b7280]">
                     {post.excerpt}
                   </p>
                 </div>

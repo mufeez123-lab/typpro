@@ -684,7 +684,7 @@ export const SERVICES_MENU: MenuColumn[] = [
 export const RESOURCES_DROPDOWN: DropdownItem[] = [
   {
     title: "Cost Calculator",
-    href: "#contact",
+    href: "/cost-calculator",
     description: "Estimate your license & setup fee",
     icon: <CalculatorIcon />,
   },
@@ -700,10 +700,5 @@ export const RESOURCES_DROPDOWN: DropdownItem[] = [
     description: "Latest insights, guides & updates",
     icon: <BookOpenIcon />,
   },
-  {
-    title: "FAQ",
-    href: "#contact",
-    description: "Frequently asked questions answered",
-    icon: <HelpCircleIcon />,
-  },
+ 
 ];
