@@ -146,7 +146,7 @@ export default function SuccessStories() {
 
           {/* Top Right: Explanatory Paragraph */}
           <div className="max-w-[460px] pb-1">
-            <p className="text-[14.5px] font-medium leading-[1.7] text-[#4b5563] sm:text-[15px]">
+            <p className="text-[13.5px] font-medium leading-[1.7] text-[#4b5563] sm:text-[16px]">
               Valuable feedback like this is what pushes us to do even better. For every
               successful business setup in Dubai done by us, we feel immense joy knowing
               we&apos;ve helped dreams become reality.

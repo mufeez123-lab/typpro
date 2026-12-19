@@ -196,7 +196,7 @@ export default function CompanySetupProcess() {
                   </h4>
 
                   {/* Card Description */}
-                  <p className="mt-2.5 text-[12.4px] font-medium leading-[1.68] text-[#d70000] sm:text-[15px]">
+                  <p className="mt-2.5 text-[13.5px] sm:text-[16px] font-medium leading-[1.68] text-[#d70000] ">
                     {step.description}
                   </p>
                 </div>

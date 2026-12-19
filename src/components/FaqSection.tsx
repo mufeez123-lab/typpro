@@ -192,7 +192,7 @@ export default function FaqSection({
               Everything You Need to Know
             </h2>
 
-            <p className="mt-4 max-w-[420px] text-[16px] font-medium leading-[1.72] text-[#555a6d]">
+            <p className="mt-4 max-w-[420px] sm:text-[13.5px] text-[16px] font-medium leading-[1.72] text-[#555a6d]">
               Clear answers on UAE company formation, DET &amp; Free Zone
               licensing, residency visas, timelines, and transparent package
               costs.

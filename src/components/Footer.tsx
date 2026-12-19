@@ -109,7 +109,7 @@ export default function Footer() {
                 />
               </Link>
 
-              <p className="mt-5 max-w-[365px] text-[16px] font-medium leading-[1.68] text-[#6b7280]">
+              <p className="mt-5 max-w-[365px] text-[13.5px] sm:text-[16px] font-medium leading-[1.68] text-[#6b7280]">
                 Premier UAE business setup, mainland &amp; free zone company formation, PRO document clearing, and Golden Visa advisory in Dubai.
               </p>
 
@@ -249,7 +249,7 @@ export default function Footer() {
             <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-5 lg:pt-14">
               {FOOTER_COLUMNS.map((col) => (
                 <div key={col.title}>
-                  <h3 className="text-[18px] font-semibold text-[#111111]">
+                  <h3 className="text-[16px] sm:text-[18px] font-semibold text-[#111111]">
                     {col.title}
                   </h3>
                   <ul className="mt-4 space-y-2.5">
@@ -257,7 +257,7 @@ export default function Footer() {
                       <li key={item.label}>
                         <Link
                           href={item.href}
-                          className="text-[15px] font-medium text-[#6b7280] transition-colors duration-200 hover:text-[#c8102e]"
+                          className="text-[13.5px] sm:text-[15px] font-medium text-[#6b7280] transition-colors duration-200 hover:text-[#c8102e]"
                         >
                           {item.label}
                         </Link>
@@ -279,7 +279,7 @@ export default function Footer() {
                   Contact
                 </h3>
 
-                <ul className="mt-4 space-y-2.5 text-[15px] font-medium text-[#1f2937]">
+                <ul className="mt-4 space-y-2.5 text-[13.5px] sm:text-[15px] font-medium text-[#1f2937]">
                   <li>
                     <a
                       href="mailto:tpdclearing@gmail.com"

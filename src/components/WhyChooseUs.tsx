@@ -219,7 +219,7 @@ export default function WhyChooseUs() {
               Empowering Your Business Vision in the UAE.
             </h2>
 
-            <p className="mt-5 max-w-[675px] text-[16px] font-medium leading-[1.68] text-[#222222] ">
+            <p className="mt-5 max-w-[675px] text-[13.5px] sm:text-[16px] font-medium leading-[1.68] text-[#222222] ">
               At TYPPRO, we streamline your company formation journey from initial activity selection to full trade licensing, residency visa issuance, and corporate banking support. With comprehensive expertise across Dubai Mainland, Abu Dhabi, Sharjah, Ajman, and premier UAE Free Zones, we provide transparent guidance and complete peace of mind.
             </p>
           </div>

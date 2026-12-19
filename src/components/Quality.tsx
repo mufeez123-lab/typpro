@@ -129,7 +129,7 @@ export default function Quality() {
             Our Vision, Mission &amp; Values
           </h2>
 
-          <p className="mx-auto mt-4 max-w-[640px] text-[11.5px] font-normal leading-[1.65] text-white/90 sm:text-[15px]">
+          <p className="mx-auto mt-4 max-w-[640px] text-[13.5px] font-normal leading-[1.65] text-white/90 sm:text-[15px]">
             Empowering entrepreneurs and enterprises to build impactful businesses across Dubai and the UAE.
           </p>
         </div>
@@ -162,7 +162,7 @@ export default function Quality() {
                 </h3>
 
                 {/* Card Description */}
-                <p className="mt-3 text-[15px] font-medium leading-[1.65] text-[#555a6d]">
+                <p className="mt-3 text-[13.5px] sm:text-[16px] font-medium leading-[1.65] text-[#555a6d]">
                   {item.description}
                 </p>
               </div>

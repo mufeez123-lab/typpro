@@ -212,7 +212,7 @@ Your trusted partner for business success in the UAE.            </h1>
           <div className="text-center">
           
 
-            <h2 className="mx-auto mt-3 max-w-[1250px] text-[24px] font-semibold leading-tight tracking-[-0.02em] text-[#111111] lg:text-[32px]">
+            <h2 className="mx-auto mt-3 max-w-[1250px] text-[21px] font-semibold leading-tight tracking-[-0.02em] text-[#111111] lg:text-[32px]">
               Trusted PRO Services Partner Across All Dubai &amp; UAE Government Departments
             </h2>
           </div>
@@ -423,7 +423,7 @@ function OurProjects() {
           </div>
 
           <div className="mt-10 lg:mt-24">
-            <p className="max-w-[480px] text-[15px] font-normal leading-[1.85] text-white/80 sm:text-[16px]">
+            <p className="max-w-[480px] text-[13.5px] font-normal leading-[1.85] text-white/80 sm:text-[16px]">
               We don&apos;t just deliver services — we deliver confidence. With
               decades of hands-on experience and a commitment to quality, we
               empower businesses with reliable, efficient solutions.
