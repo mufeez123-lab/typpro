@@ -18,7 +18,7 @@ export default function ServiceSupportSection({
       
 
         {/* Right Detailed Support Copy */}
-        <div className="space-y-4 text-[14.5px] font-normal leading-[1.82] text-[#555555] sm:col-span-7">
+        <div className="space-y-4 text-[14.5px] font-normal leading-[1.82] text-[#555555]">
           <p>{paragraphs[0]}</p>
           <p>{paragraphs[1]}</p>
         </div>

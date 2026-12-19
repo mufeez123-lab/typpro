@@ -131,7 +131,6 @@ export default function Quality() {
 
           <p className="mx-auto mt-4 max-w-[640px] text-[11.5px] font-normal leading-[1.65] text-white/90 sm:text-[15px]">
             Empowering entrepreneurs and enterprises to build impactful businesses across Dubai and the UAE.
-Reload response
           </p>
         </div>
 
@@ -140,7 +139,7 @@ Reload response
           {PILLARS.map((item) => (
             <div
               key={item.number}
-              className="group relative flex min-h-[265px] flex-col justify-between overflow-hidden rounded-[6px] bg-white p-6 shadow-[0_16px_45px_rgba(0,0,0,0.22)] transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_24px_55px_rgba(0,0,0,0.32)] sm:min-h-[380px] sm:p-8 lg:min-h-[360px]"
+              className="group relative flex min-h-[265px] flex-col justify-between overflow-hidden rounded-[6px] bg-white p-6 shadow-[0_16px_45px_rgba(0,0,0,0.22)] transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_24px_55px_rgba(0,0,0,0.32)] sm:min-h-[380px] sm:p-6 lg:min-h-[360px] lg:p-8"
             >
               {/* Top-Right Red Curved Corner Badge */}
               <div
@@ -156,7 +155,7 @@ Reload response
               </div>
 
               {/* Bottom Content: Title & Description */}
-              <div className="">
+              <div className="pt-6">
                 {/* Card Title */}
                 <h3 className="text-[24px] font-semibold leading-snug tracking-[-0.015em] text-[#161a28]">
                   {item.title}

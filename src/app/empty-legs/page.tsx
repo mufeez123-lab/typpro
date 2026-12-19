@@ -9,9 +9,9 @@ export const metadata = {
 
 export default function EmptyLegsPage() {
   return (
-    <main className="relative min-h-screen w-full bg-white">
+    <main className="relative min-h-screen w-full overflow-x-clip bg-white">
       <Navbar />
-      <div className="pt-20">
+      <div className="pt-[86px]">
         <EmptyLegs />
       </div>
     </main>

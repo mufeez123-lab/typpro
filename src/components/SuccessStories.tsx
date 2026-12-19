@@ -254,7 +254,7 @@ export default function SuccessStories() {
                 {REVIEWS.map((rev) => (
                   <div
                     key={`orig-${rev.id}`}
-                    className="flex w-[268px] sm:w-[340px] h-[328px] sm:h-[420px] shrink-0 flex-col justify-between rounded-[22px] border border-[#edf1f7] bg-[#d2d2d2]/50 p-5 sm:p-6 shadow-[0_6px_25px_rgba(0,0,0,0.03)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_30px_rgba(0,0,0,0.06)] cursor-pointer"
+                    className="flex w-[268px] sm:w-[340px] min-h-[328px] sm:h-[420px] shrink-0 flex-col justify-between rounded-[22px] border border-[#edf1f7] bg-[#d2d2d2]/50 p-5 sm:p-6 shadow-[0_6px_25px_rgba(0,0,0,0.03)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_30px_rgba(0,0,0,0.06)] cursor-pointer"
                   >
                     <div>
                       {/* Card Top: Quotation Mark Icon + 5 Stars */}
@@ -267,7 +267,7 @@ export default function SuccessStories() {
                               className="h-5 w-5 fill-[#fbbc04] text-[#fbbc04]"
                               viewBox="0 0 20 20"
                             >
-                              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.95１-.69l１.０７-３．２９２z" />
+                              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                             </svg>
                           ))}
                         </div>
@@ -306,7 +306,7 @@ export default function SuccessStories() {
                 {REVIEWS.map((rev) => (
                   <div
                     key={`dup-${rev.id}`}
-                    className="flex w-[268px] sm:w-[320px] shrink-0 flex-col justify-between rounded-[22px] border border-[#edf1f7] bg-white p-5 sm:p-6 shadow-[0_6px_25px_rgba(0,0,0,0.03)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_30px_rgba(0,0,0,0.06)] cursor-pointer"
+                    className="flex w-[268px] sm:w-[320px] min-h-[328px] sm:h-[420px] shrink-0 flex-col justify-between rounded-[22px] border border-[#edf1f7] bg-white p-5 sm:p-6 shadow-[0_6px_25px_rgba(0,0,0,0.03)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_30px_rgba(0,0,0,0.06)] cursor-pointer"
                   >
                     <div>
                       {/* Card Top: Quotation Mark Icon + 5 Stars */}

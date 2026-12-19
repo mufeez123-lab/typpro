@@ -14,7 +14,7 @@ export default function BlogsPage({ extraClassName = "" }: BlogsPageProps) {
       {/* =========================================================================
           SECTION 1: Top Hero Header (Same as About Us Page)
           ========================================================================= */}
-      <section className="px-6 pt-10 pb-12 sm:px-22 sm:pt-14 h-auto min-h-[340px] sm:h-[58vh] bg-[#d70000] -mt-[120px]">
+      <section className="px-6 pt-10 pb-12 sm:px-10 sm:pt-14 lg:px-22 h-auto min-h-[340px] sm:min-h-[58vh] bg-[#d70000] -mt-[120px]">
         {/* 2-Column Header Grid */}
         <div className="mt-28 sm:mt-38 grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-12 lg:gap-12 lg:items-start">
           {/* Main Large Headline */}

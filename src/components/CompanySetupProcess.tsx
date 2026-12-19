@@ -99,7 +99,7 @@ export default function CompanySetupProcess() {
             </div>
 
             {/* Left Column Content: Play Button, Heading, CTA */}
-            <div className="relative z-10 flex min-h-[360px] sm:min-h-[480px] lg:min-h-[470px] flex-col justify-center p-6 sm:p-12 lg:w-[60%] lg:p-18">
+            <div className="relative z-10 flex min-h-[360px] sm:min-h-[480px] lg:min-h-[470px] flex-col justify-center p-6 sm:p-12 lg:w-[52%] lg:p-12 xl:w-[60%] xl:p-18">
               {/* Play Button */}
               <button
                 type="button"
@@ -137,7 +137,7 @@ export default function CompanySetupProcess() {
           </div>
 
           {/* Right Floating White Booking Widget (protruding past the bottom of the banner on desktop) */}
-          <div className="mt-8 lg:mt-0 lg:absolute lg:right-12 lg:top-8 lg:w-[500px] lg:z-20">
+          <div className="mt-8 lg:mt-0 lg:absolute lg:right-6 lg:top-8 lg:w-[400px] xl:right-12 xl:w-[500px] lg:z-20">
             <CostCalculatorForm />
           </div>
         </div>

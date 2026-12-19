@@ -274,7 +274,7 @@ export default function Footer() {
         
 
               {/* Contact & Working Hours */}
-              <div className="min-w-[195px]">
+              <div className="min-w-0 sm:min-w-[195px]">
                 <h3 className="text-[18px] font-semibold text-[#111111]">
                   Contact
                 </h3>
@@ -283,7 +283,7 @@ export default function Footer() {
                   <li>
                     <a
                       href="mailto:tpdclearing@gmail.com"
-                      className="inline-flex items-center gap-2.5 transition-colors hover:text-[#c8102e]"
+                      className="inline-flex items-center gap-2.5 break-all transition-colors hover:text-[#c8102e] sm:break-normal"
                     >
                       <svg
                         width="14"

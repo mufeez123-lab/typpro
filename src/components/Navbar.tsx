@@ -162,16 +162,16 @@ export default function Navbar() {
             : "absolute inset-x-0 top-0 z-40 bg-transparent border-b border-white/25"
         }
       >
-      <div className="relative mx-auto flex h-[86px] sm:max-w-[1440px] lg:max-w-[1750px] items-center justify-between px-6 sm:px-10 lg:px-14">
+      <div className="relative mx-auto flex h-[86px] sm:max-w-[1440px] lg:max-w-[1750px] items-center justify-between px-4 sm:px-10 lg:px-14">
         {/* Left: Brand Logo */}
-        <div className="flex items-center">
+        <div className="flex shrink-0 items-center">
           <TypproLogo />
         </div>
 
         {/* Center: Primary Navigation with Mega Menu & Dropdown */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden items-center gap-5 lg:flex xl:gap-8"
+          className="hidden items-center gap-4 lg:flex xl:gap-8"
         >
           {NAV_ITEMS.map((item) => {
             const isActive = activeLink === item.label;
@@ -194,7 +194,7 @@ export default function Navbar() {
                     setActiveLink(item.label);
                     setHoveredMenu(null);
                   }}
-                  className={`group relative flex h-[86px] items-center gap-1.5 text-[13px] font-medium tracking-[0.01em] ${
+                  className={`group relative flex h-[86px] items-center gap-1.5 whitespace-nowrap text-[13px] font-medium tracking-[0.01em] ${
                     isHovered || isActive ? "text-white" : "text-white/95 hover:text-white"
                   }`}
                 >
@@ -281,10 +281,10 @@ export default function Navbar() {
         </nav>
 
         {/* Right: Golden Visa & Phone CTAs */}
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="ml-auto mr-3 hidden shrink-0 items-center gap-2.5 md:flex lg:ml-0 lg:mr-0 lg:gap-3">
           <Link
             href="/services/golden-visa"
-            className="inline-flex h-[38px] items-center gap-2 rounded-[6px] bg-white px-5 text-[12.5px] font-semibold tracking-[0.005em] text-[#1c1c1c] shadow-sm transition-all duration-200 hover:bg-white/90 hover:shadow-md"
+            className="inline-flex h-[38px] items-center gap-2 whitespace-nowrap rounded-[6px] bg-white px-4 text-[12.5px] font-semibold tracking-[0.005em] text-[#1c1c1c] shadow-sm transition-all duration-200 hover:bg-white/90 hover:shadow-md xl:px-5"
           >
             {/* Minimal visa/ID card icon */}
             <svg
@@ -308,7 +308,7 @@ export default function Navbar() {
 
           <a
             href="tel:+971568204558"
-            className="inline-flex h-[38px] font-bold items-center rounded-[6px] border border-white/80 bg-white/[0.04] px-5 text-[13px] font-medium tracking-[0.02em] text-white backdrop-blur-[2px] transition-all duration-200 hover:border-white hover:bg-white/15"
+            className="inline-flex h-[38px] items-center whitespace-nowrap rounded-[6px] border border-white/80 bg-white/[0.04] px-4 text-[13px] font-bold tracking-[0.02em] text-white backdrop-blur-[2px] transition-all duration-200 hover:border-white hover:bg-white/15 xl:px-5"
           >
             +971 56 820 4558
           </a>

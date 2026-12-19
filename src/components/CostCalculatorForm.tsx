@@ -182,7 +182,7 @@ export default function CostCalculatorForm({
           </p>
 
           {/* Action Buttons */}
-          <div className="mt-4 flex items-center gap-2.5">
+          <div className="mt-4 flex flex-wrap items-center gap-2.5 sm:flex-nowrap">
             <button
               type="button"
               onClick={() => setShowEstimate(false)}

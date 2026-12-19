@@ -94,7 +94,7 @@ export default function Contact({ extraClassName = "" }: ContactProps) {
       {/* =========================================================================
           SECTION 1: Top Hero Header
           ========================================================================= */}
-      <section className="px-6 pt-10 pb-12 sm:px-22 sm:pt-14 h-auto min-h-[340px] sm:h-[58vh] bg-[#d70000] -mt-[120px]">
+      <section className="px-6 pt-10 pb-12 sm:px-10 sm:pt-14 lg:px-22 h-auto min-h-[340px] sm:min-h-[58vh] bg-[#d70000] -mt-[120px]">
         {/* Small uppercase tag with diagonal arrow */}
       
 
@@ -337,7 +337,7 @@ Let’s simplify your UAE business journey. Contact us today!            </h1>
           ========================================================================= */}       
       <section id="form" className="mx-auto px-4 py-10 sm:px-10 sm:py-14 lg:px-6">
         <div className="rounded-[10px] bg-[#f8fafc] border border-[#edf2f7] p-3 shadow-sm">
-          <div className="grid grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-2 lg:gap-24 items-stretch">
+          <div className="grid grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-2 lg:gap-12 xl:gap-24 items-stretch">
             {/* Left Column: Interactive Map */}
             <div className="relative min-h-[280px] sm:min-h-[420px] w-full rounded-[10px] overflow-hidden border border-[#e2e8f0] shadow-sm">
               <iframe

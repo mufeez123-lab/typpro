@@ -483,7 +483,7 @@ export default function Services() {
           <div
             ref={sliderRef}
             onScroll={handleScroll}
-            className="flex gap-1 overflow-x-auto pb-6 pt-2 sm:gap-8 [&::-webkit-scrollbar]:hidden"
+            className="flex gap-4 overflow-x-auto pb-6 pt-2 sm:gap-8 [&::-webkit-scrollbar]:hidden"
             style={{
               scrollBehavior: "auto",
               scrollSnapType: "none",
@@ -497,7 +497,7 @@ export default function Services() {
             {extendedServices.map((service, index) => (
               <div
                 key={`${service.id}-${index}`}
-                className="group flex w-[86%] bg-[#d7dde8]/40 shrink-0 flex-col justify-between rounded-[18px] transition-all duration-300 hover:shadow-[0_12px_36px_rgba(15,23,42,0.08)] sm:w-[calc(50%-12px)] md:w-[calc(33.333%-16px)] lg:w-[calc(24.8%-10px)]"
+                className="group flex w-[86%] bg-[#d7dde8]/40 shrink-0 flex-col justify-between rounded-[18px] transition-all duration-300 hover:shadow-[0_12px_36px_rgba(15,23,42,0.08)] sm:w-[calc(50%-16px)] md:w-[calc(33.333%-21.33px)] lg:w-[calc(24.8%-10px)]"
               >
                 {/* Image Section */}
                 <div className="relative aspect-[3/3] w-full overflow-hidden rounded-[7px] bg-[#eef1f6]">

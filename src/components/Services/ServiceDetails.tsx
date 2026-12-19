@@ -98,7 +98,7 @@ export default function ServiceDetails({ slug, service }: ServiceDetailsProps) {
         aria-label={`${activeService.name} Details`}
         className="w-full bg-white pb-20 sm:pb-24 lg:pb-28"
       >
-        <div className="mx-auto max-w-[1320px] px-6 sm:px-10 lg:px-16">
+        <div className="mx-auto max-w-[1320px] px-5 sm:px-10 lg:px-16">
           <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-10">
             {/* Left Content Column: Modular Sections */}
             <div className="space-y-10 sm:space-y-12 lg:col-span-8">

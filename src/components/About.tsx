@@ -232,7 +232,7 @@ export default function About() {
 
           {/* Right Column: Portrait Image + Floating Glass Stat Card */}
           <div className="lg:col-span-5 lg:flex lg:justify-end">
-            <div className="relative aspect-[3.4/4.5] w-full max-w-[500px] overflow-hidden rounded-[14px] bg-[#161616]">
+            <div className="relative mx-auto aspect-[3.4/4.5] w-full max-w-[500px] overflow-hidden rounded-[14px] bg-[#161616] lg:mx-0">
               <Image
                 src="/images/about-portrait.jpg"
                 alt="TYPPRO corporate advisor in Dubai"

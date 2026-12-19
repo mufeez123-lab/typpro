@@ -9,9 +9,9 @@ export const metadata = {
 
 export default function SetupProcessPage() {
   return (
-    <main className="relative min-h-screen w-full bg-[#070a1e]">
+    <main className="relative min-h-screen w-full overflow-x-clip bg-[#070a1e]">
       <Navbar />
-      <div className="pt-20">
+      <div className="pt-[86px]">
         <CompanySetupProcess />
       </div>
     </main>

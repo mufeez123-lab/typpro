@@ -73,7 +73,7 @@ export default function About({ extraClassName = "" }: AboutProps) {
       {/* =========================================================================
           SECTION 1: Top Hero Header
           ========================================================================= */}
-      <section className="px-6 pt-10 pb-12 sm:px-22 sm:pt-14 h-auto min-h-[340px] sm:h-[58vh] bg-[#d70000] -mt-[120px]">
+      <section className="px-6 pt-10 pb-12 sm:px-10 sm:pt-14 lg:px-22 h-auto min-h-[340px] sm:min-h-[58vh] bg-[#d70000] -mt-[120px]">
         {/* Small uppercase tag with diagonal arrow */}
       
 
@@ -387,8 +387,9 @@ function OurProjects() {
       const containerW = el.clientWidth;
       const isTablet = window.innerWidth <= 1023;
       const tabW = isTablet ? 64 : 76;
-      const gaps = 2 * 8; // 2 gaps between 3 panels (8px each)
-      const contentW = Math.max(260, containerW - tabW * 3 - gaps);
+      const panelCount = PROJECT_ITEMS.length;
+      const gaps = (panelCount - 1) * 8;
+      const contentW = Math.max(220, containerW - tabW * panelCount - gaps);
       el.style.setProperty("--panel-content-w", `${contentW}px`);
     };
 
@@ -677,7 +678,7 @@ function OurProjects() {
           }
         }
 
-        @media (max-width: 640px) {
+        @media (max-width: 767px) {
           .project-accordion {
             height: auto;
             flex-direction: column;
@@ -757,6 +758,7 @@ function OurProjects() {
           }
 
           .project-panel-image {
+            width: 100%;
             height: 165px;
             margin-top: 18px;
           }

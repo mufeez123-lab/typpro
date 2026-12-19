@@ -9,9 +9,9 @@ export const metadata = {
 
 export default function QualityPage() {
   return (
-    <main className="relative min-h-screen w-full bg-[#0a101d]">
+    <main className="relative min-h-screen w-full overflow-x-clip bg-[#0a101d]">
       <Navbar />
-      <div className="pt-20">
+      <div className="pt-[86px]">
         <Quality />
       </div>
     </main>

@@ -222,7 +222,7 @@ const JapanFlag = () => (
 );
 
 const IndiaFlag = () => (
-  <svg viewBox="0 0 32 32" className="h-14 -14 shrink-0 rounded-full border border-black/10 shadow-inner">
+  <svg viewBox="0 0 32 32" className="h-14 w-14 shrink-0 rounded-full border border-black/10 shadow-inner">
     <rect x="0" y="0" width="32" height="10.67" fill="#ff9933" />
     <rect x="0" y="10.67" width="32" height="10.66" fill="#ffffff" />
     <rect x="0" y="21.33" width="32" height="10.67" fill="#138808" />
@@ -337,7 +337,7 @@ export default function ChartersBenefits() {
             {ROW_1_COUNTRIES.map((item, idx) => (
               <div
                 key={`r1-a-${idx}`}
-                className="group flex items-center gap-3 rounded-full border border-[#e4e8f1] bg-white px-3 py-3 shadow-[0_2px_12px_rgba(0,0,0,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#ccd4e4] hover:shadow-[0_6px_20px_rgba(0,0,0,0.08)] cursor-pointer select-none"
+                className="group flex shrink-0 items-center gap-3 whitespace-nowrap rounded-full border border-[#e4e8f1] bg-white px-3 py-3 shadow-[0_2px_12px_rgba(0,0,0,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#ccd4e4] hover:shadow-[0_6px_20px_rgba(0,0,0,0.08)] cursor-pointer select-none"
               >
                 {item.flag}
                 <span className="text-[14.5px] font-medium text-[#141724] transition-colors duration-200 group-hover:text-[#e03a3e] sm:text-[22px]">
@@ -350,7 +350,7 @@ export default function ChartersBenefits() {
             {ROW_1_COUNTRIES.map((item, idx) => (
               <div
                 key={`r1-b-${idx}`}
-                className="group flex items-center gap-3 rounded-full border border-[#e4e8f1] bg-white px-3 py-3 shadow-[0_2px_12px_rgba(0,0,0,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#ccd4e4] hover:shadow-[0_6px_20px_rgba(0,0,0,0.08)] cursor-pointer select-none"
+                className="group flex shrink-0 items-center gap-3 whitespace-nowrap rounded-full border border-[#e4e8f1] bg-white px-3 py-3 shadow-[0_2px_12px_rgba(0,0,0,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#ccd4e4] hover:shadow-[0_6px_20px_rgba(0,0,0,0.08)] cursor-pointer select-none"
               >
                 {item.flag}
                 <span className="text-[14.5px] font-medium text-[#141724] transition-colors duration-200 group-hover:text-[#e03a3e] sm:text-[18px]">
@@ -368,7 +368,7 @@ export default function ChartersBenefits() {
             {ROW_2_COUNTRIES.map((item, idx) => (
               <div
                 key={`r2-a-${idx}`}
-                className="group flex items-center gap-3 rounded-full border border-[#e4e8f1] bg-white px-3 py-3 shadow-[0_2px_12px_rgba(0,0,0,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#ccd4e4] hover:shadow-[0_6px_20px_rgba(0,0,0,0.08)] cursor-pointer select-none"
+                className="group flex shrink-0 items-center gap-3 whitespace-nowrap rounded-full border border-[#e4e8f1] bg-white px-3 py-3 shadow-[0_2px_12px_rgba(0,0,0,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#ccd4e4] hover:shadow-[0_6px_20px_rgba(0,0,0,0.08)] cursor-pointer select-none"
               >
                 {item.flag}
                 <span className="text-[14.5px] font-medium text-[#141724] transition-colors duration-200 group-hover:text-[#e03a3e] sm:text-[18px]">
@@ -381,7 +381,7 @@ export default function ChartersBenefits() {
             {ROW_2_COUNTRIES.map((item, idx) => (
               <div
                 key={`r2-b-${idx}`}
-                className="group flex items-center gap-3 rounded-full border border-[#e4e8f1] bg-white px-3 py-3 shadow-[0_2px_12px_rgba(0,0,0,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#ccd4e4] hover:shadow-[0_6px_20px_rgba(0,0,0,0.08)] cursor-pointer select-none"
+                className="group flex shrink-0 items-center gap-3 whitespace-nowrap rounded-full border border-[#e4e8f1] bg-white px-3 py-3 shadow-[0_2px_12px_rgba(0,0,0,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#ccd4e4] hover:shadow-[0_6px_20px_rgba(0,0,0,0.08)] cursor-pointer select-none"
               >
                 {item.flag}
                 <span className="text-[14.5px] font-medium text-[#141724] transition-colors duration-200 group-hover:text-[#e03a3e] sm:text-[18px]">

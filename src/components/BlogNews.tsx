@@ -139,7 +139,7 @@ export default function BlogNews() {
                  
 
                   {/* Blog Post Title */}
-                  <h3 className="mt-3 text-[22px] font-semibold leading-snug tracking-[-0.015em] text-[#141724] transition-colors duration-200 group-hover:text-[#e03a3e] sm">
+                  <h3 className="mt-3 text-[22px] font-semibold leading-snug tracking-[-0.015em] text-[#141724] transition-colors duration-200 group-hover:text-[#e03a3e]">
                     <Link href={post.slug}>{post.title}</Link>
                   </h3>
                 </div>

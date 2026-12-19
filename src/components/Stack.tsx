@@ -52,7 +52,7 @@ const PROCESS_STEPS = [
 
 export default function ProcessStack() {
   return (
-    <section className="w-full bg-[#f5f5f5] px-0 sm:pr-8 lg:pr-12">
+    <section className="w-full bg-[#f5f5f5] px-0 lg:pr-12">
       <div className="mx-auto max-w-[1500px]">
 
       
@@ -82,7 +82,7 @@ export default function ProcessStack() {
           </div>
 
           {/* Right Scroll Stack Cards */}
-          <div className="relative mx-4 mt-4 max-w-[490px] pb-12 sm:mx-auto sm:mt-10 sm:pb-16 lg:mx-[60px] lg:pb-24">
+          <div className="relative mx-auto mt-4 w-full max-w-[490px] px-4 pb-12 sm:mt-10 sm:px-0 sm:pb-16 lg:mx-[60px] lg:pb-24">
   {/* Section Heading */}
         <div className="mb-8 sm:mb-12 lg:mb-16">
               <div className="inline-flex items-center mr-3">
